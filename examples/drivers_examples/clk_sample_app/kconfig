@@ -1,0 +1,4 @@
+config CLK_SAMPLE_APP 
+    bool "CLK_SAMPLE_APP"
+    help
+        This option selects Clock Sample App 

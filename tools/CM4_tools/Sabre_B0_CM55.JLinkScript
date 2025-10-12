@@ -1,0 +1,106 @@
+/***********************************************************************
+*                    SEGGER Microcontroller GmbH                       *
+*                        The Embedded Experts                          *
+************************************************************************
+*                                                                      *
+*                  (c) SEGGER Microcontroller GmbH                     *
+*                        All rights reserved                           *
+*                          www.segger.com                              *
+*                                                                      *
+************************************************************************
+*                                                                      *
+************************************************************************
+*                                                                      *
+*                                                                      *
+*  Licensing terms                                                     *
+*                                                                      *
+* The use in source and binary forms, with or without modification,    *
+* is permitted for internal use only. The redistribution to any        *
+* third party is prohibited.                                           *
+*                                                                      *
+*                                                                      *
+* THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDER "AS IS" AND ANY        *
+* EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE    *
+* IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR   *
+* PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDER BE        *
+* LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,     *
+* OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,             *
+* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   *
+* PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY  *
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT         *
+* (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE    *
+* USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH     *
+* DAMAGE.                                                              *
+*                                                                      *
+************************************************************************
+
+-------------------------- END-OF-HEADER -----------------------------
+
+Purpose: Implementation of a generic device.
+Literature:
+  [1]  J-Link User Guide
+*/
+
+/*********************************************************************
+*
+*       Constants (similar to defines)
+*
+**********************************************************************
+*/
+//
+// Device specific
+// See header of this file for explanation of AP map, CoreSight addresses etc.
+// Here we specify to which core we want to connect, using which AP
+//
+__constant U32 _INDEX_AHB_AP_M55                 = 0;       // AHB-AP connected to Cortex-M55
+__constant U32 _APB_ADDR_DBGREGS_CM55            = 0xE000E000;
+
+// USER CONFIGURABLE
+//
+U32         _Index_APCore                                = _INDEX_AHB_AP_M55;
+U32         _Addr_DBGREGS                                = _APB_ADDR_DBGREGS_CM55;
+
+/*********************************************************************
+*
+*       Global functions
+*
+**********************************************************************
+*/
+
+/*********************************************************************
+*
+*       ConfigTargetSettings()
+*
+*  Function description
+*    Called before InitTarget(). Mainly used to set some global DLL variables to customize the normal connect procedure.
+*    For ARM CoreSight devices this may be specifying the base address of some CoreSight components (ETM, ...)
+*    that cannot be automatically detected by J-Link due to erroneous ROM tables etc.
+*    May also be used to specify the device name in case debugger does not pass it to the DLL.
+*
+*  Return value
+*    >= 0  O.K.
+*     < 0  Error
+*
+*  Notes
+*    (1) May not, under absolutely NO circumstances, call any API functions that perform target communication.
+*    (2) Should only set some global DLL variables
+*/
+int ConfigTargetSettings(void) {
+  //
+  // Access Port map specfication
+  // Core type
+  // Access Port to use
+  // Specify core base address
+  // Specify CTI base address
+  //
+  //JLINK_CORESIGHT_AddAP(0x10000, CORESIGHT_AHB_AP);
+  
+  //JLINK_ExecCommand() instead, using the command string "CORESIGHT_AddAP".
+  
+  JLINK_CPU                       = CORTEX_M55;
+  JLINK_CORESIGHT_IndexAHBAPToUse = _Index_APCore;            // AP used as debug interface between J-Link and core to be debugged
+  JLINK_CORESIGHT_CoreBaseAddr    = _Addr_DBGREGS;            // Specify Coresight Core Debug Register address to use.
+  JLINK_ExecCommand("CORESIGHT_AddAP = Index=0 Type=AHB-AP Addr=0x10000");
+  return 0;
+}
+/*************************** end of file ****************************/

@@ -1,0 +1,4 @@
+config GPIO_SAMPLE_APP
+    bool "GPIO_SAMPLE_APP"
+    help
+        This option selects GPIO_SAMPLE_APP

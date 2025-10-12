@@ -1,0 +1,20 @@
+config UNITY_TEST
+    bool "UNITY_TEST"
+    help
+        This option selects Unity test
+
+if UNITY_TEST
+
+config DRIVERS_TEST_ENABLED
+    bool "DRIVERS_TEST_ENABLED"
+    default n
+    help
+        This configuration enables the drivers unity test.
+
+config SERVICES_TEST_ENABLED
+    bool "SERVICES_TEST_ENABLED"
+    default n
+    help
+        This configuration enables the services unity test.
+
+endif

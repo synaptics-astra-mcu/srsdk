@@ -1,0 +1,21 @@
+config MODULE_USB_ENABLED
+    bool "MODULE_USB_ENABLED"
+    default n
+    help
+        This config enables the USB driver
+
+#USB configuration 
+
+config MODULE_USB_INIT_DEVICE_ON_BOOT
+    bool "MODULE_USB_INIT_DEVICE_ON_BOOT"
+    default y
+    depends on MODULE_USB_ENABLED
+    help
+        This config enables the initialization of USB driver on boot
+
+config MODULE_USB_USE_INTERNAL_TASK_BUFFERS
+    bool "MODULE_USB_USE_INTERNAL_TASK_BUFFERS"
+    default n
+    depends on MODULE_USB_ENABLED
+    help
+        This configures internal task buffers for the USB driver

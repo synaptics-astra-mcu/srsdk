@@ -1,0 +1,4 @@
+config SAMPLE_DEMO_APP
+    bool "SAMPLE_DEMO_APP"
+    help
+        This option selects Sample_Demo_Application

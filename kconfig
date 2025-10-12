@@ -1,0 +1,231 @@
+source "soc/kconfig"
+
+menu "SRSDK BUILD CONFIGURATION"
+
+choice
+    prompt "Project"
+    # default PROJECT_SR110_CM55_FW
+    help
+        Select the project to build from the available options
+
+        Available options:
+        1. sr110_cm55_fw - Choose the project settings related to Cortex-M55 based applications.
+        2. sr110_cm4_fw - Choose the project settings related to Cortec-M4 based applications.
+        3. sr110_bootloader - Choose the project settings for Bootloader project.
+
+config PROJECT_SR110_CM55_FW
+    bool "sr110_cm55_fw"
+    depends on SR110_CM55
+    help 
+        This option selects the CM55_FW project that uses the ARM Cortex-M55 arch.
+
+config PROJECT_SR110_CM4_FW
+    bool "sr110_cm4_fw"
+    depends on SR110_CM4
+    help
+        This option selects the CM4_FW project that uses the ARM Cortex-M4 arch.
+
+config PROJECT_SR110_BOOTLOADER
+    bool "sr110_bootloader"
+    depends on SR110_CM55
+    help
+        This option selects the Bootloader.
+
+config PROJECT_TENSORFLOW
+    bool "tensorflow"
+    help
+      This option selects the tensorflow project that genertes the tflm library for compilers.
+
+endchoice #Project
+
+config TARGET
+    string
+    default "sr110_cm55_fw" if PROJECT_SR110_CM55_FW
+    default "sr110_cm4_fw" if PROJECT_SR110_CM4_FW
+    default "sr110_bootloader" if PROJECT_SR110_BOOTLOADER
+    default "tflite_micro" if PROJECT_TENSORFLOW
+
+choice
+    prompt "Build Type"
+    default BUILD_TYPE_RELEASE
+    help
+        Choose the build type for your project:
+
+        # - Release: Optimized for production with performance enhancements.
+        #   Debugging symbols are removed, assertions are disabled, and unnecessary
+        #   logging is reduced for a smaller, faster, and more secure binary.
+        
+        - Debug: Includes debugging symbols, assertions, and detailed logging.
+            It is optimized for debugging and development, making it easier to track
+            down issues but with a performance overhead.
+        
+        - UnitestDebug: Enables unit testing for drivers and services with additional debugging features.
+            - This build type is specifically for testing individual units (drivers, services) in isolation.
+            - Includes detailed logging and debug information during test execution to facilitate troubleshooting.
+            - Enables assertions and checks to ensure correctness during testing.
+            - Debugging symbols are included to allow step-through debugging of unit tests.
+            - This build type may have performance overhead due to the extra debugging features and detailed logging.
+            - Use this configuration when developing or debugging drivers and services. 
+
+config BUILD_TYPE_RELEASE
+    bool "Release"
+    help
+        This option selects the build type as "Release"
+
+config BUILD_TYPE_DEBUG
+    bool "Debug"
+    help
+        This option selects the build type as "Debug"
+    
+
+config BUILD_TYPE_UNITESTDEBUG
+    bool "UnitestDebug"
+    help
+        This option selects the build type as "UnitestDebug"
+
+endchoice #Build Type
+
+choice
+    prompt "Compiler"
+    default COMPILER_GCC
+    help
+        Select the Compiler for the build
+
+        Available compilers
+            1. AC6
+            2. GCC
+
+config COMPILER_AC6
+    bool "AC6"
+    help
+        This option selects AC6 compilers
+
+config COMPILER_GCC
+    bool "GCC"
+    help
+        This option selects GCC compilers
+
+endchoice
+
+choice
+    prompt "Board"
+    default BOARD_SR110_RDK
+    help
+        Select the Required Board 
+
+        Available Boards
+            1. sr110_rdk
+            2. sr110_evb
+
+config BOARD_SR110_RDK
+    bool "sr110_rdk"
+    help
+        This option selects sr110_rdk board
+
+config BOARD_SR110_EVB
+    bool "sr110_evb"
+    help
+        This option selects sr110_evb board
+
+if BOARD_SR110_RDK
+
+choice
+    prompt "RDK Revisions"
+    default SR110_RDK_REV_C
+
+config SR110_RDK_REV_A
+    bool "RDK REV A"
+    select BUILD_REV_A
+
+config SR110_RDK_REV_B
+    bool "RDK REV B"
+    select BUILD_REV_B
+
+config SR110_RDK_REV_C
+    bool "RDK REV C"
+    select BUILD_REV_C
+
+endchoice #RDK Revisions
+
+endif #BOARD_SR110_RDK
+
+endchoice #Board
+
+config BOARD_REV_A
+    bool
+    help
+        This selects REV A Board Revision.
+
+config BOARD_REV_B
+    bool
+    help
+        This selects REV A Board Revision.
+
+config BOARD_REV_C
+    bool
+    help
+        This selects REV A Board Revision.
+
+endmenu #SRSDK BUILD CONFIGURATION
+
+menu "COMPONENTS CONFIGURATION"
+
+menu "Drivers"
+
+source "AI/kconfig"
+source "drivers/kconfig"
+source "bootloader/SR110/kconfig"
+
+endmenu #Drivers
+
+menu "Utilities"
+
+source "utilities/kconfig"
+
+endmenu #Utilities
+
+menu "off chip components"
+
+source "off_chip_components/xspi_flash/kconfig"
+source "off_chip_components/img_sensors/components/kconfig"
+source "off_chip_components/img_sensors/kconfig"
+source "off_chip_components/io_expander/kconfig"
+
+endmenu #off chip components
+
+endmenu #COMPONENTS CONFIGURATION
+
+menu "RTOS CONFIGURATION"
+
+choice
+    prompt "Heap"
+    default RTOS_FreeRTOS_HEAP_5
+    help
+        Select the Compiler for the build
+
+        Available compilers
+            1. RTOS_FreeRTOS_HEAP_5
+            2. RTOS_FreeRTOS_HEAP_4
+
+config RTOS_FreeRTOS_HEAP_5
+    bool "RTOS_FreeRTOS_HEAP_5"
+    help
+        This option selects RTOS_FreeRTOS_HEAP_5
+
+config RTOS_FreeRTOS_HEAP_4
+    bool "RTOS_FreeRTOS_HEAP_4"
+    help
+        This option selects RTOS_FreeRTOS_HEAP_4
+
+endchoice
+endmenu #RTOS CONFIGURATION
+
+# if !PROJECT_SR110_BOOTLOADER
+
+menu "APPLICATION CONFIGURATION"
+
+source "examples/kconfig"
+
+endmenu #APPLICATION CONFIGURATION
+
+# endif # !PROJECT_SR110_BOOTLOADER

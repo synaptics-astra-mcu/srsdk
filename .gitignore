@@ -1,0 +1,9 @@
+# auto-generated files or folders
+out/
+*.o
+__pycache__
+.vscode
+*.DS_Store
+*.bak
+*.d
+

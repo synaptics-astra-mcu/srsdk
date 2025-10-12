@@ -1,0 +1,55 @@
+config USB_SAMPLE_APP
+    bool "USB_SAMPLE_APP"
+    depends on MODULE_USB_ENABLED
+    help
+        This option selects Usb_Sample_Application
+
+if USB_SAMPLE_APP
+
+choice
+    prompt "USB Application"
+    default USB_CDC_RX_SAMPLE_APP_ENABLED
+    help
+        Select the example application
+ 
+        Available usecases
+            1. USB_CDC_RX_SAMPLE_APP_ENABLED
+            2. USB_CDC_ECHO_SAMPLE_APP_ENABLED
+            3. USB_CDC_TX_SAMPLE_APP_ENABLED
+            4. USB_CDC_TX_COUNTER_SAMPLE_APP_ENABLED
+            5. USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED
+            6. USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED
+
+
+    config USB_CDC_RX_SAMPLE_APP_ENABLED
+        bool "USB_CDC_RX_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_RX sample application
+
+    config USB_CDC_ECHO_SAMPLE_APP_ENABLED
+        bool "USB_CDC_ECHO_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_ECHO sample application
+
+    config USB_CDC_TX_SAMPLE_APP_ENABLED
+        bool "USB_CDC_TX_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_TX sample application
+
+    config USB_CDC_TX_COUNTER_SAMPLE_APP_ENABLED
+        bool "USB_CDC_TX_COUNTER_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_TX_COUNTER sample application
+
+    config USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED
+        bool "USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_IMAGE_DOWNLOADER sample application
+
+    config USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED
+        bool "USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED"
+        help
+            This config enables the USB_CDC_CAMERA_SENSOR_TX sample application        
+
+endchoice
+endif

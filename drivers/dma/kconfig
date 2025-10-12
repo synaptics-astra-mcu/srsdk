@@ -1,0 +1,5 @@
+config MODULE_DMA_ENABLED
+    bool "MODULE_DMA_ENABLED"
+    default n 
+    help
+        This config enables the DMA driver

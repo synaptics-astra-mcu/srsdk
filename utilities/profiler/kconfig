@@ -1,0 +1,15 @@
+config MODULE_PROFILER_ENABLED
+    bool "MODULE_PROFILER_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Profiler module
+        
+#Profiler configuration
+
+config MODULE_PROFILER_SYNA_ADAPTATION
+    bool "MODULE_PROFILER_SYNA_ADAPTATION"
+    default y
+    depends on MODULE_PROFILER_ENABLED 
+    help
+        This config enables the Syna adaption profiler module

@@ -1,0 +1,12 @@
+config UC_JPEG_PREROLL_ENABLED
+    bool "UC_JPEG_PREROLL_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Door bell usecase. This application continuously captures 20 low-resolution JPEG images and 1 low-resolution RAW image. When a person is detected, it captures a Full HD (1920×1080) image, which is split into four quadrants due to JPEG encoder limitations. These quadrants are then reconstructed into a full image using the uc_image_stitching use case for visualization in SynaTool
+
+config UC_DOORBELL_ENABLED
+    bool "UC_DOORBELL_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Door bell usecase. This application continuously captures 20 low-resolution JPEG images and 1 low-resolution RAW image. When a person is detected, it captures a Full HD (1920×1080) image, which is split into four quadrants due to JPEG encoder limitations. These quadrants are then reconstructed into a full image using the uc_image_stitching use case for visualization in SynaTool
+

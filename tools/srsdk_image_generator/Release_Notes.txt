@@ -1,0 +1,89 @@
+May, 06, 2024 - Version 2.7.0 - 4.0.1
+-	Support Chip C0
+-   For chip C0 should send ‘’ -C0”, for chip B0 should send “-B0”
+-	Security argument changed for chips B0/C0 from “secured_B0”  to “secured”
+-	Removed Chip Type from the file names and added chip type to the Folders Host/Flash
+-	Renamed B0_flash_attributes.json to Flash_attributes.json
+-	Remove command 0x0C from the External Host image.
+-   Changed input argument from “m55_a_image” to “m55_image”
+-	Separate IM addr for command 0x12 and 0x13
+-	Optimization padding function.
+-   Fixed SDK file overwrite
+-   Fixed file name in host component folder
+-   Added AXI Crypto, save sectors as separate files
+-   Chip A0 improvements for creating Full Flash
+
+March, 18, 2024 - Version 2.7.0
+- Added CryptoAXI function only
+- Added Model A Support
+- File names changed: removed 'non_secured' and 'full' abbreviations
+
+March, 07, 2024 - Version 2.6.3
+- removed default values of flash type and flash freq
+- Add possibility that in case of no flash and freq values that Attributes will be taken form Json as is.
+
+March, 06, 2024 - Version 2.6.2
+-Removed padding from Attributes files
+
+- Updated key files
+- Updated files in folder "B0 Input exmpales"
+
+March, 05, 2024 - Version 2.6.1
+- Bug fix (SABFW-4110): Fixed calculation of K0_K1_SPK_A_size + padding + APBL_A_size and K0_K1_SPK_B_size + padding + APBL_B_size fields
+
+March, 04, 2024 - Version 2.6.0
+- Canceled padding inside the Output files
+- added padding mechanism for creating full flash image with checking size of files according the offsets from JSONs
+
+February, 28, 2024 - Version 2.5.9
+- Create run_image_m55.bin for M55 Only
+- Fixed create exantra bin file for APBL
+
+February, 28, 2024 - Version 2.5.8
+- Added support to Diag FW
+- Remove createtionof exantra bin file before run GenX
+
+February, 25/26, 2024 - Version 2.5.7/2.5.72
+-	Remove add “jump to” command for FW Stand Alone files.
+-	Split output for chip B0 only for “Flash” and “Host” folders
+-	Added number to output files (SPK, APBL, FWs and NPU_C)
+- Cosmetic changes in the file names
+
+February, 25, 2024 - Version 2.5.6
+-	Add support NPU_C.
+-	Add support for APBL new run command.
+
+February, 22, 2024 - Version 2.5.4
+- Add support to encyption by GenX for Images M55 and M4
+- Create one JSON file "Images_Parameters.json" with relevant Images parameters
+- Create JSON file "Config_Parameters.json" with addresses and memory regions
+- Add Command "Run Image" to the FW Stand Alone file 
+
+February, 21, 2024 - Version 2.5.31
+ - Changed SPK Address from 0x33e80000 to 0x33ee8000
+ - Added Support non-secured M55/M4 files by GenX
+ - Boot command 0xc (Run Image) extracted from M55 axf to a stand-alone file and concatenated at the end of the full image
+ - Changed "dummy_secured" to "non_secured" in files name
+
+February, 21, 2024 - Version 2.5.3
+ - Changed Map Address for M4 Image to 0x34000000 instead of 0x33F00000 
+
+February, 20, 2024 - Version 2.5.2
+ - Added support for M4 fw image, parameter '-m4_image'
+ - Create non-secure images for M55 and M4
+ - Support to create flash/host images with M4 and/or M55 fw files
+
+February, 15, 2024 - Version 2.5.1
+ - Implemented two options for the APBL files conversion by this tool : 
+    Secured (by run with GenX tool) and Non-Secured (used Dummy Data) .
+    By default, the option is Non-Secured - no need any parameter.
+    For run with GenX, the parameter '-secured_B0' should be provided. 
+    (see example in run_srsdk_image_generator.bat)
+    For Secured option and for Change parameters you can use Json File "APBL_image_attributes.json"
+    The GenX takes the requested and relevant parameters from this Json file.
+
+
+February, 15, 2024 - Version 2.5.0
+- Attribute: Change SPK size to SPK size + APBL size
+- Attribute: APBL Size Field Reserved
+- Support “clear-data” : For APBL need to set real values for: Length, INITVTOR, destination address by added Json file "APBL_image_attributes_dummy.json"

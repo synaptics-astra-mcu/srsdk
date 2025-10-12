@@ -1,0 +1,4 @@
+config SDIO_DEMO_APP
+    bool "SDIO_DEMO_APP"
+    help
+        This option selects SDIO_Demo_Application

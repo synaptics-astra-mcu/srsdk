@@ -1,0 +1,13 @@
+config MODULE_HOST_API_ENABLED
+    bool "MODULE_HOST_API_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Host API module
+
+config MODULE_UC_MANAGER_ENABLED
+    bool "MODULE_UC_MANAGER_ENABLED"
+    default n 
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the UC Manager module

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://github.com/Open-CMSIS-Pack/devtools/blob/schemas/projmgr/2.0.0/tools/projmgr/schemas/clayer.schema.json
+
+layer:
+  description: CMSIS Imported packs
+
+  add-path:
+    - ./
+    - ./Core/Include
+    - ./CMSIS-FreeRTOS/10.5.1/CMSIS/RTOS2/FreeRTOS/Include
+    - ./CMSIS-FreeRTOS/10.5.1/Source/include
+    - ./CMSIS_Driver/Include
+    # - ./Unity
+
+  groups:
+    - group: CMSIS_Imported
+      files:
+        # - file: ./Unity/unity_memory.c
+        # - file: ./Unity/unity_fixture.c
+        # - file: ./Unity/unity.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/timers.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/tasks.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/stream_buffer.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/queue.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/list.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/event_groups.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/Source/croutine.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/CMSIS/RTOS2/FreeRTOS/Source/ARM/clib_arm.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/CMSIS/RTOS2/FreeRTOS/Source/os_systick.c
+        - file: ./CMSIS-FreeRTOS/10.5.1/CMSIS/RTOS2/FreeRTOS/Source/cmsis_os2.c

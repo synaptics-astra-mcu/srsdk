@@ -1,0 +1,28 @@
+config DRIVER_SAMPLE_APP_ENABLED
+    bool "DRIVER_SAMPLE_APP_ENABLED"
+    help
+        This option selects driver sample application.
+
+if DRIVER_SAMPLE_APP_ENABLED
+
+choice
+    prompt "Examples Drivers"
+    optional
+    help
+        Select the driver example
+
+        Available driver sample apps
+            1. clk sample app
+            2. fatfs demo app
+            3. gpio sample app
+            4. i2c sample app
+            5. pinmux sample app
+            6. sdio sample app
+            7. spi sample app
+            8. uart sample app
+
+rsource "./*/kconfig"
+
+endchoice
+
+endif

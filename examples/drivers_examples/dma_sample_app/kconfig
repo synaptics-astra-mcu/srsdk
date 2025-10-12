@@ -1,0 +1,5 @@
+config DMA_SAMPLE_APP_ENABLED
+    bool "DMA_SAMPLE_APP"
+    depends on MODULE_DMA_ENABLED
+    help
+        This option selects DMA_SAMPLE_APP

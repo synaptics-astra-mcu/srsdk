@@ -1,0 +1,400 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+
+/**
+ * @file    k251_def_cfg.c
+ *
+ * @brief    t.b.d
+ *
+ *
+ * @details t.b.d elaboration
+ */
+
+//****************************** Include files *********************************
+
+#include "img_sensor_common.h"
+#include "k251_def_cfg.h"
+
+
+SensorSetting_t  sensor_default_setting_app_k251_4[] = {
+		// IMGP SETINFO
+		//  config_rx.image_prop.fmt = COLOR_FMT_BAYER10;
+		//	config_rx.image_prop.width = 2000;		// hres
+		//	config_rx.image_prop.height = 2000;		// vres
+		//	config_rx.image_prop.lanes = 2;
+		//	config_rx.image_prop.dphy_freq = 864000;
+#if (CONFIG_K251_2000x2000_MIPI864MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ == 1)
+		{Sensor_I2C_Master_W, 0x12, 0x40},
+		{Sensor_I2C_Master_W, 0x48, 0xA3},
+		{Sensor_I2C_Master_W, 0x48, 0x23},
+		{Sensor_I2C_Master_W, 0x0E, 0x11},
+		{Sensor_I2C_Master_W, 0x0F, 0x0C},
+		{Sensor_I2C_Master_W, 0x10, 0x48},
+		{Sensor_I2C_Master_W, 0x11, 0x80},
+		{Sensor_I2C_Master_W, 0x46, 0x18},
+		{Sensor_I2C_Master_W, 0x0D, 0xA0},
+		{Sensor_I2C_Master_W, 0x57, 0x60},
+		{Sensor_I2C_Master_W, 0x58, 0x18},
+		{Sensor_I2C_Master_W, 0x5F, 0x41},
+		{Sensor_I2C_Master_W, 0x60, 0x20},
+		{Sensor_I2C_Master_W, 0x20, 0x80},
+		{Sensor_I2C_Master_W, 0x21, 0x02},
+		{Sensor_I2C_Master_W, 0x22, 0xCA},
+		{Sensor_I2C_Master_W, 0x23, 0x08},
+		{Sensor_I2C_Master_W, 0x24, 0xF4},
+		{Sensor_I2C_Master_W, 0x25, 0xD0},
+		{Sensor_I2C_Master_W, 0x26, 0x71},
+		{Sensor_I2C_Master_W, 0x27, 0x45},
+		{Sensor_I2C_Master_W, 0x28, 0x15},
+		{Sensor_I2C_Master_W, 0x29, 0x02},
+		{Sensor_I2C_Master_W, 0x2A, 0x40},
+		{Sensor_I2C_Master_W, 0x2B, 0x12},
+		{Sensor_I2C_Master_W, 0x2C, 0x03},
+		{Sensor_I2C_Master_W, 0x2D, 0x00},
+		{Sensor_I2C_Master_W, 0x2E, 0xFA},
+		{Sensor_I2C_Master_W, 0x2F, 0x04},
+		{Sensor_I2C_Master_W, 0x41, 0xEA},
+		{Sensor_I2C_Master_W, 0x42, 0x03},
+		{Sensor_I2C_Master_W, 0x47, 0x46},
+		{Sensor_I2C_Master_W, 0x76, 0xC4},
+		{Sensor_I2C_Master_W, 0x77, 0x09},
+		{Sensor_I2C_Master_W, 0x80, 0x01},
+		{Sensor_I2C_Master_W, 0xAF, 0x12},
+		{Sensor_I2C_Master_W, 0x1D, 0x00},
+		{Sensor_I2C_Master_W, 0x1E, 0x04},
+		{Sensor_I2C_Master_W, 0x6C, 0x40},
+		{Sensor_I2C_Master_W, 0x68, 0x00},
+		{Sensor_I2C_Master_W, 0x9E, 0xF8},
+		{Sensor_I2C_Master_W, 0x0C, 0x30},
+		{Sensor_I2C_Master_W, 0x6F, 0x80},
+		{Sensor_I2C_Master_W, 0x6E, 0x2C},
+		{Sensor_I2C_Master_W, 0x70, 0xF9},
+		{Sensor_I2C_Master_W, 0x71, 0xBD},
+		{Sensor_I2C_Master_W, 0x72, 0xCE},
+		{Sensor_I2C_Master_W, 0x73, 0x5A},
+		{Sensor_I2C_Master_W, 0x74, 0x02},
+		{Sensor_I2C_Master_W, 0x78, 0x9B},
+		{Sensor_I2C_Master_W, 0x89, 0x01},
+		{Sensor_I2C_Master_W, 0x6B, 0x20},
+		{Sensor_I2C_Master_W, 0x86, 0x40},
+		{Sensor_I2C_Master_W, 0x08, 0x02},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x54, 0x01},
+		{Sensor_I2C_Master_W, 0x63, 0x3F},
+		{Sensor_I2C_Master_W, 0x69, 0xFF},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x30, 0x8D},
+		{Sensor_I2C_Master_W, 0x31, 0x08},
+		{Sensor_I2C_Master_W, 0x32, 0x28},
+		{Sensor_I2C_Master_W, 0x33, 0x60},
+		{Sensor_I2C_Master_W, 0x34, 0x38},
+		{Sensor_I2C_Master_W, 0x35, 0x38},
+		{Sensor_I2C_Master_W, 0x3A, 0xAF},
+		{Sensor_I2C_Master_W, 0x45, 0x09},
+		{Sensor_I2C_Master_W, 0x56, 0x12},
+		{Sensor_I2C_Master_W, 0x59, 0x48},
+		{Sensor_I2C_Master_W, 0x61, 0x18},
+		{Sensor_I2C_Master_W, 0x64, 0xC0},
+		{Sensor_I2C_Master_W, 0x7F, 0x46},
+		{Sensor_I2C_Master_W, 0x85, 0x40},
+		{Sensor_I2C_Master_W, 0x8A, 0x00},
+		{Sensor_I2C_Master_W, 0x8D, 0x6F},
+		{Sensor_I2C_Master_W, 0x91, 0x58},
+		{Sensor_I2C_Master_W, 0x93, 0x45},
+		{Sensor_I2C_Master_W, 0x94, 0xE0},
+		{Sensor_I2C_Master_W, 0x9B, 0x8F},
+		{Sensor_I2C_Master_W, 0x9F, 0x50},
+		{Sensor_I2C_Master_W, 0xA4, 0x87},
+		{Sensor_I2C_Master_W, 0xA6, 0x02},
+		{Sensor_I2C_Master_W, 0xA7, 0x80},
+		{Sensor_I2C_Master_W, 0xA9, 0x48},
+		{Sensor_I2C_Master_W, 0xAA, 0x80},
+		{Sensor_I2C_Master_W, 0xB0, 0x84},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x65, 0x0D},
+		{Sensor_I2C_Master_W, 0x6B, 0x80},
+		{Sensor_I2C_Master_W, 0x6D, 0x10},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x5A, 0x21},
+		{Sensor_I2C_Master_W, 0x5B, 0xE1},
+		{Sensor_I2C_Master_W, 0x5C, 0x20},
+		{Sensor_I2C_Master_W, 0x5D, 0x14},
+		{Sensor_I2C_Master_W, 0x5E, 0x93},
+		{Sensor_I2C_Master_W, 0x65, 0x32},
+		{Sensor_I2C_Master_W, 0x66, 0x00},
+		{Sensor_I2C_Master_W, 0x67, 0x42},
+		{Sensor_I2C_Master_W, 0x69, 0x74},
+		{Sensor_I2C_Master_W, 0x6A, 0x28},
+		{Sensor_I2C_Master_W, 0x7A, 0x00},
+		{Sensor_I2C_Master_W, 0x8F, 0x90},
+		{Sensor_I2C_Master_W, 0xA5, 0xA7},
+		{Sensor_I2C_Master_W, 0x97, 0x20},
+		{Sensor_I2C_Master_W, 0x13, 0x81},
+		{Sensor_I2C_Master_W, 0x96, 0x84},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x75, 0x80},
+		{Sensor_I2C_Master_W, 0x76, 0x32},
+		{Sensor_I2C_Master_W, 0x74, 0x15},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x50, 0x02},
+		{Sensor_I2C_Master_W, 0x49, 0x10},
+		{Sensor_I2C_Master_W, 0x7E, 0xD8},
+		{Sensor_I2C_Master_W, 0x8C, 0xFF},
+		{Sensor_I2C_Master_W, 0x8E, 0x00},
+		{Sensor_I2C_Master_W, 0x8B, 0x01},
+		{Sensor_I2C_Master_W, 0xBC, 0x11},
+		{Sensor_I2C_Master_W, 0x82, 0x00},
+		{Sensor_I2C_Master_W, 0x19, 0x20},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x65, 0x0D},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		//{Sensor_I2C_Master_W, 0x12, 0x00},
+		{Sensor_I2C_Master_W, 0x48, 0xA3},
+		{Sensor_I2C_Master_W, 0x48, 0x23},
+#endif
+};
+
+SensorSetting_t  sensor_default_setting_app_k251_parallel[] = {
+		// IMGP SETINFO
+		// hres  = 500
+		// vres  = 500
+#if (CONFIG_K251_500x500_PARALLEL_5FPS_MCLK24MHZ == 1)
+		{Sensor_I2C_Master_W, 0x12, 0x40},
+		{Sensor_I2C_Master_W, 0x48, 0xA3},
+		{Sensor_I2C_Master_W, 0x48, 0x23},
+		{Sensor_I2C_Master_W, 0x0E, 0x11},
+		{Sensor_I2C_Master_W, 0x0F, 0x0C},
+		{Sensor_I2C_Master_W, 0x10, 0x48},
+		{Sensor_I2C_Master_W, 0x11, 0x80},
+		{Sensor_I2C_Master_W, 0x46, 0x18},
+		{Sensor_I2C_Master_W, 0x0D, 0xA0},
+		{Sensor_I2C_Master_W, 0x57, 0x60},
+		{Sensor_I2C_Master_W, 0x58, 0x18},
+		{Sensor_I2C_Master_W, 0x5F, 0x41},
+		{Sensor_I2C_Master_W, 0x60, 0x20},
+		{Sensor_I2C_Master_W, 0x20, 0x80},
+		{Sensor_I2C_Master_W, 0x21, 0x02},
+		{Sensor_I2C_Master_W, 0x22, 0xCA},
+		{Sensor_I2C_Master_W, 0x23, 0x08},
+		{Sensor_I2C_Master_W, 0x24, 0xF4},
+		{Sensor_I2C_Master_W, 0x25, 0xD0},
+		{Sensor_I2C_Master_W, 0x26, 0x71},
+		{Sensor_I2C_Master_W, 0x27, 0x45},
+		{Sensor_I2C_Master_W, 0x28, 0x15},
+		{Sensor_I2C_Master_W, 0x29, 0x02},
+		{Sensor_I2C_Master_W, 0x2A, 0x40},
+		{Sensor_I2C_Master_W, 0x2B, 0x12},
+		{Sensor_I2C_Master_W, 0x2C, 0x03},
+		{Sensor_I2C_Master_W, 0x2D, 0x00},
+		{Sensor_I2C_Master_W, 0x2E, 0xFA},
+		{Sensor_I2C_Master_W, 0x2F, 0x04},
+		{Sensor_I2C_Master_W, 0x41, 0xEA},
+		{Sensor_I2C_Master_W, 0x42, 0x03},
+		{Sensor_I2C_Master_W, 0x47, 0x46},
+		{Sensor_I2C_Master_W, 0x76, 0xC4},
+		{Sensor_I2C_Master_W, 0x77, 0x09},
+		{Sensor_I2C_Master_W, 0x80, 0x01},
+		{Sensor_I2C_Master_W, 0xAF, 0x12},
+		{Sensor_I2C_Master_W, 0x1D, 0x00},
+		{Sensor_I2C_Master_W, 0x1E, 0x04},
+		{Sensor_I2C_Master_W, 0x6C, 0x40},
+		{Sensor_I2C_Master_W, 0x68, 0x00},
+		{Sensor_I2C_Master_W, 0x9E, 0xF8},
+		{Sensor_I2C_Master_W, 0x0C, 0x30},
+		{Sensor_I2C_Master_W, 0x6F, 0x80},
+		{Sensor_I2C_Master_W, 0x6E, 0x2C},
+		{Sensor_I2C_Master_W, 0x70, 0xF9},
+		{Sensor_I2C_Master_W, 0x71, 0xBD},
+		{Sensor_I2C_Master_W, 0x72, 0xCE},
+		{Sensor_I2C_Master_W, 0x73, 0x5A},
+		{Sensor_I2C_Master_W, 0x74, 0x02},
+		{Sensor_I2C_Master_W, 0x78, 0x9B},
+		{Sensor_I2C_Master_W, 0x89, 0x01},
+		{Sensor_I2C_Master_W, 0x6B, 0x20},
+		{Sensor_I2C_Master_W, 0x86, 0x40},
+		{Sensor_I2C_Master_W, 0x08, 0x02},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x54, 0x01},
+		{Sensor_I2C_Master_W, 0x63, 0x3F},
+		{Sensor_I2C_Master_W, 0x69, 0xFF},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x30, 0x8D},
+		{Sensor_I2C_Master_W, 0x31, 0x08},
+		{Sensor_I2C_Master_W, 0x32, 0x28},
+		{Sensor_I2C_Master_W, 0x33, 0x60},
+		{Sensor_I2C_Master_W, 0x34, 0x38},
+		{Sensor_I2C_Master_W, 0x35, 0x38},
+		{Sensor_I2C_Master_W, 0x3A, 0xAF},
+		{Sensor_I2C_Master_W, 0x45, 0x09},
+		{Sensor_I2C_Master_W, 0x56, 0x12},
+		{Sensor_I2C_Master_W, 0x59, 0x48},
+		{Sensor_I2C_Master_W, 0x61, 0x18},
+		{Sensor_I2C_Master_W, 0x64, 0xC0},
+		{Sensor_I2C_Master_W, 0x7F, 0x46},
+		{Sensor_I2C_Master_W, 0x85, 0x40},
+		{Sensor_I2C_Master_W, 0x8A, 0x00},
+		{Sensor_I2C_Master_W, 0x8D, 0x6F},
+		{Sensor_I2C_Master_W, 0x91, 0x58},
+		{Sensor_I2C_Master_W, 0x93, 0x45},
+		{Sensor_I2C_Master_W, 0x94, 0xE0},
+		{Sensor_I2C_Master_W, 0x9B, 0x8F},
+		{Sensor_I2C_Master_W, 0x9F, 0x50},
+		{Sensor_I2C_Master_W, 0xA4, 0x87},
+		{Sensor_I2C_Master_W, 0xA6, 0x02},
+		{Sensor_I2C_Master_W, 0xA7, 0x80},
+		{Sensor_I2C_Master_W, 0xA9, 0x48},
+		{Sensor_I2C_Master_W, 0xAA, 0x80},
+		{Sensor_I2C_Master_W, 0xB0, 0x84},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x65, 0x0D},
+		{Sensor_I2C_Master_W, 0x6B, 0x80},
+		{Sensor_I2C_Master_W, 0x6D, 0x10},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x5A, 0x21},
+		{Sensor_I2C_Master_W, 0x5B, 0xE1},
+		{Sensor_I2C_Master_W, 0x5C, 0x20},
+		{Sensor_I2C_Master_W, 0x5D, 0x14},
+		{Sensor_I2C_Master_W, 0x5E, 0x93},
+		{Sensor_I2C_Master_W, 0x65, 0x32},
+		{Sensor_I2C_Master_W, 0x66, 0x00},
+		{Sensor_I2C_Master_W, 0x67, 0x42},
+		{Sensor_I2C_Master_W, 0x69, 0x74},
+		{Sensor_I2C_Master_W, 0x6A, 0x28},
+		{Sensor_I2C_Master_W, 0x7A, 0x00},
+		{Sensor_I2C_Master_W, 0x8F, 0x90},
+		{Sensor_I2C_Master_W, 0xA5, 0xA7},
+		{Sensor_I2C_Master_W, 0x97, 0x20},
+		{Sensor_I2C_Master_W, 0x13, 0x81},
+		{Sensor_I2C_Master_W, 0x96, 0x84},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x75, 0x80},
+		{Sensor_I2C_Master_W, 0x76, 0x32},
+		{Sensor_I2C_Master_W, 0x74, 0x15},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x50, 0x02},
+		{Sensor_I2C_Master_W, 0x49, 0x10},
+		{Sensor_I2C_Master_W, 0x7E, 0xD8},
+		{Sensor_I2C_Master_W, 0x8C, 0xFF},
+		{Sensor_I2C_Master_W, 0x8E, 0x00},
+		{Sensor_I2C_Master_W, 0x8B, 0x01},
+		{Sensor_I2C_Master_W, 0xBC, 0x11},
+		{Sensor_I2C_Master_W, 0x82, 0x00},
+		{Sensor_I2C_Master_W, 0x19, 0x20},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x65, 0x0D},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x12, 0x00},
+		{Sensor_I2C_Master_W, 0x48, 0xA3},
+		{Sensor_I2C_Master_W, 0x48, 0x23},
+		{Sensor_I2C_Master_W, 0x84, 0x04},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x68, 0x02},
+		{Sensor_I2C_Master_W, 0x6C, 0x01},
+		{Sensor_I2C_Master_W, 0x63, 0x3C},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x0E, 0x9F},
+		{Sensor_I2C_Master_W, 0x0F, 0x0C},
+		{Sensor_I2C_Master_W, 0x46, 0x12},
+		{Sensor_I2C_Master_W, 0x48, 0x32},
+		{Sensor_I2C_Master_W, 0x30, 0x84},
+		{Sensor_I2C_Master_W, 0x31, 0x0F},
+		{Sensor_I2C_Master_W, 0x35, 0x34},
+		{Sensor_I2C_Master_W, 0x59, 0x38},
+		{Sensor_I2C_Master_W, 0x5D, 0x06},
+		{Sensor_I2C_Master_W, 0x85, 0x0E},
+		{Sensor_I2C_Master_W, 0x20, 0x80},
+		{Sensor_I2C_Master_W, 0x21, 0x07},
+		{Sensor_I2C_Master_W, 0x22, 0x71},
+		{Sensor_I2C_Master_W, 0x23, 0x02},
+		{Sensor_I2C_Master_W, 0x24, 0xE8},
+		{Sensor_I2C_Master_W, 0x25, 0xF4},
+		{Sensor_I2C_Master_W, 0x26, 0x13},
+		{Sensor_I2C_Master_W, 0x27, 0x50},
+		{Sensor_I2C_Master_W, 0x29, 0x02},
+		{Sensor_I2C_Master_W, 0x2A, 0x40},
+		{Sensor_I2C_Master_W, 0x2B, 0x12},
+		{Sensor_I2C_Master_W, 0x2C, 0x03},
+		{Sensor_I2C_Master_W, 0x41, 0xEA},
+		{Sensor_I2C_Master_W, 0x80, 0x00},
+		{Sensor_I2C_Master_W, 0xAF, 0x22},
+		{Sensor_I2C_Master_W, 0xAB, 0x14},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x60, 0x03},
+		{Sensor_I2C_Master_W, 0x6A, 0x70},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x1D, 0xFF},
+		{Sensor_I2C_Master_W, 0x1E, 0x3F},
+		{Sensor_I2C_Master_W, 0x28, 0x0B},
+		{Sensor_I2C_Master_W, 0x33, 0x08},
+		{Sensor_I2C_Master_W, 0x49, 0x04},
+		{Sensor_I2C_Master_W, 0x57, 0x2C},
+		{Sensor_I2C_Master_W, 0x5B, 0xA1},
+		{Sensor_I2C_Master_W, 0x5C, 0x0C},
+		{Sensor_I2C_Master_W, 0x5E, 0xB3},
+		{Sensor_I2C_Master_W, 0x64, 0x42},
+		{Sensor_I2C_Master_W, 0x66, 0xC0},
+		{Sensor_I2C_Master_W, 0x68, 0x06},
+		{Sensor_I2C_Master_W, 0x6A, 0x2D},
+		{Sensor_I2C_Master_W, 0x6C, 0xC0},
+		{Sensor_I2C_Master_W, 0x7A, 0xCC},
+		{Sensor_I2C_Master_W, 0x82, 0x90},
+		{Sensor_I2C_Master_W, 0x8D, 0x4F},
+		{Sensor_I2C_Master_W, 0x8F, 0x80},
+		{Sensor_I2C_Master_W, 0xA5, 0x06},
+		{Sensor_I2C_Master_W, 0xAA, 0x90},
+		{Sensor_I2C_Master_W, 0x14, 0x20},
+		{Sensor_I2C_Master_W, 0x63, 0x0F},
+		{Sensor_I2C_Master_W, 0xB6, 0x51},
+		{Sensor_I2C_Master_W, 0xBF, 0x01},
+		{Sensor_I2C_Master_W, 0x53, 0x40},
+		{Sensor_I2C_Master_W, 0x6D, 0x00},
+		{Sensor_I2C_Master_W, 0x69, 0x00},
+		{Sensor_I2C_Master_W, 0x6B, 0x90},
+		{Sensor_I2C_Master_W, 0xBF, 0x00},
+		{Sensor_I2C_Master_W, 0x12, 0x02},
+#endif
+};
+
+
+//**************************** Function definitions ****************************
+/**
+ * @brief	GetSizeOfSettingTable_k251_4 (void)
+ *
+ * @param	none
+ *
+ * @return	size in bytes
+ */
+
+int16_t GetSizeOfSettingTable_k251_4 (void)
+{
+	return ( STRUCT_SIZE_N(sensor_default_setting_app_k251_4, SensorSetting_t));
+}
+
+/**
+ * @brief	GetSizeOfSettingTable_k251_parallel (void)
+ *
+ * @param	none
+ *
+ * @return	size in bytes
+ */
+
+int16_t GetSizeOfSettingTable_k251_parallel (void)
+{
+	return ( STRUCT_SIZE_N(sensor_default_setting_app_k251_parallel, SensorSetting_t));
+}

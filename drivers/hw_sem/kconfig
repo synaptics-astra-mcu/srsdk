@@ -1,0 +1,6 @@
+config MODULE_HW_SEM_ENABLED
+    bool "MODULE_HW_SEM_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Hardware Semaphore driver

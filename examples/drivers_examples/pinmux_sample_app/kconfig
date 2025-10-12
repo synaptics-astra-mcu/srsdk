@@ -1,0 +1,4 @@
+config PINMUX_SAMPLE_APP
+    bool "PINMUX_SAMPLE_APP"
+    help
+        This option selects PINMUX_SAMPLE_APP

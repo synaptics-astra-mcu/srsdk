@@ -1,0 +1,14 @@
+config DAP_ENABLED 
+    bool "DAP_ENABLED" 
+    depends on !PROJECT_SR110_BOOTLOADER
+    default n
+
+config LOG_ROUTING_ENABLED
+    bool "LOG_ROUTING_ENABLED"
+    default n  
+    depends on MODULE_UART_ENABLED
+ 
+config LOG_RECEIVER_UART_ID
+    int "LOG_RECEIVER_UART_ID"
+    default 1
+    depends on LOG_ROUTING_ENABLED

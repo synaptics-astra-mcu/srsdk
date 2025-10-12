@@ -1,0 +1,40 @@
+FROM ubuntu:22.04
+
+# Set the time so the simulator doesn't exit due to time mismatch errors.
+ENV TZ=America/Chicago
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# Update package database
+RUN apt-get update -y && apt-get -y install sudo git wget make python3 python3-pyparsing python3-numpy python3-colorama
+RUN apt-get update -y && apt-get -y install libatomic1 zip unzip python-is-python3 nano
+
+RUN git config --global http.sslVerify false
+
+RUN wget https://github.com/Kitware/CMake/releases/download/v3.26.0-rc4/cmake-3.26.0-rc4-linux-x86_64.sh
+RUN bash ./cmake-3.26.0-rc4-linux-x86_64.sh --skip-license --exclude-subdir --prefix=/usr/local
+
+
+# Install CMSIS Toolbox
+RUN wget https://github.com/Open-CMSIS-Pack/cmsis-toolbox/releases/download/2.4.0/cmsis-toolbox-linux-amd64.tar.gz
+RUN tar xvf cmsis-toolbox-linux-amd64.tar.gz
+RUN cp -r cmsis-toolbox-linux-amd64 /opt/
+ENV PATH=$PATH:"/opt/cmsis-toolbox-linux-amd64/bin"
+ENV CMSIS_COMPILER_ROOT=/opt/cmsis-toolbox-linux-amd64/etc
+
+# Install Ninja build system
+RUN wget https://github.com/ninja-build/ninja/releases/download/v1.11.1/ninja-linux.zip
+RUN unzip ninja-linux.zip
+RUN cp ninja /opt/cmsis-toolbox-linux-amd64/bin/
+RUN chmod a+x /opt/cmsis-toolbox-linux-amd64/bin/*
+
+# Install ARM GCC compiler
+RUN wget -O gcc-arm-none-eabi.tar.xz https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz
+
+RUN mkdir -p /opt/gcc-arm-none-eabi
+
+RUN apt-get -y install xz-utils tar
+RUN tar -xf gcc-arm-none-eabi.tar.xz --strip-components=1 -C /opt/gcc-arm-none-eabi
+ENV PATH=$PATH:"/opt/gcc-arm-none-eabi/bin"
+ENV GCC_TOOLCHAIN_13_2_1=/opt/gcc-arm-none-eabi/bin
+
+RUN echo $PATH

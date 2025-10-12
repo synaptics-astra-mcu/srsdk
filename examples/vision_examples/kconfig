@@ -1,0 +1,57 @@
+config VISION_SAMPLE_APP_ENABLED
+    bool "VISION_SAMPLE_APP_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This option selects vision sample application.
+
+if VISION_SAMPLE_APP_ENABLED
+
+choice
+    prompt "Vision sample Application"
+    help
+        Select the example application
+
+    rsource "./*/kconfig"
+
+endchoice
+
+#FLASH CONFIGURATION
+
+config INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+depends on MODULE_ARM_NPU_ENABLED
+
+config INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+depends on MODULE_ARM_NPU_ENABLED
+
+config INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+depends on MODULE_ARM_NPU_ENABLED
+
+config INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+depends on MODULE_ARM_NPU_ENABLED
+
+config INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+depends on MODULE_ARM_NPU_ENABLED
+
+#INFERENCE CONFIGURATION
+config ONE_INPUT_INDEX
+int
+default 0
+depends on MODULE_ARM_NPU_ENABLED && VISION_SAMPLE_APP_ENABLED
+
+config MAX_TENSORS
+int
+default 10
+depends on MODULE_ARM_NPU_ENABLED && VISION_SAMPLE_APP_ENABLED
+
+
+endif # VISION_SAMPLE_APP_ENABLED

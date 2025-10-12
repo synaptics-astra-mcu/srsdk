@@ -1,0 +1,20 @@
+config MODULE_TIMERS_ENABLED
+    bool "MODULE_TIMERS_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Timers driver
+
+config MODULE_USE_SLOWCLK_TIMER_AS_SYSTICK
+    bool "MODULE_USE_SLOWCLK_TIMER_AS_SYSTICK"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Slowclock Timer module
+
+config MODULE_DEBUG_SLOWCLK_TIMER 
+    bool "MODULE_DEBUG_SLOWCLK_TIMER"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Debug Slowclock Timer module

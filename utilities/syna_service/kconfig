@@ -1,0 +1,13 @@
+config SYNA_SERVICE_ENABLED
+    bool "SYNA_SERVICE_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the syna fw services module
+
+config APP_DEFAULT_SAMPLE_APP_SAMPLE_TASK_ENABLED
+    bool "APP_DEFAULT_SAMPLE_APP_SAMPLE_TASK_ENABLED"
+    depends on SYNA_SERVICE_ENABLED
+    default n 
+    help
+        This config enables the demo tasks

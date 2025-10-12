@@ -1,0 +1,8 @@
+# Audio-mic Usecase
+
+config UC_AUDIO_MIC_ENABLED
+    bool "AUDIO_MIC_ENABLED"
+    help
+        This config enabled Audio MIC usecase.
+
+#End of Audio-mic Usecase

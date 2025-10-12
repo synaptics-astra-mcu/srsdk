@@ -1,0 +1,5 @@
+config MODULE_NVM_ENABLED 
+    bool "MODULE_NVM_ENABLED"
+    default n
+    help
+        This config enables the NVM data access module

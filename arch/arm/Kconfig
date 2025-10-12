@@ -1,0 +1,9 @@
+# Core type definition
+
+config SYNA_CPU_ARCH_ARM_CM55
+    bool
+    select SYNA_CPU_ARCH_ARM
+
+config SYNA_CPU_ARCH_ARM_CM4
+    bool
+    select SYNA_CPU_ARCH_ARM

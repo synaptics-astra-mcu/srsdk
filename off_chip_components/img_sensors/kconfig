@@ -1,0 +1,237 @@
+#Display resolutions
+
+choice
+    prompt "Display Resolution"
+    optional
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        Select the display resolution for the system.
+
+config VGA_RESOLUTION_640_480
+    bool "VGA (640x480)"
+    help
+        Enable VGA resolution support (640x480).
+        This is the standard VGA resolution suitable for most applications.
+
+config WQVGA_RESOLUTION_480_270
+    bool "WQVGA (480x270)"
+    help
+        Enable Wide Quarter VGA resolution (480x270).
+        This is a lower resolution that conserves memory and processing power.
+
+config WQVGA_RESOLUTION_512_384
+    bool "WQVGA (512x384)"
+    help
+        Enable Wide Quarter VGA resolution (480x270).
+        This is a lower resolution that conserves memory and processing power.
+
+endchoice
+
+config IMAGE_WIDTH
+    int
+    default 640 if VGA_RESOLUTION_640_480
+    default 480 if WQVGA_RESOLUTION_480_270
+    default 512 if WQVGA_RESOLUTION_512_384
+    depends on !PROJECT_SR110_BOOTLOADER
+
+config IMAGE_HEIGHT
+    int
+    default 480 if VGA_RESOLUTION_640_480
+    default 270 if WQVGA_RESOLUTION_480_270
+    default 384 if WQVGA_RESOLUTION_512_384
+    depends on !PROJECT_SR110_BOOTLOADER
+
+#model supported input
+config VGA_MODEL
+    bool "VGA_MODEL"
+    depends on VGA_RESOLUTION_640_480
+    default y
+    help
+        This config enables the VGA model.
+
+config WQVGA_MODEL
+    bool "WQVGA_MODEL"
+    depends on WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+    default y
+    help
+        This config enables the WQVGA resolution.
+
+#available sensors 
+if MODULE_IMAGE_SENSOR_ENABLED
+menu "Sensor Configuration"
+choice
+prompt "Sensors"
+depends on !PROJECT_SR110_BOOTLOADER
+optional
+
+config SENSOR_OV5647
+    bool "SENSOR_OV5647"
+    depends on MODULE_IMAGE_SENSOR_ENABLED
+    help
+        This config enables the OV5647 sensor.
+
+config SENSOR_OV02C
+    bool "SENSOR_OV02C"
+    depends on MODULE_IMAGE_SENSOR_ENABLED
+    help
+        This config enables the OV02C sensor.
+
+config SENSOR_K251
+    bool "SENSOR_K251"
+    depends on MODULE_IMAGE_SENSOR_ENABLED
+    help
+        This config enables the K251 sensor.
+
+config SENSOR_K351_SERIAL
+    bool "SENSOR_K351_SERIAL"
+    depends on MODULE_IMAGE_SENSOR_ENABLED
+    help
+        This config enables the K351_SERIAL sensor.
+
+config SENSOR_K251_PARALLEL 
+    bool "SENSOR_K251_PARALLEL"
+    depends on MODULE_IMAGE_SENSOR_ENABLED
+    help
+        This config enables the K251 Parallel sensor.
+
+config SENSOR_H63
+    bool "SENSOR_H63"
+    depends on MODULE_IMAGE_SENSOR_ENABLED 
+    help
+        This config enables the H63 sensor.
+
+endchoice #Sensors
+
+#Sensor supported configuration
+
+#OmniVision ov5647
+if SENSOR_OV5647
+
+if VGA_RESOLUTION_640_480
+config OV05647_640x480_MIPI280MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ
+    bool "OV05647_640x480_MIPI280MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to OV5647 sensor and VGA resolution.
+endif #VGA_RESOLUTION_640_480
+
+if WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+config OV05647_480x270_MIPI550MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ
+    bool "OV05647_480x270_MIPI550MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to OV5647 sensor and VGA resolution.
+endif #WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+
+endif #SENSOR_OV5647
+
+
+#OmniVision ov02C
+if SENSOR_OV02C
+
+if VGA_RESOLUTION_640_480
+config OV02C10_640x480_MIPI1500MBPS_LINEAR10_60FPS_1LANE_MCLK24MHZ
+    bool "OV02C10_640x480_MIPI1500MBPS_LINEAR10_60FPS_1LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to OV02C sensor and VGA resolution.
+endif #VGA_RESOLUTION_640_480
+
+if WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+config OV02C10_480x270_MIPI1500MBPS_LINEAR10_60FPS_1LANE_MCLK24MHZ
+    bool "OV02C10_480x270_MIPI1500MBPS_LINEAR10_60FPS_1LANE_MCLK24MHZ"
+    default y 
+    help
+        This enables the sensor configuration corresponding to OV02C sensor and WQVGA resolution.
+endif #WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+
+if MODULE_LP_SENSE_ENABLED
+
+if VGA_RESOLUTION_640_480
+config OV02C10_640x480_MIPI140MBPS_LINEAR8_3FPS_1LANE_MCLK24MHZ
+    bool "OV02C10_640x480_MIPI140MBPS_LINEAR8_3FPS_1LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to OV02C sensor and VGA resolution.
+endif #VGA_RESOLUTION_640_480
+
+if WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+config OV02C10_480x270_MIPI160MBPS_LINEAR8_30FPS_1LANE_MCLK24MHZ
+    bool "OV02C10_480x270_MIPI160MBPS_LINEAR8_30FPS_1LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to OV02C sensor and WQVGA resolution.
+endif #WQVGA_RESOLUTION_480_270 || WQVGA_RESOLUTION_512_384 
+
+endif #MODULE_LP_SENSE_ENABLED
+
+endif #SENSOR_OV02C
+
+if SENSOR_K251
+config K251_2000x2000_MIPI864MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ
+    bool "K251_2000x2000_MIPI864MBPS_LINEAR10_30FPS_2LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to K251 sensor.
+endif #SENSOR_K251
+
+if SENSOR_K351_SERIAL
+if WQVGA_RESOLUTION_512_384
+config K351_500x500_SERIAL_LINEAR8_4FPS_MCLK24MHZ
+    bool "K351_500x500_SERIAL_LINEAR8_4FPS_MCLK24MHZ"
+    default y
+    help
+        This enables the 500X500 sensor configuration for K351_SERIAL sensor.
+endif #WQVGA_RESOLUTION_512_384
+
+config IIF_SENSING
+    bool "IIF_SENSING"
+    # default y
+    help
+        This config enables iif_sensing.
+endif #SENSOR_K351_SERIAL
+
+if SENSOR_K251_PARALLEL
+config K251_500x500_PARALLEL_5FPS_MCLK24MHZ
+    bool "K251_500x500_PARALLEL_5FPS_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to K251 Parallel sensor.
+endif #SENSOR_K251_PARALLEL
+
+if SENSOR_H63
+
+config H63_640x360_MIPI432MBPS_LINEAR10_10FPS_1LANE_MCLK24MHZ
+    bool "H63_640x360_MIPI432MBPS_LINEAR10_10FPS_1LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to H63 sensor.
+
+config H63_1280x720_MIPI864MBPS_LINEAR10_30FPS_1LANE_MCLK24MHZ
+    bool "H63_1280x720_MIPI864MBPS_LINEAR10_30FPS_1LANE_MCLK24MHZ"
+    default y
+    help
+        This enables the sensor configuration corresponding to H63 sensor.
+
+endif #SENSOR_H63
+
+#  Sensor supported configuration (not in use)
+
+# ov02c
+
+config OV02C10_1920x1080_MIPI1500MBPS_LINEAR8_60FPS_1LANE_MCLK24MHZ
+    bool "OV02C10_1920x1080_MIPI1500MBPS_LINEAR8_60FPS_1LANE_MCLK24MHZ"
+    default n
+    depends on SENSOR_OV02C
+    help
+        This enables the sensor configuration corresponding to OV02C sensor.
+
+config OV02C10_1920x1080_MIPI1500MBPS_LINEAR8_60FPS_2LANE_MCLK24MHZ
+    bool "OV02C10_1920x1080_MIPI1500MBPS_LINEAR8_60FPS_2LANE_MCLK24MHZ"
+    default n
+    depends on SENSOR_OV02C
+    help
+        This enables the sensor configuration corresponding to OV02C sensor.
+
+endmenu #sensor configuration
+endif

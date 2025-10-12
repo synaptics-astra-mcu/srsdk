@@ -1,0 +1,17 @@
+config AUDIO_SAMPLE_APP_ENABLED
+    bool "AUDIO_SAMPLE_APP_ENABLED"
+    select MODULE_I2S_ENABLED
+    help
+        This option selects audio sample application.
+
+if AUDIO_SAMPLE_APP_ENABLED
+
+choice
+    prompt "Audio sample Application"
+    help
+        Select the example application
+
+    rsource "./*/kconfig"
+
+endchoice
+endif # AUDIO_SAMPLE_APP_ENABLED

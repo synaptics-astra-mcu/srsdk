@@ -1,0 +1,5 @@
+config SPI_SAMPLE_APP_ENABLED
+    bool "SPI_SAMPLE_APP_ENABLED"
+    depends on MODULE_SPI_ENABLED
+    help
+        This option selects SPI_SAMPLE_APP

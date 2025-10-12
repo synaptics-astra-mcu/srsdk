@@ -1,0 +1,6 @@
+config MODULE_DATA_FLOW_ENABLED
+    bool "MODULE_DATA_FLOW_ENABLED"
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Data Flow module

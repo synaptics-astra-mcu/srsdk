@@ -1,0 +1,99 @@
+2025-08-20 19:15:01 - INFO -  The SRSDK Image Generator Version is: 5.0.12
+2025-08-20 19:15:01 - INFO -  We Will Generate Images for Chip B0
+2025-08-20 19:15:01 - INFO -  Flash Full Image Required = True, Host Full Image required = True
+2025-08-20 19:15:01 - INFO -  SPK File: C:\rc_package_20_08\srsdk\tools\SPK\3.0\ASIC\Secure\Developement\spk_rc3_0_secure_otpk_0605.bin
+2025-08-20 19:15:01 - INFO -  APBL File: C:\rc_package_20_08\srsdk\out\sr110_bootloader\release\sr110_bootloader.elf
+2025-08-20 19:15:01 - INFO -  M55 FW File: C:\rc_package_20_08\srsdk\out\sr110_cm55_fw\release\sr110_cm55_fw.elf
+2025-08-20 19:15:01 - INFO -  Create SPK Image for Host Loading: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Host\Components\0_spk_rc3_0_secure_otpk_0605_host_secured.bin
+2025-08-20 19:15:01 - INFO -  Run Time for SPK = 0.02 seconds
+2025-08-20 19:15:01 - INFO -  Create SPK Image for Flash Loading: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\0_spk_rc3_0_secure_otpk_0605_flash_secured.bin
+2025-08-20 19:15:01 - INFO -  Run Time for SPK = 0.04 seconds
+2025-08-20 19:15:01 - INFO - APBL AXF section name = .text, address = 0x33e80000, section_size = 0x8e50 bytes
+2025-08-20 19:15:01 - INFO - APBL AXF section name = .gnu.sgstubs, address = 0x33e88e60, section_size = 0x20 bytes
+2025-08-20 19:15:01 - INFO -  Run time for Method Convert from Axf C:\rc_package_20_08\srsdk\out\sr110_bootloader\release\sr110_bootloader.elf to Bin = 0.29 seconds
+2025-08-20 19:15:01 - INFO -  Create APBL Image for Host Loading: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Host\Components\1_sr110_bootloader_host_secured.bin
+2025-08-20 19:15:01 - INFO -  APBL exe address = 0x33e80000
+2025-08-20 19:15:06 - INFO -  Run time for run_Genx_secured = 4.76 seconds
+2025-08-20 19:15:06 - INFO -  Run Time for Host Image APBL = 5.14 seconds
+2025-08-20 19:15:06 - INFO -  Create APBL Images for Flash Loading: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\1_sr110_bootloader_flash_secured.bin
+2025-08-20 19:15:06 - INFO -  APBL exe address = 0x33e80000
+2025-08-20 19:15:11 - INFO -  Run time for run_Genx_secured = 4.5 seconds
+2025-08-20 19:15:11 - INFO -  Run Time for Flash Image APBL = 4.74 seconds
+2025-08-20 19:15:11 - WARNING -  There is an Empty Sector in the FW: name = EMPTY_1, size = 0x00000004, address = 0x33eaa140. 
+ The Data from this sector will be Not added to the final image
+2025-08-20 19:15:11 - WARNING -  There is an Empty Sector in the FW: name = EMPTY_2, size = 0x00000004, address = 0x33eaa200. 
+ The Data from this sector will be Not added to the final image
+2025-08-20 19:15:11 - INFO -  Add FW m55: C:\rc_package_20_08\srsdk\out\sr110_cm55_fw\release\sr110_cm55_fw.elf to SDK Image File: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Host\Components\2_SDK_host_image_secured.bin
+2025-08-20 19:15:11 - INFO -  Image M55 section name = ER_S_ITCM_START, section address = 0x10000000, section size = 0x3130 bytes
+2025-08-20 19:15:16 - INFO -  Run time for run_Genx_secured = 4.89 seconds
+2025-08-20 19:15:16 - INFO -  Image M55 exe address = 0x10000000, Intermediate address = 0x33e93000
+2025-08-20 19:15:16 - INFO -  Image M55 section name = .ARM.exidx, section address = 0x10003130, section size = 0x8 bytes
+2025-08-20 19:15:21 - INFO -  Run time for run_Genx_secured = 4.44 seconds
+2025-08-20 19:15:21 - INFO -  Image M55 exe address = 0x10003130, Intermediate address = 0x33e93000
+2025-08-20 19:15:21 - INFO -  Image M55 section name = ER_S_SRAM_START, section address = 0x33e93000, section size = 0x170dc bytes
+2025-08-20 19:15:26 - INFO -  Run time for run_Genx_secured = 4.71 seconds
+2025-08-20 19:15:26 - INFO -  Image M55 exe address = 0x33e93000, Intermediate address = 0x33e92d80
+2025-08-20 19:15:26 - INFO -  Image M55 section name = .gnu.sgstubs, section address = 0x33eaa0e0, section size = 0x20 bytes
+2025-08-20 19:15:30 - INFO -  Run time for run_Genx_secured = 4.28 seconds
+2025-08-20 19:15:30 - INFO -  Image M55 exe address = 0x33eaa0e0, Intermediate address = 0x33e92d80
+2025-08-20 19:15:30 - INFO -  Image M55 section name = .copy.table, section address = 0x33eaa100, section size = 0x18 bytes
+2025-08-20 19:15:35 - INFO -  Run time for run_Genx_secured = 4.2 seconds
+2025-08-20 19:15:35 - INFO -  Image M55 exe address = 0x33eaa100, Intermediate address = 0x33e92d80
+2025-08-20 19:15:35 - INFO -  Image M55 section name = .zero.table, section address = 0x33eaa118, section size = 0x10 bytes
+2025-08-20 19:15:39 - INFO -  Run time for run_Genx_secured = 4.55 seconds
+2025-08-20 19:15:39 - INFO -  Image M55 exe address = 0x33eaa118, Intermediate address = 0x33e92d80
+2025-08-20 19:15:39 - INFO -  Image M55 section name = ER_DATA_CACHED, section address = 0x33eaa160, section size = 0x84 bytes
+2025-08-20 19:15:43 - INFO -  Run time for run_Genx_secured = 4.11 seconds
+2025-08-20 19:15:43 - INFO -  Image M55 exe address = 0x33eaa160, Intermediate address = 0x33e92d80
+2025-08-20 19:15:43 - INFO -  Image M55 section name = .data, section address = 0x33eab208, section size = 0x2224 bytes
+2025-08-20 19:15:48 - INFO -  Run time for run_Genx_secured = 4.12 seconds
+2025-08-20 19:15:48 - INFO -  Image M55 exe address = 0x33eab208, Intermediate address = 0x33e92d80
+2025-08-20 19:15:48 - INFO -  Run Time for Host Image M55 = 36.46 seconds
+2025-08-20 19:15:48 - WARNING -  There is an Empty Sector in the FW: name = EMPTY_1, size = 0x00000004, address = 0x33eaa140. 
+ The Data from this sector will be Not added to the final image
+2025-08-20 19:15:48 - WARNING -  There is an Empty Sector in the FW: name = EMPTY_2, size = 0x00000004, address = 0x33eaa200. 
+ The Data from this sector will be Not added to the final image
+2025-08-20 19:15:48 - INFO -  Add FW m55: C:\rc_package_20_08\srsdk\out\sr110_cm55_fw\release\sr110_cm55_fw.elf to SDK Image File: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\2_SDK_flash_image_secured.bin
+2025-08-20 19:15:48 - INFO -  Image M55 SDKImage_A_Offset = 0x4d000 
+2025-08-20 19:15:48 - INFO -  Image M55 section name = ER_S_ITCM_START, section address = 0x10000000, section size = 0x3130 bytes
+2025-08-20 19:15:53 - INFO -  Run time for Method run_Genx_non_secured = 5.11 seconds
+2025-08-20 19:15:53 - INFO -  Image M55 exe address = 0x10000000, Intermediate address = 0x4d020
+2025-08-20 19:15:53 - INFO -  Image M55 section name = .ARM.exidx, section address = 0x10003130, section size = 0x8 bytes
+2025-08-20 19:15:58 - INFO -  Run time for Method run_Genx_non_secured = 4.31 seconds
+2025-08-20 19:15:58 - INFO -  Image M55 exe address = 0x10003130, Intermediate address = 0x503e0
+2025-08-20 19:15:58 - INFO -  Image M55 section name = ER_S_SRAM_START, section address = 0x33e93000, section size = 0x170dc bytes
+2025-08-20 19:16:02 - INFO -  Run time for Method run_Genx_non_secured = 4.31 seconds
+2025-08-20 19:16:02 - INFO -  Image M55 exe address = 0x33e93000, Intermediate address = 0x50680
+2025-08-20 19:16:02 - INFO -  Image M55 section name = .gnu.sgstubs, section address = 0x33eaa0e0, section size = 0x20 bytes
+2025-08-20 19:16:06 - INFO -  Run time for Method run_Genx_non_secured = 4.14 seconds
+2025-08-20 19:16:06 - INFO -  Image M55 exe address = 0x33eaa0e0, Intermediate address = 0x679e0
+2025-08-20 19:16:06 - INFO -  Image M55 section name = .copy.table, section address = 0x33eaa100, section size = 0x18 bytes
+2025-08-20 19:16:10 - INFO -  Run time for Method run_Genx_non_secured = 4.02 seconds
+2025-08-20 19:16:10 - INFO -  Image M55 exe address = 0x33eaa100, Intermediate address = 0x67c80
+2025-08-20 19:16:10 - INFO -  Image M55 section name = .zero.table, section address = 0x33eaa118, section size = 0x10 bytes
+2025-08-20 19:16:16 - INFO -  Run time for Method run_Genx_non_secured = 5.86 seconds
+2025-08-20 19:16:16 - INFO -  Image M55 exe address = 0x33eaa118, Intermediate address = 0x67f20
+2025-08-20 19:16:16 - INFO -  Image M55 section name = ER_DATA_CACHED, section address = 0x33eaa160, section size = 0x84 bytes
+2025-08-20 19:16:21 - INFO -  Run time for Method run_Genx_non_secured = 4.6 seconds
+2025-08-20 19:16:21 - INFO -  Image M55 exe address = 0x33eaa160, Intermediate address = 0x681c0
+2025-08-20 19:16:21 - INFO -  Image M55 section name = .data, section address = 0x33eab208, section size = 0x2224 bytes
+2025-08-20 19:16:26 - INFO -  Run time for Method run_Genx_non_secured = 5.02 seconds
+2025-08-20 19:16:26 - INFO -  Image M55 exe address = 0x33eab208, Intermediate address = 0x684e0
+2025-08-20 19:16:26 - INFO -  Image M55 start address = 0x3c04d000
+2025-08-20 19:16:31 - INFO -  Run time for run_Genx_AXI_Crypto = 4.77 seconds
+2025-08-20 19:16:31 - INFO -  Run Time for Flash Image M55 = 43.32 seconds
+2025-08-20 19:16:31 - INFO -  Create NVM File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\nvm_secured.bin 
+2025-08-20 19:16:31 - INFO -  Createted full image: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Host\B0_host_full_image_secured.bin
+2025-08-20 19:16:31 - INFO -  Created Attribute file: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\Attr_A_W25Q128_67Mhz.bin; flash_type: W25Q128; flash_freq 67
+2025-08-20 19:16:31 - INFO -  Created Attribute file: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\Attr_B_W25Q128_67Mhz.bin; flash_type: W25Q128; flash_freq 67
+2025-08-20 19:16:31 - INFO -  Run Time Attributes = 0.01 seconds
+2025-08-20 19:16:31 - INFO -  Createted full image: C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\B0_flash_full_image_W25Q128_67Mhz_secured.bin
+2025-08-20 19:16:31 - INFO -  Create SPK Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\SPK_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create SPK Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\APBL_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create SPK and APBL Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\SPK_APBL_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create APBL and SDK Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\APBL_SDK_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create SDK FW Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\SDK_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create SPK and SDK FW Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\SPK_SDK_secured.bin 
+2025-08-20 19:16:31 - INFO -  Create SPK, APBL and SDK FW Update File C:\rc_package_20_08\srsdk\tools\syna_toolkit\syna_tool\bin\Output\B0_Flash\Components\SPK_APBL_SDK_secured.bin 
+2025-08-20 19:16:31 - INFO -  Images Generated Successfully!
+2025-08-20 19:16:31 - INFO -  Total (Approximately) Run Time = 176.96 seconds

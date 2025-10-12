@@ -1,0 +1,17 @@
+#SRSDK Utilities - CMakeLists.txt
+
+add_subdirectory(common)
+add_subdirectory(dap)
+add_subdirectory(dmem)
+add_subdirectory(flash_aux)
+add_subdirectory(fw_update)
+add_subdirectory(host_api)
+add_subdirectory(image_processing)
+add_subdirectory(logger)
+add_subdirectory(mailbox)
+add_subdirectory(nvm)
+add_subdirectory(profiler)
+add_subdirectory(reg_logger)
+add_subdirectory(shell)
+add_subdirectory(syna_service)
+add_subdirectory(sys_event)

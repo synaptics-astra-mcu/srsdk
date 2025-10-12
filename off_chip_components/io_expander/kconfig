@@ -1,0 +1,5 @@
+config IO_EXPANDER_SLV_ADDR
+hex 
+default 0x20 if BOARD_SR110_RDK
+default 0x27 if BOARD_SR110_EVB
+depends on MODULE_I2C_ENABLED

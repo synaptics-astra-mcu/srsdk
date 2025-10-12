@@ -1,0 +1,4 @@
+config FATFS_DEMO_APP
+    bool "FATFS_DEMO_APP"
+    help
+        This option selects FATFS_Demo_Application

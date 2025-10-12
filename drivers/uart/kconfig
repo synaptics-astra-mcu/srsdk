@@ -1,0 +1,114 @@
+config MODULE_UART_ENABLED
+    bool "MODULE_UART_ENABLED"
+    default n
+    help
+        This config enables the UART driver
+
+#UART configuration
+
+config MODULE_UART_0_ENABLED
+    bool "MODULE_UART_0_ENABLED"
+    depends on MODULE_UART_ENABLED && (!BOARD_SR110_RDK || UART_SAMPLE_APP || UNITY_TEST || \
+                                (UC_DOORBELL_ENABLED && MODULE_SPI_ENABLED ) || MODULE_SPI_ENABLED)
+    default y
+    help
+        This config enables the UART 0 driver
+
+config MODULE_UART_0_DMA_ENABLED
+    bool "MODULE_UART_0_DMA_ENABLED"
+    default n
+    depends on MODULE_UART_0_ENABLED && MODULE_DMA_ENABLED
+    help
+        This config enables the UART_0 DMA driver
+
+config MODULE_UART_0_CMSIS_ENABLED
+    bool "MODULE_UART_0_CMSIS_ENABLED"
+    default n
+    depends on MODULE_UART_0_ENABLED
+    help
+        This config enables the UART_0 CMSIS driver
+
+config MODULE_UART_0_HIGH_BAUD_RATE
+    int "MODULE_UART_0_HIGH_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_0_ENABLED
+    help
+        This configures the High Baud Rate for UART_0 driver
+
+config MODULE_UART_1_ENABLED
+    bool "MODULE_UART_1_ENABLED"
+    default y
+    depends on MODULE_UART_ENABLED
+    help
+        This config enables the UART 1 driver
+
+config MODULE_UART_1_DMA_ENABLED
+    bool "MODULE_UART_1_DMA_ENABLED"
+    default n
+    depends on MODULE_UART_1_ENABLED && MODULE_DMA_ENABLED
+    help
+        This config enables the UART_1 DMA driver
+
+config MODULE_UART_1_CMSIS_ENABLED
+    bool "MODULE_UART_1_CMSIS_ENABLED"
+    default n
+    depends on MODULE_UART_1_ENABLED
+    help
+        This config enables the UART_1 CMSIS driver
+
+config MODULE_UART_1_HIGH_BAUD_RATE
+    int "MODULE_UART_1_HIGH_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_1_ENABLED
+    help
+        This configures the High Baud Rate for UART_1 driver
+
+config MODULE_UART_LP_ENABLED
+    bool "MODULE_UART_LP_ENABLED"
+    default y
+    depends on MODULE_UART_ENABLED
+    help
+        This config enables the UART LP driver
+
+config MODULE_UART_LP_DMA_ENABLED
+    bool "MODULE_UART_LP_DMA_ENABLED"
+    default n
+    depends on MODULE_UART_LP_ENABLED && MODULE_DMA_ENABLED
+    help
+        This config enables the UART_LP DMA driver
+
+config MODULE_UART_LP_CMSIS_ENABLED
+    bool "MODULE_UART_LP_CMSIS_ENABLED"
+    default n
+    depends on MODULE_UART_LP_ENABLED
+    help
+        This config enables the UART_LP CMSIS driver
+
+config MODULE_UART_LP_LOW_BAUD_RATE
+    int "MODULE_UART_LP_LOW_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_LP_ENABLED
+    help
+        This configures the Low Baud Rate for UART_LP driver
+
+#We should remove the below configs once we re-arch uart the drivers.
+config MODULE_UART_DMA_ENABLED
+    bool "MODULE_UART_DMA_ENABLED"
+    default y
+    depends on MODULE_UART_ENABLED && MODULE_DMA_ENABLED
+    help
+        This config enables the UART DMA driver
+
+config MODULE_UART_HIGH_BAUD_RATE
+    int "MODULE_UART_HIGH_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_ENABLED
+    help
+        This configures the High Baud Rate for UART driver
+
+config MODULE_UART_LOW_BAUD_RATE
+    int "MODULE_UART_LOW_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_ENABLED
+    help
+        This configures the Low Baud Rate for UART driver

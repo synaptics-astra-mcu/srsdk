@@ -1,0 +1,90 @@
+source "arch/kconfig"
+source "arch/arm/Kconfig"
+ 
+menu "SOC Selection"
+ 
+choice
+    prompt "Select SoC Family"
+    default SR110_CM55
+ 
+config SR110_CM55
+    bool "SR110_CM55"
+    select SOC_SR110_CM55
+ 
+config SR110_CM4
+    bool "SR110_CM4"
+    select SOC_SR110_CM54
+ 
+config SR200_CM55
+    bool "SR200_CM55"
+    select SOC_SR200_CM55
+ 
+endchoice
+ 
+# ---- Hidden internal selectors ----
+ 
+# SR110 family configuration
+config SOC_SR110_CM55
+    bool
+    select SOC_SR110
+    select TARGET_CM55
+    select SYNA_CPU_ARCH_ARM_CM55
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+ 
+config SOC_SR110_CM4
+    bool
+    select SOC_SR110
+    select TARGET_CM4
+    select SYNA_CPU_ARCH_ARM_CM4
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+ 
+# SR200 family configuration
+config SOC_SR200_CM55
+    bool
+    select SOC_SR200
+    select TARGET_CM55
+    select CPU_CORTEX_M33
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_INT_MVE
+    select BYTE_ORDER_BIG
+    select SYNA_CPU_HAS_DSP
+    select SECURE
+ 
+# ---- SoC Name Selection ----
+
+config SOC_SR110
+    bool
+
+config SOC_SR200
+    bool
+
+config SOC_NAME
+    string
+    default "sr110" if SOC_SR110
+    default "sr200" if SOC_SR200
+
+config TARGET_CM55
+    bool
+
+config TARGET_CM4
+    bool
+
+# ---- Booleans ----
+ 
+config TZ
+    bool
+ 
+config SECURE
+    bool
+ 
+endmenu

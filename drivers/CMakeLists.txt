@@ -1,0 +1,31 @@
+#SRSDK Drivers - CMakeLists.txt
+
+add_subdirectory(aon)
+add_subdirectory(clk)
+add_subdirectory(cache)
+add_subdirectory(crypto)
+add_subdirectory(dma)
+add_subdirectory(ethosu)
+add_subdirectory(ethosu_core_driver)
+add_subdirectory(gpio)
+add_subdirectory(hw_sem)
+add_subdirectory(i2c)
+add_subdirectory(i2s)
+add_subdirectory(image_proc)
+add_subdirectory(ipc)
+add_subdirectory(irq)
+add_subdirectory(lp_sense)
+add_subdirectory(mpu)
+add_subdirectory(pinmux)
+add_subdirectory(pmu)
+add_subdirectory(pwr_mng)
+add_subdirectory(sdio)
+add_subdirectory(spi)
+add_subdirectory(timer)
+add_subdirectory(uart)
+add_subdirectory(usb)
+add_subdirectory(watchdog)
+
+target_include_directories(${TARGET} PUBLIC
+${CMAKE_CURRENT_LIST_DIR}
+)

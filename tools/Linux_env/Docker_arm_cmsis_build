@@ -1,0 +1,45 @@
+FROM ubuntu:22.04
+
+# Set the time so the simulator doesn't exit due to time mismatch errors.
+ENV TZ=America/Chicago
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# Update package database
+RUN apt-get update -y && apt-get -y install sudo git wget make python3 python3-pyparsing python3-numpy python3-colorama
+RUN apt-get update -y && apt-get -y install libatomic1 zip unzip python-is-python3 nano
+
+RUN git config --global http.sslVerify false
+
+RUN wget https://github.com/Kitware/CMake/releases/download/v3.26.0-rc4/cmake-3.26.0-rc4-linux-x86_64.sh
+RUN bash ./cmake-3.26.0-rc4-linux-x86_64.sh --skip-license --exclude-subdir --prefix=/usr/local
+
+ENV PATH=$PATH:"/usr/local/avh-linux-x86/bin"
+
+# Install CMSIS Toolbox
+RUN wget https://github.com/Open-CMSIS-Pack/cmsis-toolbox/releases/download/2.1.0/cmsis-toolbox-linux-amd64.tar.gz
+RUN tar xvf cmsis-toolbox-linux-amd64.tar.gz
+RUN cp -r cmsis-toolbox-linux-amd64 /opt/
+ENV PATH=$PATH:"/opt/cmsis-toolbox-linux-amd64/bin"
+ENV CMSIS_COMPILER_ROOT=/opt/cmsis-toolbox-linux-amd64/etc
+
+# Install Ninja build system
+RUN wget https://github.com/ninja-build/ninja/releases/download/v1.11.1/ninja-linux.zip
+RUN unzip ninja-linux.zip
+RUN cp ninja /opt/cmsis-toolbox-linux-amd64/bin/
+RUN chmod a+x /opt/cmsis-toolbox-linux-amd64/bin/*
+
+# Install ARM compiler
+RUN mkdir -p /home/temp
+ADD ARMCompiler6.19_standalone_linux-x86_64.tar.gz /home/temp
+RUN chown -R root:root /home/temp
+RUN chmod -R 777 /home/temp
+RUN mkdir /home/arm_compiler
+
+WORKDIR /home/temp
+RUN ./install_x86_64.sh --i-agree-to-the-contained-eula --no-interactive -d /home/arm_compiler/
+ENV PATH=$PATH:"/home/arm_compiler/bin"
+ENV ARMLMD_LICENSE_FILE=12200@misc-ip-sjc.synaptics.com
+ENV RM_TOOL_VARIANT=ult
+
+
+RUN echo $PATH

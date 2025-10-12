@@ -1,0 +1,8 @@
+pymongo,
+pySerial,
+pyusb,
+pywin32,
+pymongo,
+pyreadline,
+winusbcdc,
+ft4222

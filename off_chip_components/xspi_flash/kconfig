@@ -1,0 +1,19 @@
+config MODULE_XSPI_ENABLED
+    bool "MODULE_XSPI_ENABLED"
+    default n
+    help
+        This config enables the XSPI driver
+
+config MODULE_FLASH_AUX_ENABLED
+    bool "MODULE_FLASH_AUX_ENABLED"
+    default y 
+    depends on MODULE_XSPI_ENABLED && !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the Flash AUX module
+
+config MODULE_FW_UPDATE_ENABLED
+    bool "MODULE_FW_UPDATE_ENABLED"
+    default y
+    depends on MODULE_XSPI_ENABLED
+    help
+        This config enables the FW Update module

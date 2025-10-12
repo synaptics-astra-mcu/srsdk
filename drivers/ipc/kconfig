@@ -1,0 +1,6 @@
+config MODULE_IPC_ENABLED 
+    bool "MODULE_IPC_ENABLED" 
+    default n
+    depends on !PROJECT_SR110_BOOTLOADER
+    help
+        This config enables the IPC module

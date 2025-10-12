@@ -1,0 +1,23 @@
+
+choice
+    prompt "Examples application"
+    optional
+    help
+        Select the example application
+
+        Available usecases
+            1. SAMPLE_DEMO_APP
+            2. DRIVER_SAMPLE_APPS
+            3. INFERENCE_SAMPLE_APPS
+            4. VISION SAMPLE APPS
+            5. USB_SAMPLE_APPS
+
+rsource "./*/kconfig"
+
+endchoice
+
+config UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    default n
+    help
+        This config automatically create and start the usecase

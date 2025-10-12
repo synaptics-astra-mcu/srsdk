@@ -1,0 +1,5 @@
+config MODULE_I2S_ENABLED
+    bool "MODULE_I2S_ENABLED"
+    default n 
+    help
+        This config enables the I2S driver

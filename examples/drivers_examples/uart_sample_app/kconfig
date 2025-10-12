@@ -1,0 +1,4 @@
+config UART_SAMPLE_APP
+    bool "UART_SAMPLE_APP"
+    help
+        This option selects UART_SAMPLE_APP
