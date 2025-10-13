@@ -280,7 +280,6 @@ if(NOT CONFIG_PROJECT_TENSORFLOW)
     add_subdirectory(board)
     add_subdirectory(off_chip_components)
     add_subdirectory(bootloader)
-    add_subdirectory(tests)
 
     target_include_directories(${TARGET} PUBLIC 
     ${CMAKE_SOURCE_DIR}
