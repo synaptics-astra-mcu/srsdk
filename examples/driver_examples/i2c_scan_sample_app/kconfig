@@ -1,0 +1,39 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_I2C_SCAN_SAMPLE_APP
+    bool "I2C_SCAN_SAMPLE_APP"
+    help
+      Enable I2C Bus Scanner sample application.
+      This application scans the I2C bus to detect connected devices
+      across all valid 7-bit addresses (0x08-0x77).
+
+if APP_I2C_SCAN_SAMPLE_APP
+
+menu "I2C SCAN CONFIGURATION"
+
+config APP_I2C_MAX_7BIT_ADDRESSES
+    int "I2C_MAX_7BIT_ADDRESSES"
+    default 128
+  
+config APP_I2C_SCAN_START_ADDR
+    hex "I2C_SCAN_START_ADDR"
+    default 0x00
+
+config APP_I2C_SCAN_END_ADDR
+    hex "I2C_SCAN_END_ADDR"
+    default 0x7F
+  
+config APP_I2C_SCAN_TIMEOUT_MS
+    int "I2C_SCAN_TIMEOUT_MS"
+    default 10
+
+endmenu # I2C SCAN CONFIGURATION
+
+endif # APP_I2C_SCAN_SAMPLE_APP
+
+endmenu # Application Configuration

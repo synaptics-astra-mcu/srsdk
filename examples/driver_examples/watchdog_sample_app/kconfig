@@ -1,0 +1,31 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_WATCHDOG_SAMPLE_APP_ENABLED
+    bool "WATCHDOG_SAMPLE_APP"
+    help
+        This option selects WATCHDOG_SAMPLE_APP
+
+if APP_WATCHDOG_SAMPLE_APP_ENABLED
+
+menu "Watchdog Sample App Configuration"
+
+config APP_WATCHDOG_INSTANCE
+    int "WATCHDOG_INSTANCE"
+    default 0
+    help
+        Select the Watchdog Instance
+
+config APP_WATCHDOG_RESET_MAGIC
+    hex "WATCHDOG_RESET_MAGIC"
+    default 0xDEADBEEF
+
+endmenu
+
+endif # APP_WATCHDOG_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

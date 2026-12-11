@@ -1,0 +1,7 @@
+if BOARD = "sr110_evb" || BOARD = "SR110_EVB"
+
+config BOARD_SR110_EVB
+    bool
+    default y
+
+endif

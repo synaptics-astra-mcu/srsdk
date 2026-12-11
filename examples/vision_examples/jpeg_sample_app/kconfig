@@ -1,0 +1,14 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_JPEG_SAMPLE_APP_ENABLED
+    bool "JPEG_SAMPLE_APP_ENABLED"
+    help
+        This config enables the PS5416 parallel JPEG sample application.
+
+endmenu
+

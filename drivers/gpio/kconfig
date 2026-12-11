@@ -1,0 +1,6 @@
+config MODULE_GPIO_ENABLED
+    bool "MODULE_GPIO_ENABLED"
+    default n
+    select SERVICE_GPIO_ENABLED
+    help
+        This config enables the GPIO driver

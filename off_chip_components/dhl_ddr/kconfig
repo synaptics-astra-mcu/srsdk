@@ -1,0 +1,121 @@
+config MODULE_DHL_DDR_ENABLED
+    bool "MODULE_DHL_DDR_ENABLED"
+    default n
+    help
+        Integrate DDR3/4/LP DDR4 Memory initialization support
+
+choice DDR_TYPE
+    prompt "DDR_TYPE"
+    default DDR_TYPE_DDR4
+    depends on MODULE_DHL_DDR_ENABLED
+    help
+        Select DDR type
+
+config DDR_TYPE_DDR3
+    bool "DDR_TYPE_DDR3"
+    help
+        Select DDR3 type
+
+config DDR_TYPE_DDR4
+    bool "DDR_TYPE_DDR4"
+    help
+        Select DDR4 type
+
+config DDR_TYPE_LPDDR4
+    bool "DDR_TYPE_LPDDR4"
+    help
+        Select LPDDR4 type
+
+endchoice
+
+choice DDR4_CHIP_SELECTION
+    prompt "DDR4_CHIP_SELECTION"
+    default DDR4_CHIP_2X8
+    depends on DDR_TYPE_DDR4
+    help
+        Select DDR4 type
+        0: SW_STRAP to select DDR4 chip
+        1: DDR4 2X8
+        2: DDR4 1X8
+        3: DDR4 1X16
+
+config DDR4_CHIP_SEL_SW_STRAP
+    bool "DDR4_CHIP_SEL_SW_STRAP"
+    help
+        Select DDR4 chip dynamically using SW_STRAP options HW mapped option
+
+config DDR4_CHIP_2X8
+    bool "DDR4_CHIP_2X8"
+    help
+        Select DDR4 2X8 slot
+
+config DDR4_CHIP_1X8
+    bool "DDR4_CHIP_1X8"
+    help
+        Select DDR4 1X8 slot
+
+config DDR4_CHIP_1X16
+    bool "DDR4_CHIP_1X16"
+    help
+        Select DDR4 1X16 slot
+
+config DDR4_CHIP_1X16_C81
+    bool "DDR4_CHIP_1X16_C81"
+    help
+        Select DDR4 1X16 C81 slot
+
+config DDR4_CHIP_1X16_C82
+    bool "DDR4_CHIP_1X16_C82"
+    help
+        Select DDR4 1X16 C82 slot
+
+config DDR4_CHIP_2X8_C83
+    bool "DDR4_CHIP_2X8_C83"
+    help
+        Select DDR4 2X8 C83 slot
+
+endchoice
+
+choice DDR3_TYPE
+    prompt "DDR3_TYPE"
+    default DDR3_1866_2X8
+    depends on DDR_TYPE_DDR3
+    help
+        select DDR3 type
+        0: DDR3 1866 2X8
+
+config DDR3_1866_2X8
+    bool "DDR3_1866_2X8"
+    help
+        Select DDR3 1866 2X8
+endchoice
+
+choice LPDDR4_TYPE
+    prompt "LPDDR4_TYPE"
+    default LPDDR4_3200_2X8
+    depends on DDR_TYPE_LPDDR4
+    help
+        select LPDDR4 type
+        0: LPDDR4 3200 2X8
+
+config LPDDR4_3200_2X8
+    bool "LPDDR4_3200_2X8"
+    help
+        Select LPDDR4 3200 2X8
+endchoice
+
+config DDR_TYPE
+    int
+    default 0 if DDR_TYPE_DDR3
+    default 1 if DDR_TYPE_DDR4
+    default 2 if DDR_TYPE_LPDDR4
+    help
+        Select DDR type
+
+config DDR_RATE
+    int
+    default 3200 if DDR_TYPE_DDR4
+    default 1866 if DDR_TYPE_DDR3
+    default 3200 if DDR_TYPE_LPDDR4
+    help
+        chosen DDR rate

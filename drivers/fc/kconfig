@@ -1,0 +1,5 @@
+config MODULE_FC_ENABLED
+    bool "MODULE_FC_ENABLED"
+    default n
+    help
+        Enable the FC driver

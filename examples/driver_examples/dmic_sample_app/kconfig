@@ -1,0 +1,86 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_DMIC_SAMPLE_APP_ENABLED
+    bool "DMIC_SAMPLE_APP"
+    help
+        This option selects DMIC_SAMPLE_APP
+
+if APP_DMIC_SAMPLE_APP_ENABLED
+
+menu "DMIC Sample App Configuration"
+
+config APP_DMIC_INSTANCE
+    int "DMIC_INSTANCE"
+    default 0
+    help
+        Select the DMIC instance.
+
+config APP_DMIC_CAPTURE_DURATION_SEC
+    int "DMIC capture duration (seconds)"
+    default 5
+    range 1 60
+    help
+        Capture duration in seconds used by the sample app.
+
+config APP_DMIC_SAMPLE_RATE_HZ
+    int "DMIC sample rate (Hz)"
+    default 16000
+    range 8000 96000
+    help
+        DMIC PCM sample rate in Hz.
+
+config APP_DMIC_CAPTURE_CHANNEL_COUNT
+    int "DMIC channel count"
+    default 2
+    range 1 2
+    help
+        Number of active DMIC channels for capture.
+
+config APP_DMIC_UART_DUMP
+    bool "Enable UART sample dump"
+    default n
+    help
+        Enable printing captured samples to UART logger as index,raw32_hex.
+        Keep disabled for normal runs to reduce log volume.
+
+choice APP_DMIC_CAPTURE_PATH
+    prompt "DMIC Capture Path"
+    default APP_DMIC_READ
+    help
+        Select exactly one capture path for the sample app.
+
+config APP_DMIC_READ
+    bool "DMIC FIFO Read"
+    help
+        Capture using blocking FIFO read via dmic_read().
+
+config APP_DMIC_NONBLOCKING_READ
+    bool "DMIC FIFO Non-Blocking Read"
+    help
+        Capture using FIFO non-blocking read via dmic_read_nonblocking().
+
+config APP_DMIC_DMA_READ
+    bool "DMIC DMA Read"
+    depends on MODULE_DMA_ENABLED
+    help
+        Capture using DMA from DMIC interleaved FIFO data register.
+
+config APP_DMIC_DMA_NONBLOCKING_READ
+    bool "DMIC DMA Non-Blocking Read"
+    depends on MODULE_DMA_ENABLED
+    help
+        Capture using DMA from DMIC interleaved FIFO data register via
+        dmic_read_nonblocking() callback notifications.
+
+endchoice
+
+endmenu
+
+endif # APP_DMIC_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

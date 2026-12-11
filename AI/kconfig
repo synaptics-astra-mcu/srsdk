@@ -1,0 +1,19 @@
+config MODULE_NPU_ENABLED
+    bool "MODULE_NPU_ENABLED"
+    default n
+    help
+        This config enables the NPU module
+
+#NPU configuration
+
+config MODULE_ARM_NPU_ENABLED
+    bool "MODULE_ARM_NPU_ENABLED"
+    default y
+    depends on MODULE_NPU_ENABLED
+    select MODULE_ETHOSU_ENABLED
+    select MODULE_ETHOSU_CORE_DRIVER_ENABLED
+    select MODULE_INFER_JOB_ENABLED
+    help
+        This config enables the ARM NPU module
+
+rsource "./*/kconfig"

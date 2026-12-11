@@ -1,0 +1,19 @@
+config MODULE_DMA_ENABLED
+    bool "MODULE_DMA_ENABLED"
+    default n
+    help
+        This config enables the DMA driver.
+
+config MODULE_DMA_250_ENABLED
+    bool "MODULE_DMA_250_ENABLED"
+    depends on MODULE_DMA_ENABLED
+    default n
+    help
+        This config enables the DMA 250 driver.
+
+config MODULE_DMA_350_ENABLED
+    bool "MODULE_DMA_350_ENABLED"
+    depends on MODULE_DMA_ENABLED
+    default n
+    help
+        This config enables the DMA 350 driver.

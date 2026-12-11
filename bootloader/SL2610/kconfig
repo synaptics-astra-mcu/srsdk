@@ -1,0 +1,24 @@
+config SM_DDR_HEAP_SIZE
+    hex "SM_DDR_HEAP_SIZE"
+    default 0x8000000
+    range 0x10000 0x8000000
+    help
+        System Manager DDR Heap Size
+
+config LOGGER_BAUD_RATE
+    int "LOGGER_BAUD_RATE"
+    default 115200
+    range 9600 115200
+    help
+        Logger Baud Rate
+
+config USE_SPK_UART_ENABLED
+    bool "USE_SPK_UART_ENABLED"
+    help
+        reuse SPK UART init for logging
+
+config MODULE_BL_USB_ENABLED
+    bool "Enable Bootloader TinyUSB Driver"
+    default y
+    help
+        Enables the minimal TinyUSB CDC USB driver inside the bootloader.

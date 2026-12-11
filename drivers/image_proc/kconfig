@@ -1,0 +1,28 @@
+config MODULE_IMAGE_PROC_ENABLED
+    bool "MODULE_IMAGE_PROC_ENABLED"
+    default n
+    help
+        This config enables the Image Proc driver
+
+#Image processing configuration
+
+config MODULE_IMAGEPROC_USE_LOCAL_DHUB_DRIVER
+    bool "MODULE_IMAGEPROC_USE_LOCAL_DHUB_DRIVER"
+    default y
+    depends on MODULE_IMAGE_PROC_ENABLED
+    help
+        This config enables usage of Local Dhub driver for Image Proc module.
+
+config MODULE_IMAGEPROC_COMPILE_FIX
+    bool "MODULE_IMAGEPROC_COMPILE_FIX"
+    default y
+    depends on MODULE_IMAGE_PROC_ENABLED
+    help
+        This config enables the Compile Fix module of Image Proc driver
+
+config MODULE_HDR_DUAL_CSI_ENABLED
+    bool "MODULE_HDR_DUAL_CSI_ENABLED"
+    default n
+    depends on MODULE_IMAGE_PROC_ENABLED
+    help
+        This config enables the HDR Dual CSI module

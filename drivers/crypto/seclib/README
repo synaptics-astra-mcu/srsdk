@@ -1,0 +1,12 @@
+Rlease of seclib include two parts:
+
+1. PSA header files and library
+   It applies to the users who only use crypto functions. The library provides PSA 1.2 compatiable implementation.
+
+2. seclib header files and library
+   It applies to the users who develop secure boot based on Synaptics specification. Seclib uses the PSA interfaces to complete the secure boot function.
+
+To use seclib:
+1. Shall provide memory function "selib_malloc" and "seclib_free".
+2. Shall provide stardard APIs like "seclib_memset", "seclib_memcmp", etc.
+3. Shall also link libwrappers.a generated from ROM lib.

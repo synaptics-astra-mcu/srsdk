@@ -1,0 +1,21 @@
+config MODULE_USB_ENABLED
+    bool "MODULE_USB_ENABLED"
+    default n
+    help
+        This config enables the USB driver
+
+config TINYUSB_VERSION
+    string "TinyUSB Version"
+    default "0.18.0"
+    help
+        This config specifies the version of TinyUSB stack to be used.
+
+menu "TinyUSB IP Selection"
+
+config TINYUSB_IP_SYNOPSYS_DWC2
+    bool "TINYUSB_IP_SYNOPSYS_DWC2"
+    default y
+    help
+        This config selects the Synopsys DWC2 for the TinyUSB stack.
+
+endmenu

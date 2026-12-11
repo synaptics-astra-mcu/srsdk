@@ -1,0 +1,268 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_HAND_GESTURE_HID_MOUSE_ENABLED
+    bool "UC_HAND_GESTURE_HID_MOUSE_ENABLED"
+    select MODULE_NPU_ENABLED
+    select INFRA_IMAGE_PROCESSING_ENABLED
+    select MODULE_USB_HID_ENABLED
+    help
+        This config enables the Hand Gesture HID Mouse usecase. The UC_HAND_GESTURE_HID_MOUSE
+        sample application is used for real-time identification and classification of various
+        hand gestures within the camera's field of view. This application identifies 10 distinct
+        gestures (One, Two, Three, Four, Palm, Pinch, Fist, Thumbs Up, Thumbs Down, Others) for
+        hands captured in the frame, providing their bounding box coordinates and a confidence score.
+
+if APP_UC_HAND_GESTURE_HID_MOUSE_ENABLED
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+menu "model configurations"
+depends on HD_MODEL
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 1280
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 704
+
+config APP_CAPTURE_FRAME_WIDTH
+    int "CAPTURE_FRAME_WIDTH"
+    default "1296"
+
+endmenu
+
+menu "Timing and Queue Configuration"
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+    help
+        Timeout in milliseconds to wait for response ready.
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+endmenu
+
+menu "USB and Camera Configuration"
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+endmenu
+
+menu "Threshold values"
+
+config APP_IOU_THRESHOLD
+    string "IOU_THRESHOLD"
+    default "0.5"
+    help
+        type double
+
+config APP_CONFIDENCE_THRESHOLD
+    string "CONFIDENCE_THRESHOLD"
+    default "0.25"
+    help
+        type double
+
+config APP_MOVE_FACTOR
+    string "MOVE_FACTOR"
+    default "3.0"
+    help
+        type double
+
+endmenu
+
+menu "Bounding Box and Tracking Configuration"
+
+config APP_MAX_NUM_OF_BOXES
+    int "MAX_NUM_OF_BOXES"
+    default 160
+
+config APP_MAX_MISSING_FRAMES
+    int "MAX_MISSING_FRAMES"
+    default 5
+    help
+        Number of consecutive frames an object can be missing
+        before it is dropped from tracking.
+
+endmenu
+
+menu "Classification and Metadata"
+
+config APP_MAX_CLASSES
+    int "MAX_CLASSES"
+    default 10
+
+config APP_IMAGE_ZERO_POINT
+    int "IMAGE_ZERO_POINT"
+    default 128
+
+endmenu
+
+menu "Interpolation Configuration"
+
+config APP_INTER_BITS
+    int "INTER_BITS"
+    default 10
+
+endmenu
+
+menu "Buffer and Memory Configuration"
+
+config APP_TRACKED_SIZE
+    int "TRACKED_SIZE"
+    default 320
+
+endmenu
+
+menu "Flash Configuration"
+
+config APP_START_ADDRESS
+    hex "START_ADDRESS"
+    default 0x737000
+
+config APP_END_ADDRESS
+    hex "END_ADDRESS"
+    default 0x830000
+
+endmenu
+
+menu "Bounding Configuration"
+
+config APP_BBOX_MAX_DETECTIONS
+    int "BBOX_MAX_DETECTIONS"
+    depends on HD_MODEL
+    default 40
+    help
+        Maximum bounding box detections for HD model.
+
+endmenu
+
+menu "Gesture Mouse Configuration"
+
+config APP_GM_ACTION_CONFIDENCE_THRESHOLD_X100
+    int "GM_ACTION_CONFIDENCE_THRESHOLD_X100"
+    default 55
+    help
+        Minimum detection confidence required to trigger a gesture action (x100).
+        Example: 55 means 55% confidence threshold.
+
+config APP_GM_STABLE_FRAME_COUNT
+    int "GM_STABLE_FRAME_COUNT"
+    default 3
+    help
+        Number of consecutive frames a gesture must be stable before being accepted.
+        Higher values reduce false triggers but increase latency.
+
+config APP_GM_CURSOR_DEADZONE
+    int "GM_CURSOR_DEADZONE"
+    default 1
+    help
+        Minimum cursor delta (pixels) below which no movement is reported.
+        Filters out small jitter from the hand position.
+
+config APP_GM_CURSOR_SPEED_PERCENT
+    int "GM_CURSOR_SPEED_PERCENT"
+    default 180
+    help
+        Cursor movement speed as a percentage of the raw position delta.
+        100 means 1:1 mapping; higher values increase sensitivity.
+
+config APP_GM_CURSOR_SMOOTHING_ALPHA_X100
+    int "GM_CURSOR_SMOOTHING_ALPHA_X100"
+    default 45
+    help
+        EMA smoothing alpha (x100). 100 = no smoothing, 1 = maximum smoothing.
+        Lower values produce smoother but more lagged cursor movement.
+
+config APP_GM_MAX_DELTA_PER_REPORT
+    int "GM_MAX_DELTA_PER_REPORT"
+    default 35
+    help
+        Maximum cursor delta per HID report. Clamps large movements to prevent
+        sudden jumps from abrupt hand motion.
+
+config APP_GM_REPORT_INTERVAL_MS
+    int "GM_REPORT_INTERVAL_MS"
+    default 10
+    help
+        Minimum interval between HID mouse reports in milliseconds.
+        Controls the effective mouse report rate.
+
+config APP_GM_CLICK_COOLDOWN_MS
+    int "GM_CLICK_COOLDOWN_MS"
+    default 250
+    help
+        Minimum time between successive click actions in milliseconds.
+        Prevents unintended repeated clicks on rapid gesture changes.
+
+config APP_GM_DOUBLE_CLICK_GAP_MS
+    int "GM_DOUBLE_CLICK_GAP_MS"
+    default 140
+    help
+        Delay between the two presses of a double click in milliseconds.
+        Must be within the OS double-click detection window.
+
+config APP_GM_NO_HAND_TIMEOUT_MS
+    int "GM_NO_HAND_TIMEOUT_MS"
+    default 200
+    help
+        Time in milliseconds after which a missing hand resets gesture state.
+        Prevents stale gesture state when the hand leaves the frame.
+
+config APP_GM_FIST_DRAG_HOLD_MS
+    int "GM_FIST_DRAG_HOLD_MS"
+    default 3000
+    help
+        Duration in milliseconds a fist gesture must be held to toggle drag mode.
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    help
+        Automatically start the hand gesture HID mouse usecase
+        during system boot.
+
+endif
+
+endmenu # Application Configuration

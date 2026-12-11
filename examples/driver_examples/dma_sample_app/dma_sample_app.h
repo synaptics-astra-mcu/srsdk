@@ -1,0 +1,128 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+
+#ifndef _DMA_SAMPLE_APP_H_
+#define _DMA_SAMPLE_APP_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*******************************************************************************
+*                              Include files
+*******************************************************************************/
+#include "syna_device.h"
+#include "board.h"
+#include "dma.h"
+
+/*******************************************************************************
+*                              Function declarations
+*******************************************************************************/
+
+/*******************************************************************************
+* Function Name: dma_sample_app_start
+********************************************************************************
+*
+* Initializes and starts the DMA sample application. This function sets up
+* the necessary resources and prepares the application for execution.
+*
+* \return void
+*
+*******************************************************************************/
+void dma_sample_app_start(void);
+
+/*******************************************************************************
+* Function Name: dma_sample_app_main
+********************************************************************************
+*
+* The main function of the DMA sample application. This function contains
+* the core logic and runs the sample operations using the DMA interface.
+*
+* \return void
+*
+*******************************************************************************/
+void dma_sample_app_main(void);
+
+/*******************************************************************************
+* Function Name: dma_single_transfers_1d_copy
+********************************************************************************
+*
+* Executes a single 1D DMA transfer.
+*
+* This function initializes the DMA controller, allocates a channel, and
+* performs a one-dimensional transfer from `dma_src_buf` to `dma_dest_buf`.
+* After transfer completion, data integrity is validated.
+*
+* \return dma_status_en
+*
+*******************************************************************************/
+dma_status_en dma_single_transfers_1d_copy();
+
+/*******************************************************************************
+* Function Name: dma_single_transfers_2d_copy
+********************************************************************************
+*
+* Executes a single 2D DMA transfer.
+*
+* This function initializes the DMA controller, allocates a channel, and
+* performs a two-dimensional transfer from `dma_src_2d_buf` to
+* `dma_dest_2d_buf`. After transfer completion, data integrity is validated.
+*
+* \return dma_status_en
+*
+*******************************************************************************/
+dma_status_en dma_single_transfers_2d_copy();
+
+/*******************************************************************************
+* Function Name: dma_linked_transfers
+********************************************************************************
+*
+* Executes a linked DMA transfer chain.
+*
+* This function initializes the DMA controller, allocates a channel, and
+* prepares multiple descriptors for 1D and 2D transfers. The descriptors
+* are linked together to form a chain that executes sequentially.
+* After completion, all buffers are validated for correctness.
+*
+* \return dma_status_en
+*
+*******************************************************************************/
+dma_status_en dma_linked_transfers();
+
+/*******************************************************************************
+* Function Name: dma_sw_trig_transfers
+********************************************************************************
+*
+* Executes a DMA transfer using software triggers.
+*
+* This function initializes the DMA controller, allocates a channel, and
+* configures a 1D transfer in FLOW mode with software triggers. Each element
+* transfer is triggered manually in a loop. At the end, data integrity is
+* verified.
+*
+* \return dma_status_en
+*
+*******************************************************************************/
+dma_status_en dma_sw_trig_transfers();
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  /* _DMA_SAMPLE_APP_H_ */

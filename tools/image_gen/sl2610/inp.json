@@ -1,0 +1,101 @@
+{
+    "memory_map": [
+        {"start": "0x10000000", "end": "0x1003FFFF", "region": "ITCM",    "type": 1},
+        {"start": "0x30000000", "end": "0x3003FFFF", "region": "DTCM",    "type": 2},
+        {"start": "0x18000000", "end": "0x1FFFFFFF", "region": "XIP",     "type": 3},
+        {"start": "0xB0000000", "end": "0xBFFFFFFF", "region": "DDR",     "type": 4},
+        {"start": "0x20000000", "end": "0x2003FFFF", "region": "DTCM_NS", "type": 1},
+        {"start": "0x00000000", "end": "0x0003FFFF", "region": "ITCM_NSC","type": 2},
+        {"start": "0x08000000", "end": "0x0FFFFFFF", "region": "XIP_NS",  "type": 3},
+        {"start": "0xA0000000", "end": "0xAFFFFFFF", "region": "DDR_NS",  "type": 4}
+    ],
+
+    "boot_stage1_images": [
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K0_SYNA_store_4k.bin",
+            "image_type": "K0_SYNA", "image_id": "0x00000001", "sign": "none",
+            "offset": "0x00000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K0_OEM_store_4k.bin",
+            "image_type": "K0_OEM",  "image_id": "0x00000002", "sign": "none",
+            "offset": "0x01000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K0_3RD_store_4k.bin",
+            "image_type": "K0_3RD",  "image_id": "0x00000003", "sign": "none",
+            "offset": "0x02000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K1_A_store_4k.bin",
+            "image_type": "K1_A",    "image_id": "0x00000004", "sign": "none",
+            "offset": "0x03000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K1_B_store_4k.bin",
+            "image_type": "K1_B",    "image_id": "0x00000005", "sign": "none",
+            "offset": "0x04000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K1_C_store_4k.bin",
+            "image_type": "K1_C",    "image_id": "0x00000006", "sign": "none",
+            "offset": "0x05000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/key_stores/K1_D_store_4k.bin",
+            "image_type": "K1_D",    "image_id": "0x00000007", "sign": "none",
+            "offset": "0x06000", "size": "0x01000" },
+        { "filepath": "tools/signingKeys/sl2610/SPK/spk.bin",
+            "image_type": "SPK",     "image_id": "0x00000010", "sign": "presigned",
+            "offset": "0x07000", "size": "0x20000" },
+        { "filepath": "out/sl2610_bootloader/release/sl2610_bootloader.elf",
+            "image_type" : "BL",
+            "image_id"   : "0x00000011",
+            "load_address": "0x30020000",
+            "image_name" : "apbl",
+            "offset": "0x27000"
+        }
+    ],
+    "boot_stage2_images": [
+        {
+            "filepath": "out/sl2610_cm52_fw/release/sl2610_cm52_fw.elf",
+            "image_id"   : "0x00000012",
+            "load_address": "0xB8000000",
+            "image_type" : "SM",
+            "image_name" : "sysmgr"
+        },
+        {
+            "filepath": "tools/usb_boot_python_tool/USB_BOOT_TOOL/tzk.subimg",
+            "image_id"   : "0x00020014",
+            "image_name" : "tzk",
+            "sign": "presigned"
+        },
+        {
+            "filepath": "tools/usb_boot_python_tool/USB_BOOT_TOOL/bl.subimg",
+            "image_id"   : "0x00020017",
+            "image_name" : "bl",
+            "sign": "presigned"
+        }
+    ],
+    "packing": {
+    "usb" : [
+            { "name": "key.bin",
+                "image_id": [ "0x00000001", "0x00000002", "0x00000003", "0x00000004",
+                              "0x00000005", "0x00000006", "0x00000007"]},
+            { "name": "spk.bin", "image_id": "0x00000010"},
+            { "name": "m52bl.bin", "image_id": "0x00000011"},
+            { "name": "sysmgr.subimg", "image_id": "0x00000012" }
+    ],
+    "xspi" : [
+        { "name": "spi.bin",
+            "partitions": [
+                {"name": "bootinfo"},
+                {"name": "preboot",
+                    "image_id": [ "0x00000001", "0x00000002", "0x00000003", "0x00000004",
+                                  "0x00000005", "0x00000006", "0x00000007", "0x00000010",
+                                   "0x00000011"]},
+                {"name": "sysmgr_a", "image_id": "0x00000012"},
+                {"name": "tzk_a", "image_id": "0x00020014"},
+                {"name": "bl_a", "image_id": "0x00020017"},
+                {"name": "sysmgr_b", "image_id": "0x00000012"},
+                {"name": "tzk_b", "image_id": "0x00020014"},
+                {"name": "bl_b", "image_id": "0x00020017"}
+            ]
+        }
+    ],
+    "emmc" : [
+        {"name": "preboot.subimg.gz",
+            "image_id": [ "0x00000001", "0x00000002", "0x00000003", "0x00000004",
+                          "0x00000005", "0x00000006", "0x00000007", "0x00000010",
+                          "0x00000011"]},
+        {"name": "sysmgr.subimg.gz",   "image_id": "0x00000012"}
+    ]
+    }
+}

@@ -1,0 +1,221 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_SPI_SAMPLE_APP_ENABLED
+    bool "SPI_SAMPLE_APP_ENABLED"
+    help
+        This option selects SPI_SAMPLE_APP
+
+if APP_SPI_SAMPLE_APP_ENABLED
+
+menu "SPI Sample Application Configuration"
+
+# ============================================================
+# Core Feature Selection
+# ============================================================
+
+config APP_SPI_PREROLL_TRANSFER
+    bool "SPI_PREROLL_TRANSFER"
+    default n
+    help
+        Enables preroll streaming protocol over SPI.
+
+
+# ============================================================
+config APP_DMA_INSTANCE
+    int "DMA_INSTANCE"
+    default 0
+    depends on MODULE_DMA_ENABLED && APP_SPI_DMA_XFER
+
+
+# ============================================================
+# SPI Transfer Mode
+# ============================================================
+
+choice
+    prompt "SPI Transfer Mode"
+    default APP_SPI_NON_BLOCKING_XFER
+
+config APP_SPI_NON_BLOCKING_XFER
+    bool "SPI_NON_BLOCKING_XFER"
+
+config APP_SPI_BLOCKING_XFER
+    bool "SPI_BLOCKING_XFER"
+
+config APP_SPI_DMA_XFER
+    bool "SPI_DMA_XFER"
+    depends on MODULE_DMA_ENABLED
+
+endchoice
+
+
+# Force non-blocking if preroll enabled
+config APP_SPI_FORCE_NONBLOCKING
+    bool "SPI_FORCE_NONBLOCKING"
+    default y if APP_SPI_PREROLL_TRANSFER
+    select APP_SPI_NON_BLOCKING_XFER
+
+# ============================================================
+# Board Mode Selection
+# ============================================================
+menu "Board Mode Selection"
+
+choice 
+    prompt "SPI BOARD MODE SELECTION"
+    default APP_SPI_SINGLE_BOARD_MODE_ENABLED
+
+config APP_SPI_SINGLE_BOARD_MODE_ENABLED
+    bool "SPI_SINGLE_BOARD_MODE_ENABLED"
+
+config APP_SPI_DOUBLE_BOARD_MODE_ENABLED
+    bool "SPI_DOUBLE_BOARD_MODE_ENABLED"
+
+endchoice
+
+config APP_SPI_SINGLE_BOARD_MODE
+    int
+    default 1 if APP_SPI_SINGLE_BOARD_MODE_ENABLED
+    default 0
+
+config APP_SPI_DOUBLE_BOARD_MODE
+    int
+    default 1 if APP_SPI_DOUBLE_BOARD_MODE_ENABLED
+    default 0
+
+endmenu
+
+# ============================================================
+# Controller / Peripheral Mode (Derived)
+# ============================================================
+
+config APP_SPI_CONTROLLER_MODE
+    int "APP_SPI_CONTROLLER_MODE"
+    default 1
+
+config APP_SPI_PERIPHERAL_MODE
+    int "APP_SPI_PERIPHERAL_MODE"
+    default 0
+
+# ============================================================
+# SPI Basic Parameters
+# ============================================================
+
+config APP_SPI_TRANSFER_LENGTH
+    int "SPI_TRANSFER_LENGTH"
+    default 256
+
+config APP_SPI_FRAME_SIZE
+    int "SPI_FRAME_SIZE"
+    default 32
+
+config APP_SPI_CLOCK_FREQ
+    int "SPI_CLOCK_FREQ"
+    default 1000
+
+config APP_SPI_CONTROLLER_CS_LINE
+    int "SPI_CONTROLLER_CS_LINE"
+    default 1
+    help
+        Controller chip-select line passed to spi_controller_select_peripheral().
+
+config APP_SPI_SEM_TIMEOUT
+    int "SPI_SEM_TIMEOUT"
+    default 10000
+
+
+# ============================================================
+# USB Control (Disabled when preroll enabled)
+# ============================================================
+
+config APP_USB_CDC_ENABLED
+    bool "USB_CDC_ENABLED"
+    depends on APP_SPI_PREROLL_TRANSFER
+    default n
+
+
+# ============================================================
+# Preroll Protocol Configuration
+# ============================================================
+
+menu "SPI Preroll Protocol"
+    depends on APP_SPI_PREROLL_TRANSFER
+
+config APP_FRAME_START_TAG
+    hex
+    default 0xA5A5
+
+config APP_FRAME_END_TAG
+    hex
+    default 0x5A5A
+
+config APP_STREAM_START_TAG
+    hex
+    default 0xAA55
+
+config APP_STREAM_END_TAG
+    hex
+    default 0x55AA
+
+config APP_CMD_START_TAG
+    hex
+    default 0x3C3C
+
+config APP_CMD_END_TAG
+    hex
+    default 0xC3C3
+
+config APP_CMD_ID_PREROLL
+    hex
+    default 0x0001
+
+config APP_CMD_LEN_BYTES
+    hex
+    default 0x0000
+
+config APP_CMD_CRC16_ZERO
+    hex
+    default 0x0000
+
+config APP_STREAM_HEADER_SIZE
+    int
+    default 6
+
+config APP_NUM_FRAMES_TO_RECEIVE
+    int
+    default 20
+
+config APP_PROTOCOL_VERSION
+    hex
+    default 0x01
+
+config APP_DATA_TYPE_RESERVED
+    hex
+    default 0x00
+
+config APP_JPEG_FRAME_COUNT
+    int
+    default 19
+
+config APP_USB_CDC_TIMEOUT
+    int
+    default 8000
+
+config APP_FRAME_HEADER_BYTES
+    int
+    default 10
+
+config APP_FRAME_FOOTER_BYTES
+    int
+    default 2
+
+endmenu
+
+endmenu # SPI Sample Application Configuration 
+
+endif
+
+endmenu # Application Configuration

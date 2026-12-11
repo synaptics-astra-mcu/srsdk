@@ -1,0 +1,322 @@
+/***********************************************************************
+*                    SEGGER Microcontroller GmbH                       *
+*                        The Embedded Experts                          *
+************************************************************************
+*                                                                      *
+*                  (c) SEGGER Microcontroller GmbH                     *
+*                        All rights reserved                           *
+*                          www.segger.com                              *
+*                                                                      *
+************************************************************************
+*                                                                      *
+************************************************************************
+*                                                                      *
+*                                                                      *
+*  Licensing terms                                                     *
+*                                                                      *
+* The use in source and binary forms, with or without modification,    *
+* is permitted for internal use only. The redistribution to any        *
+* third party is prohibited.                                           *
+*                                                                      *
+*                                                                      *
+* THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDER "AS IS" AND ANY        *
+* EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE    *
+* IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR   *
+* PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDER BE        *
+* LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,     *
+* OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,             *
+* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   *
+* PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY  *
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT         *
+* (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE    *
+* USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH     *
+* DAMAGE.                                                              *
+*                                                                      *
+************************************************************************
+
+-------------------------- END-OF-HEADER -----------------------------
+
+Purpose: Implementation of a generic device.
+Literature:
+  [1]  J-Link User Guide
+*/
+
+/*********************************************************************
+*
+*       Constants (similar to defines)
+*
+**********************************************************************
+*/
+//
+// Device specific
+// See header of this file for explanation of AP map, CoreSight addresses etc.
+// Here we specify to which core we want to connect, using which AP
+//
+__constant U32 _INDEX_AHB_AP_M55                 = 0;       // AHB-AP connected to Cortex-M55
+__constant U32 _APB_ADDR_DBGREGS_CM55            = 0xE000E000;
+
+// USER CONFIGURABLE
+//
+U32         _Index_APCore                                = _INDEX_AHB_AP_M55;
+U32         _Addr_DBGREGS                                = _APB_ADDR_DBGREGS_CM55;
+
+/*********************************************************************
+*
+*       Global functions
+*
+**********************************************************************
+*/
+
+/*********************************************************************
+*
+*       ConfigTargetSettings()
+*
+*  Function description
+*    Called before InitTarget(). Mainly used to set some global DLL variables to customize the normal connect procedure.
+*    For ARM CoreSight devices this may be specifying the base address of some CoreSight components (ETM, ...)
+*    that cannot be automatically detected by J-Link due to erroneous ROM tables etc.
+*    May also be used to specify the device name in case debugger does not pass it to the DLL.
+*
+*  Return value
+*    >= 0  O.K.
+*     < 0  Error
+*
+*  Notes
+*    (1) May not, under absolutely NO circumstances, call any API functions that perform target communication.
+*    (2) Should only set some global DLL variables
+*/
+
+//
+//void InitTarget(void) {
+//    if (JLINK_ActiveTIF == JLINK_TIF_JTAG) {
+//      // Simple setup where we have TDI -> Cortex-M (4-bits IRLen) -> TDO
+//      JLINK_CORESIGHT_Configure("IRPre=0;DRPre=0;IRPost=0;DRPost=0;IRLenDevice=4");
+//    } else {
+//      // For SWD, no special setup is needed, just output the switching sequence
+//      //
+//      JLINK_CORESIGHT_Configure("");
+//    }
+//}
+
+
+int ouput_clocks(unsigned int num)
+{
+    while(num > 0) {
+        num = num - 1;
+        JLINK_TIF_SetClrTCK(1);
+        JLINK_SYS_Sleep(1);
+        JLINK_TIF_SetClrTCK(0);
+        JLINK_SYS_Sleep(1);
+    }
+    
+    return 0;
+}
+
+int inited = 0;
+
+int ConfigTargetSettings(void) 
+{
+    if (inited == 0)
+    {
+        inited = 1;
+        // JTAG to DS
+        Report("JTAG to DS"); 
+        // 1. 5 clocks with SWDIOTMS HIGH
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(5);
+        
+        // 2. 0b010_1110_1110_1110_1110_1110_1110_0110
+        // 010
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 1110
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 0110
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        
+        
+        // DS to SWD
+        Report("DS to SWD");
+        
+        // 1. 8 clocks with SWDIOTMS HIGH
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(8);
+  
+        // 2. Selection Alert sequence (128 cycles)
+        // 0100_1001_1100_1111_1001_0000_0100_0110_1010_1001_1011_0100_1010_0001_0110_0001_
+        // 1001_0111_1111_0101_1011_1011_1100_0111_0100_0101_0111_0000_0011_1101_1001_1000
+        
+        // 0100
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);        
+        // 1001
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        // 1100
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2); 
+        // 1111
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(4);
+        // 1001
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        // 0000
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(4);
+        // 0100
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2); 
+        // 0110
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1); 
+        // 1010
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1); 
+        // 1001
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        // 1011
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2); 
+        // 0100
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2); 
+        // 1010
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        // 0001
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        // 0110
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1); 
+        // 0001
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(3);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        
+        
+        // 1001
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        // 0111
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        // 1111
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(4);
+        // 0101
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1); 
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        // 1011 
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        // 1011
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        // 1100
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2); 
+        // 0111
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        // 0100
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        // 0101
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1); 
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        // 0111
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(3);
+        // 0000
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(4);
+        // 0011
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        // 1101
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        // 1001
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1); 
+        // 1000  
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(3);
+
+
+        // 3. 4 cycles with SWDIOTMS LOW
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(4);
+        
+        // 4. Activation code, ARM CoreSight SW-DP 0b0101_1000
+        // 0101
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        // 1000
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(1);
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(3);  
+        
+        // If selecting SWD, the target is in the protocol error state. The debugger must send at least 50 SWCLKTCK cycles with SWDIOTMS HIGH                                                             
+        JLINK_TIF_SetClrTMS(1); ouput_clocks(50);
+    
+        JLINK_TIF_SetClrTMS(0); ouput_clocks(2);
+    }
+
+  //
+  // Access Port map specfication
+  // Core type
+  // Access Port to use
+  // Specify core base address
+  // Specify CTI base address
+  //
+  //JLINK_CORESIGHT_AddAP(0x10000, CORESIGHT_AHB_AP);
+  
+  //JLINK_ExecCommand() instead, using the command string "CORESIGHT_AddAP".
+  
+  JLINK_CPU                       = CORTEX_M55;
+  JLINK_CORESIGHT_IndexAHBAPToUse = _Index_APCore;            // AP used as debug interface between J-Link and core to be debugged
+  JLINK_CORESIGHT_CoreBaseAddr    = _Addr_DBGREGS;            // Specify Coresight Core Debug Register address to use.
+  JLINK_ExecCommand("CORESIGHT_AddAP = Index=0 Type=AHB-AP Addr=0x10000");
+  return 0;
+}
+
+/*************************** end of file ****************************/

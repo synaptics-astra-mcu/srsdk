@@ -1,0 +1,14 @@
+
+if BUILD_TYPE = "cm52_fw" || BUILD_TYPE = "CM52_FW"
+config SYNA_CORE_CM52
+    bool
+    default y
+    select SYNA_ARM_CMSE_ENABLED
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+    select ENABLE_ARCH_ARM
+endif

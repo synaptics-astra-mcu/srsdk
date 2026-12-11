@@ -1,0 +1,5 @@
+CONFIG_PROJECT="sr110"
+CONFIG_BOARD="sr110_rdk"
+CONFIG_CPU_LIST="CM55 CM4"
+CONFIG_BUILD_LIST="cm55_fw cm55_bootloader_fw cm55_tflite_micro_fw cm4_fw"
+CONFIG_BUILD_MODE="release"

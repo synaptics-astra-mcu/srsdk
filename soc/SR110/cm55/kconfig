@@ -1,0 +1,15 @@
+if BUILD_TYPE = "cm55_fw" || BUILD_TYPE = "CM55_FW"
+config SYNA_CORE_CM55
+    bool
+    default y
+    select SYNA_ARM_CMSE_ENABLED
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+    select ENABLE_ARCH_ARM
+    help
+        Enable Cortex-M55 core configuration for SR110
+endif

@@ -1,0 +1,57 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_I2C_EXP_APP_ENABLED
+    bool "I2C_EXP_APP_ENABLED"
+    help
+        Enable the I2C Expander application and its related configurations.
+
+if APP_I2C_EXP_APP_ENABLED
+
+config APP_I2C_EXP_COUNT
+    int "I2C_EXP_COUNT"
+
+menu "Expander type"
+
+config APP_I2C_EXP_FXL6408
+    bool "I2C_EXP_FXL6408"
+    help
+        Enable support for the FXL6408 I2C expander.
+
+menu "FXL6408 configs"
+    depends on APP_I2C_EXP_FXL6408
+
+    config APP_I2C_EXP_FXL_ADDR
+        hex "I2C_EXP_FXL_ADDR"
+        default 0x43
+
+endmenu
+
+config APP_I2C_EXP_TCA6416A
+    bool "I2C_EXP_TCA6416A"
+    help
+        Enable support for the TCA6416A I2C expander.
+
+menu "TCA6416A configs"
+    depends on APP_I2C_EXP_TCA6416A
+
+    config APP_I2C_EXP_TCA_ADDR
+        hex "I2C_EXP_TCA_ADDR"
+        default 0x20
+
+endmenu
+
+endmenu
+
+config APP_TOGGLE_DELAY_MS
+    int "TOGGLE_DELAY_MS"
+    default 1000
+    help
+        Set the delay in milliseconds between toggling the expander pins in the application.
+
+endif
+
+endmenu

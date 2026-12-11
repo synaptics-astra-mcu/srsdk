@@ -1,0 +1,639 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+/**
+* \file    dhub_hal.h
+*
+* \brief   This file contains the low-level dHub and HBO
+*          semaphore/queue register access API used by the LCDC DMA engine.
+*
+*/
+
+#ifndef DHUB_HAL_H
+#define DHUB_HAL_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "com_type.h"
+#include "avio_Dhub.h"
+
+#define IO32WR(d, a)        DRV_IO_WR32((a),(d))
+#define IO32RD(d, a)        do { (d) = DRV_IO_RD32((a)); } while(0)
+#define ModInc(x, i, mod)           do{ (x) += (i); while((x) >= (mod)) (x) -= (mod); }while(0)
+
+#define IO32CFG(cfgQ, i, a, d)  do{ if(cfgQ) { (cfgQ)[i][0] = (d); (cfgQ)[i][1] = (a); } \
+                                    else IO32WR(d, a); \
+                                    (i) ++; \
+                                    }while(0)
+#define bTST(x, b)              (((x) >> (b)) & 1)
+
+#define AVIO_DHUB_DESC_OVRDQOS       1
+#define AVIO_DHUB_DESC_QOSSEL        1
+
+    typedef struct DHUB_channel_config {
+        SIGN32 chanId;
+        UNSG32 chanCmdBase;
+        UNSG32 chanDataBase;
+        SIGN32 chanCmdSize;
+        SIGN32 chanDataSize;
+        SIGN32 chanMtuSize;
+        SIGN32 chanQos;
+        SIGN32 chanSelfLoop;
+        SIGN32 chanEnable;
+        UNSG32 chanAxQosLO;
+        UNSG32 chanAxQosHI;
+    } DHUB_channel_config;
+
+    typedef enum {
+        DHUB_TYPE_64BIT = 0,
+        DHUB_TYPE_128BIT
+    }DHUB_TYPE;
+
+    typedef struct  HDL_semaphore {
+        UNSG32          ra;                                 /*! Base address of $SemaHub !*/
+        SIGN32          depth[32];                          /*! Array of semaphore (virtual FIFO) depth !*/
+    } HDL_semaphore;
+
+    typedef struct  HDL_hbo {
+        UNSG32          mem;                                /*! Base address of HBO SRAM !*/
+        UNSG32          ra;                                 /*! Base address of $HBO !*/
+        HDL_semaphore   fifoCtl;                            /*! Handle of HBO.FiFoCtl !*/
+        UNSG32          base[32];                           /*! Array of HBO queue base address !*/
+    } HDL_hbo;
+
+    typedef struct  HDL_dhub {
+        UNSG32          ra;                                 /*! Base address of $dHub !*/
+        HDL_semaphore   semaHub;                            /*! Handle of dHub.SemaHub !*/
+        HDL_hbo         hbo;                                /*! Handle of dHub.HBO !*/
+        SIGN32          MTUb[16];                           /*! Array of dHub channel MTU size bits !*/
+    } HDL_dhub;
+
+    typedef struct  HDL_dhub2d {
+        UNSG32          ra;                                 /*! Base address of $dHub2D !*/
+        HDL_dhub        dhub;                               /*! Handle of dHub2D.dHub !*/
+    } HDL_dhub2d;
+
+/** SECTION - handle of local contexts
+ */
+    extern  UNSG32  sizeof_hdl_semaphore;               /*! sizeof(HDL_semaphore) !*/
+    extern  UNSG32  sizeof_hdl_hbo;                     /*! sizeof(HDL_hbo) !*/
+    extern  UNSG32  sizeof_hdl_dhub;                    /*! sizeof(HDL_dhub) !*/
+    extern  UNSG32  sizeof_hdl_dhub2d;                  /*! sizeof(HDL_dhub2d) !*/
+
+/** ENDOFSECTION
+ */
+
+
+/** SECTION - API definitions for $SemaHub
+ */
+    /******************************************************************************************************************
+    *   Function: semaphore_hdl
+    *   Description: Initialize HDL_semaphore with a $SemaHub BIU instance.
+    ******************************************************************************************************************/
+    void    semaphore_hdl(
+                        UNSG32      ra,                 /*! Base address of a BIU instance of $SemaHub !*/
+                        void        *hdl                /*! Handle to HDL_semaphore !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_cfg
+    *   Description: Configurate a semaphore's depth & reset pointers.
+    *   Return:         UNSG32                      -   Number of (adr,pair) added to cfgQ
+    ******************************************************************************************************************/
+    UNSG32  semaphore_cfg(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id,                 /*! Semaphore ID in $SemaHub !*/
+                        SIGN32      depth,              /*! Semaphore (virtual FIFO) depth !*/
+                        T64b        cfgQ[]              /*! Pass NULL to directly init SemaHub, or
+                                                            Pass non-zero to receive programming sequence
+                                                            in (adr,data) pairs
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_intr_enable
+    *   Description: Configurate interrupt enable bits of a semaphore.
+    ******************************************************************************************************************/
+    void    semaphore_intr_enable(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id,                 /*! Semaphore ID in $SemaHub !*/
+                        SIGN32      empty,              /*! Interrupt enable for CPU at condition 'empty' !*/
+                        SIGN32      full,               /*! Interrupt enable for CPU at condition 'full' !*/
+                        SIGN32      almostEmpty,        /*! Interrupt enable for CPU at condition 'almostEmpty' !*/
+                        SIGN32      almostFull,         /*! Interrupt enable for CPU at condition 'almostFull' !*/
+                        SIGN32      cpu                 /*! CPU ID (0/1/2) !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_query
+    *   Description: Query current status (counter & pointer) of a semaphore.
+    *   Return:         UNSG32                      -   Current available unit level
+    ******************************************************************************************************************/
+    UNSG32  semaphore_query(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id,                 /*! Semaphore ID in $SemaHub !*/
+                        SIGN32      master,             /*! 0/1 as procuder/consumer query !*/
+                        UNSG32      *ptr                /*! Non-zero to receive semaphore r/w pointer !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_push
+    *   Description: Producer semaphore push.
+    ******************************************************************************************************************/
+    void    semaphore_push(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id,                 /*! Semaphore ID in $SemaHub !*/
+                        SIGN32      delta               /*! Delta to push as a producer !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_push
+    *   Description: Consumer semaphore pop.
+    ******************************************************************************************************************/
+    void    semaphore_pop(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id,                 /*! Semaphore ID in $SemaHub !*/
+                        SIGN32      delta               /*! Delta to pop as a consumer !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_chk_empty
+    *   Description: Check 'empty' status of a semaphore (or all semaphores).
+    *   Return:         UNSG32                      -   status bit of given semaphore, or
+    *                                                   status bits of all semaphores if id==-1
+    ******************************************************************************************************************/
+    UNSG32  semaphore_chk_empty(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub
+                                                            -1 to return all 32b of the interrupt status
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_chk_full
+    *   Description: Check 'full' status of a semaphore (or all semaphores).
+    *   Return:         UNSG32                      -   status bit of given semaphore, or
+    *                                                   status bits of all semaphores if id==-1
+    ******************************************************************************************************************/
+    UNSG32  semaphore_chk_full(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub
+                                                            -1 to return all 32b of the interrupt status
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_chk_almostEmpty
+    *   Description: Check 'almostEmpty' status of a semaphore (or all semaphores).
+    *   Return:         UNSG32                      -   status bit of given semaphore, or
+    *                                                   status bits of all semaphores if id==-1
+    ******************************************************************************************************************/
+    UNSG32  semaphore_chk_almostEmpty(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub
+                                                            -1 to return all 32b of the interrupt status
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_chk_almostFull
+    *   Description: Check 'almostFull' status of a semaphore (or all semaphores).
+    *   Return:         UNSG32                      -   status bit of given semaphore, or
+    *                                                   status bits of all semaphores if id==-1
+    ******************************************************************************************************************/
+    UNSG32  semaphore_chk_almostFull(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub
+                                                            -1 to return all 32b of the interrupt status
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_clr_empty
+    *   Description: Clear 'empty' status of a semaphore.
+    ******************************************************************************************************************/
+    void    semaphore_clr_empty(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_clr_full
+    *   Description: Clear 'full' status of a semaphore.
+    ******************************************************************************************************************/
+    void    semaphore_clr_full(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_clr_almostEmpty
+    *   Description: Clear 'almostEmpty' status of a semaphore.
+    ******************************************************************************************************************/
+    void    semaphore_clr_almostEmpty(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: semaphore_clr_almostFull
+    *   Description: Clear 'almostFull' status of a semaphore.
+    ******************************************************************************************************************/
+    void    semaphore_clr_almostFull(
+                        void        *hdl,               /*! Handle to HDL_semaphore !*/
+                        SIGN32      id                  /*! Semaphore ID in $SemaHub !*/
+                        );
+/** ENDOFSECTION
+ */
+
+
+
+/** SECTION - API definitions for $HBO
+ */
+    /******************************************************************************************************************
+    *   Function: hbo_hdl
+    *   Description: Initialize HDL_hbo with a $HBO BIU instance.
+    ******************************************************************************************************************/
+    void    hbo_hdl(    UNSG32      mem,                /*! Base address of HBO SRAM !*/
+                        UNSG32      ra,                 /*! Base address of a BIU instance of $HBO !*/
+                        void        *hdl                /*! Handle to HDL_hbo !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: hbo_fifoCtl
+    *   Description: Get HDL_semaphore pointer from a HBO instance.
+    *   Return:         void*                       -   Handle for HBO.FiFoCtl
+    ******************************************************************************************************************/
+    void*   hbo_fifoCtl(void        *hdl                /*! Handle to HDL_hbo !*/
+                        );
+
+    /******************************************************************************************************************
+    *   DEFINITION - convert HBO FIFO control to semaphore control
+    ******************************************************************************************************************/
+    #define hbo_queue_intr_enable       (hdl,id,empty,full,almostEmpty,almostFull,cpu)                              \
+              semaphore_intr_enable     (hbo_fifoCtl(hdl),id,empty,full,almostEmpty,almostFull,cpu)
+
+    #define hbo_queue_query(hdl,id,master,ptr)                                                          \
+              semaphore_query(hbo_fifoCtl(hdl),id,master,ptr)
+
+    #define hbo_queue_push(hdl,id,delta)                                                                \
+              semaphore_push(hbo_fifoCtl(hdl),id,delta)
+
+    #define hbo_queue_pop(hdl,id,delta)                                                             \
+              semaphore_pop(hbo_fifoCtl(hdl),id,delta)
+
+    #define hbo_queue_chk_empty(hdl,id)                                                                 \
+              semaphore_chk_empty(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_chk_full(hdl,id)                                                                  \
+              semaphore_chk_full(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_chk_almostEmpty(hdl,id)                                                                   \
+              semaphore_chk_almostEmpty(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_chk_almostFull(hdl,id)                                                                    \
+              semaphore_chk_almostFull(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_clr_empty(hdl,id)                                                                 \
+              semaphore_clr_empty(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_clr_full(hdl,id)                                                                  \
+              semaphore_clr_full(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_clr_almostEmpty   (hdl,id)                                                                    \
+              semaphore_clr_almostEmpty(hbo_fifoCtl(hdl),id)
+
+    #define hbo_queue_clr_almostFull(hdl,id)                                                                    \
+              semaphore_clr_almostFull(hbo_fifoCtl(hdl),id)
+
+    /******************************************************************************************************************
+    *   Function: hbo_queue_cfg
+    *   Description: Configurate a FIFO's base, depth & reset pointers.
+    *   Return:         UNSG32                      -   Number of (adr,pair) added to cfgQ
+    ******************************************************************************************************************/
+    UNSG32  hbo_queue_cfg(
+                        void        *hdl,               /*! Handle to HDL_hbo !*/
+                        SIGN32      id,                 /*! Queue ID in $HBO !*/
+                        UNSG32      base,               /*! Channel FIFO base address (byte address) !*/
+                        SIGN32      depth,              /*! Channel FIFO depth, in 64b word !*/
+                        SIGN32      enable,             /*! 0 to disable, 1 to enable !*/
+                        T64b        cfgQ[]              /*! Pass NULL to directly init HBO, or
+                                                            Pass non-zero to receive programming sequence
+                                                            in (adr,data) pairs
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: hbo_queue_enable
+    *   Description: HBO FIFO enable/disable.
+    *   Return:         UNSG32                      -   Number of (adr,pair) added to cfgQ
+    ******************************************************************************************************************/
+    UNSG32  hbo_queue_enable(
+                        void        *hdl,               /*! Handle to HDL_hbo !*/
+                        SIGN32      id,                 /*! Queue ID in $HBO !*/
+                        SIGN32      enable,             /*! 0 to disable, 1 to enable !*/
+                        T64b        cfgQ[]              /*! Pass NULL to directly init HBO, or
+                                                            Pass non-zero to receive programming sequence
+                                                            in (adr,data) pairs
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: hbo_queue_clear
+    *   Description: Issue HBO FIFO clear (will NOT wait for finish).
+    ******************************************************************************************************************/
+    void    hbo_queue_clear(
+                        void        *hdl,               /*! Handle to HDL_hbo !*/
+                        SIGN32      id                  /*! Queue ID in $HBO !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: hbo_queue_busy
+    *   Description: Read HBO 'BUSY' status for all channel FIFOs.
+    *   Return:         UNSG32                      -   'BUSY' status bits of all channels
+    ******************************************************************************************************************/
+    UNSG32  hbo_queue_busy(
+                        void        *hdl                /*! Handle to HDL_hbo !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: hbo_queue_clear_done
+    *   Description: Wait for a given channel or all channels to be cleared.
+    ******************************************************************************************************************/
+    void    hbo_queue_clear_done(
+                        void        *hdl,               /*! Handle to HDL_hbo !*/
+                        SIGN32      id                  /*! Queue ID in $HBO
+                                                            -1 to wait for all channel clear done
+                                                        !*/
+                                    );
+/** SECTION - API definitions for $dHubReg
+ */
+    /******************************************************************************************************************
+    *   Function: dhub_hdl
+    *   Description: Initialize HDL_dhub with a $dHub BIU instance.
+    ******************************************************************************************************************/
+    void    dhub_hdl(   UNSG32      mem,                /*! Base address of dHub.HBO SRAM !*/
+                        UNSG32      ra,                 /*! Base address of a BIU instance of $dHub !*/
+                        void        *hdl                /*! Handle to HDL_dhub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_semaphore
+    *   Description: Get HDL_semaphore pointer from a dHub instance.
+    *   Return:         void*                       -   Handle for dHub.SemaHub
+    ******************************************************************************************************************/
+    void*   dhub_semaphore(
+                        void        *hdl                /*! Handle to HDL_dhub !*/
+                        );
+    /******************************************************************************************************************
+    *   DEFINITION - convert from dHub channel ID to HBO FIFO ID & semaphore (interrupt) ID
+    ******************************************************************************************************************/
+    #define dhub_id2intr(id)            ((id))
+    #define dhub_id2hbo_cmdQ(id)        ((id)*2)
+    #define dhub_id2hbo_data(id)        ((id)*2+1)
+
+        /******************************************************************************************************************
+    *   Function: dhub_channel_cfg
+    *   Description: Configurate a dHub channel.
+    *   Return:         UNSG32                      -   Number of (adr,pair) added to cfgQ, or (when cfgQ==NULL)
+    *                                                   0 if either cmdQ or dataQ in HBO is still busy
+    ******************************************************************************************************************/
+    UNSG32  dhub_channel_cfg(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id,                 /*! Channel ID in $dHubReg !*/
+                        UNSG32      baseCmd,            /*! Channel FIFO base address (byte address) for cmdQ !*/
+                        UNSG32      baseData,           /*! Channel FIFO base address (byte address) for dataQ !*/
+                        SIGN32      depthCmd,           /*! Channel FIFO depth for cmdQ, in 64b word !*/
+                        SIGN32      depthData,          /*! Channel FIFO depth for dataQ, in 64b word !*/
+                        SIGN32      mtu,                /*! See 'dHubChannel.CFG.MTU', 0/1/2 for 8/32/128 bytes !*/
+                        SIGN32      QoS,                /*! See 'dHubChannel.CFG.QoS' !*/
+                        SIGN32      selfLoop,           /*! See 'dHubChannel.CFG.selfLoop' !*/
+                        SIGN32      enable,             /*! 0 to disable, 1 to enable !*/
+                        T64b        cfgQ[],             /*! Pass NULL to directly init dHub, or
+                                                            Pass non-zero to receive programming sequence
+                                                            in (adr,data) pairs
+                                                            !*/
+                        UNSG32 chanInit               /* 1 - H/W init Channel, 0 - S/W init channel */
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_enable
+    *   Description: dHub channel enable/disable.
+    *   Return:         UNSG32                      -   Number of (adr,pair) added to cfgQ
+    ******************************************************************************************************************/
+    UNSG32  dhub_channel_enable(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id,                 /*! Channel ID in $dHubReg !*/
+                        SIGN32      enable,             /*! 0 to disable, 1 to enable !*/
+                        T64b        cfgQ[]              /*! Pass NULL to directly init dHub, or
+                                                            Pass non-zero to receive programming sequence
+                                                            in (adr,data) pairs
+                                                            !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_clear
+    *   Description: Issue dHub channel clear (will NOT wait for finish).
+    ******************************************************************************************************************/
+    void    dhub_channel_clear(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id                  /*! Channel ID in $dHubReg !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_flush
+    *   Description: Issue dHub channel (H2M only) flush (will NOT wait for finish).
+    ******************************************************************************************************************/
+    void    dhub_channel_flush(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id                  /*! Channel ID in $dHubReg !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_busy
+    *   Description: Read dHub 'BUSY' status for all channel FIFOs.
+    *   Return:         UNSG32                      -   'BUSY' status bits of all channels
+    ******************************************************************************************************************/
+    UNSG32  dhub_channel_busy(
+                        void        *hdl                /*! Handle to HDL_dhub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_pending
+    *   Description: Read dHub 'PENDING' status for all channel FIFOs.
+    *   Return:         UNSG32                      -   'PENDING' status bits of all channels
+    ******************************************************************************************************************/
+    UNSG32  dhub_channel_pending(
+                        void        *hdl                /*! Handle to HDL_dhub !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub_channel_clear_done
+    *   Description: Wait for a given channel or all channels to be cleared or flushed.
+    ******************************************************************************************************************/
+    void    dhub_channel_clear_done(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id                  /*! Channel ID in $dHubReg
+                                                            -1 to wait for all channel clear done
+                                                            !*/
+                        );
+
+        /**
+     * \brief Generate and push a DMA command descriptor into a dHub channel command queue.
+     *
+     * Builds a single-transfer DMA command from the supplied address and size,
+     * optionally configuring semaphore check/update operations and interrupt
+     * generation on completion, and appends it to the channel's HBO command queue.
+     */
+        void    dhub_channel_generate_cmd(
+                        void        *hdl,               /*! Handle to HDL_dhub !*/
+                        SIGN32      id,                 /*! Channel ID in $dHubReg !*/
+                        UNSG32      addr,               /*! CMD: buffer address !*/
+                        SIGN32      size,               /*! CMD: number of bytes to transfer !*/
+                        SIGN32      semOnMTU,           /*! CMD: semaphore operation at CMD/MTU (0/1) !*/
+                        SIGN32      chkSemId,           /*! CMD: non-zero to check semaphore !*/
+                        SIGN32      updSemId,           /*! CMD: non-zero to update semaphore !*/
+                        SIGN32      interrupt,          /*! CMD: raise interrupt at CMD finish !*/
+                                                SIGN32          *pData
+                                                );
+
+/** SECTION - API definitions for $dHubReg2D
+ */
+    /******************************************************************************************************************
+    *   Function: dhub2d_hdl
+    *   Description: Initialize HDL_dhub2d with a $dHub2D BIU instance.
+    ******************************************************************************************************************/
+    void    dhub2d_hdl( UNSG32      mem,                /*! Base address of dHub2D.dHub.HBO SRAM !*/
+                        UNSG32      ra,                 /*! Base address of a BIU instance of $dHub2D !*/
+                        void        *hdl                /*! Handle to HDL_dhub2d !*/
+                        );
+
+        /******************************************************************************************************************
+    *   Function: dhub2d_channel_clear
+    *   Description: Issue dHub2D channel clear (will NOT wait for finish).
+    ******************************************************************************************************************/
+    void    dhub2d_channel_clear(
+                        void        *hdl,               /*! Handle to HDL_dhub2d !*/
+                        SIGN32      id                  /*! Channel ID in $dHubReg2D !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub2d_channel_busy
+    *   Description: Read dHub2D 'BUSY' status for all channel FIFOs.
+    *   Return:         UNSG32                      -   'BUSY' status bits of all channels
+    ******************************************************************************************************************/
+    UNSG32  dhub2d_channel_busy(
+                        void        *hdl                /*! Handle to HDL_dhub2d !*/
+                        );
+
+    /******************************************************************************************************************
+    *   Function: dhub2d_channel_clear_done
+    *   Description: Wait for a given channel or all channels to be cleared.
+    ******************************************************************************************************************/
+    void    dhub2d_channel_clear_done(
+                        void        *hdl,               /*! Handle to HDL_dhub2d !*/
+                        SIGN32      id                  /*! Channel ID in $dHubReg2D
+                                                            -1 to wait for all channel clear done
+                                                            !*/
+                        );
+/** ENDOFSECTION
+ */
+
+/**
+ * \brief Configure and enqueue a 2D DMA descriptor for the specified dHub2D channel.
+ *
+ * Programs a two-dimensional DMA transfer described by a base address, line burst
+ * size, line width, number of lines, and loop parameters. Optional semaphore
+ * check/update and interrupt generation can be configured per-loop iteration.
+ */
+UNSG32  dhub2nd_channel_cfg(
+        void        *hdl,          /*! Handle to HDL_dhub2d !*/
+        SIGN32      id,            /*! Channel ID in $dHubReg2D !*/
+        UNSG32      addr,          /*! CMD: 2ND-buffer address !*/
+        SIGN32      burst,         /*! CMD: line stride size in bytes !*/
+        SIGN32      step1,         /*! CMD: buffer width in bytes !*/
+        SIGN32      size1,         /*! CMD: buffer height in lines !*/
+        SIGN32      step2,         /*! CMD: loop size (1~4) of semaphore operations !*/
+        SIGN32      size2,         /*! CMD: semaphore operation at CMD/MTU (0/1) !*/
+        SIGN32      chkSemId,      /*! CMD: semaphore loop pattern - non-zero to check !*/
+        SIGN32      updSemId,      /*! CMD: semaphore loop pattern - non-zero to update !*/
+        SIGN32      interrupt,     /*! CMD: raise interrupt at CMD finish !*/
+        SIGN32      enable,        /*! 0 to disable, 1 to enable !*/
+        T64b        cfgQ[]         /*! Pass NULL to directly init dHub2ND, or
+                                       Pass non-zero to receive programming sequence
+                                       in (adr,data) pairs
+                                       !*/
+        );
+
+
+/**
+ * \brief Clear the 2D DMA command sequence for the specified dHub2D channel.
+ *
+ * Resets the 2D DMA sequencer state for channel \p id, discarding any
+ * in-progress or pending 2D command sequence.
+ */
+void dhub2nd_channel_clear_seq(void *hdl, SIGN32 id);
+
+/**
+ * \brief Initialize a dHub2D instance and configure all specified DMA channels.
+ *
+ * Performs a full hardware or software initialization of the dHub2D identified
+ * by \p dHubBaseAddr, sets up the HBO SRAM, and configures each channel
+ * described in \p dhub_config according to \p dHubType.
+ */
+void DhubInitialization(SIGN32 cpuId, UNSG32 dHubBaseAddr, UNSG32 hboSramAddr, HDL_dhub2d *pdhubHandle, DHUB_channel_config *dhub_config,SIGN32 numOfChans, DHUB_TYPE dHubType, UNSG32 channelInit);
+
+/**
+ * \brief Clear a dHub channel using either direct register writes or a config queue.
+ *
+ * Issues a channel clear to the dHub channel identified by \p id. If \p cfgQ
+ * is non-NULL the clear command is appended to the queue rather than written
+ * directly to hardware.
+ */
+void DhubChannelClear(void *hdl, SIGN32 id, T64b cfgQ[]);
+
+#ifdef RA_dHubChannel_AWQOS
+/**
+ * \brief Set the AXI QoS levels for read and write transactions on a dHub channel.
+ *
+ * Configures the AWQOS and ARQOS fields for the specified channel, with
+ * separate low and high priority values for each direction. Changes can be
+ * applied directly to hardware or collected into a config queue.
+ */
+UNSG32 dhub_channel_axqos(void *hdl, SIGN32 id, UNSG32 awQosLO, UNSG32 awQosHI, UNSG32 arQosLO, UNSG32 arQosHI, T64b cfgQ[]);
+#endif
+
+#define AVIO_DHUB_INITCHANNELAXQOS(pdhubHandle, dhub_config, chanId, i, cfgQ) \
+    dhub_channel_axqos(                 \
+            &pdhubHandle->dhub,         \
+            chanId,                     \
+            dhub_config[i].chanAxQosLO, \
+            dhub_config[i].chanAxQosHI, \
+            dhub_config[i].chanAxQosLO, \
+            dhub_config[i].chanAxQosHI, \
+            cfgQ                        \
+            );
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif //End of DHUB_HAL_H
+

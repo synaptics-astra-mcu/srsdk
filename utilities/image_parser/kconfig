@@ -1,0 +1,5 @@
+config INFRA_IMAGE_PARSER_ENABLED
+    bool "INFRA_IMAGE_PARSER_ENABLED"
+    default n
+    help
+        This config enables boot image parser module

@@ -1,0 +1,248 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_SPWM_SAMPLE_APP_ENABLED
+    bool "SPWM_SAMPLE_APP_ENABLED"
+    help
+        Enable the SPWM application and its related configurations.
+
+if APP_SPWM_SAMPLE_APP_ENABLED
+
+menu "SPWM Operating Modes"
+
+choice APP_SPWM_OPERATING_MODE
+    prompt "SPWM OPERATING MODES"
+
+config APP_SPWM_TIMER_MODE
+    bool "SPWM_TIMER_MODE"
+
+config APP_SPWM_CAPTURE_MODE
+    bool "SPWM_CAPTURE_MODE"
+
+config APP_SPWM_PWM_MODE
+    bool "SPWM_PWM_MODE"
+
+config APP_SPWM_PWM_DEADTIME_MODE
+    bool "SPWM_PWM_DEADTIME_MODE"
+
+config APP_SPWM_PWM_PSEUDO_RANDOM_MODE
+    bool "SPWM_PWM_PSEUDO_RANDOM_MODE"
+
+config APP_SPWM_PWM_MODE_DESC
+    bool "SPWM_PWM_MODE_DESC"
+
+endchoice
+
+endmenu # SPWM Operating Modes
+
+menu "SPWM Instance/Group Configuration"
+
+choice APP_SPWM_INSTANCE
+    prompt "SPWM_INSTANCE"
+    default APP_SPWM_INSTANCE_SPWM0
+
+config APP_SPWM_INSTANCE_SPWM0
+    bool "SPWM_INSTANCE_SPWM0"
+
+endchoice
+
+config APP_SPWM_INSTANCE_ID
+    int "SPWM_INSTANCE_ID"
+    default 0 if APP_SPWM_INSTANCE_SPWM0
+
+config APP_SPWM_GROUP_ID_0
+    int "SPWM_GROUP_ID_0"
+    default 0
+
+config APP_SPWM_GROUP_ID_1
+    int "SPWM_GROUP_ID_1"
+    default 1
+
+config APP_SPWM_TIMER_GROUP
+    int "SPWM_TIMER_GROUP"
+    default APP_SPWM_GROUP_ID_0
+
+config APP_SPWM_CAPTURE_GROUP
+    int "SPWM_CAPTURE_GROUP"
+    default APP_SPWM_GROUP_ID_1
+
+endmenu # SPWM Instance/Group Configuration
+
+menu "SPWM Common Parameters"
+
+config APP_SPWM_APP_CLK_HZ
+    int "SPWM_APP_CLK_HZ"
+    default 100000000
+    help
+        APP_SPWM_APP_CLK_HZ
+        type ul
+
+config APP_RAMP_MAX_STEPS
+    int "RAMP_MAX_STEPS"
+    default 12
+    help
+        APP_RAMP_MAX_STEPS
+        type unsigned
+
+config APP_SPWM_DESC_REQUIRED_MEM
+    int "SPWM_DESC_REQUIRED_MEM"
+    default 680
+
+endmenu # SPWM Common Parameters
+
+if APP_SPWM_PWM_MODE_DESC
+
+menu "SPWM Descriptor Mode Configuration"
+
+choice APP_SPWM_DESCRIPTOR_MODE
+    prompt "DESCRIPTOR MODE CONFIGURATION"
+    default APP_SPWM_DEMO_440_480KHZ
+    depends on APP_SPWM_PWM_MODE_DESC
+
+config APP_SPWM_DEMO_440_480KHZ
+    bool "SPWM_DEMO_440_480KHZ"
+
+config APP_SPWM_DEMO_800_840KHZ
+    bool "SPWM_DEMO_800_840KHZ"
+
+config APP_SPWM_DEMO_100_400KHZ
+    bool "SPWM_DEMO_100_400KHZ"
+
+config APP_SPWM_DEMO_200_800KHZ
+    bool "SPWM_DEMO_200_800KHZ"
+
+endchoice
+
+menu "SPWM Descriptor Mode Parameters"
+
+config APP_SPWM_APP_START_F
+    int
+    default 440000 if APP_SPWM_DEMO_440_480KHZ
+    default 800000 if APP_SPWM_DEMO_800_840KHZ
+    default 100000 if APP_SPWM_DEMO_100_400KHZ
+    default 200000 if APP_SPWM_DEMO_200_800KHZ
+    help
+        Derived from the selected descriptor mode preset.
+        type unsigned
+
+config APP_SPWM_APP_END_F
+    int
+    default 480000 if APP_SPWM_DEMO_440_480KHZ
+    default 840000 if APP_SPWM_DEMO_800_840KHZ
+    default 400000 if APP_SPWM_DEMO_100_400KHZ
+    default 800000 if APP_SPWM_DEMO_200_800KHZ
+    help
+        Derived from the selected descriptor mode preset.
+        type unsigned
+
+config APP_SPWM_APP_DUTY_PCT
+    int
+    default 15 if APP_SPWM_DEMO_440_480KHZ
+    default 25 if APP_SPWM_DEMO_800_840KHZ
+    default 20 if APP_SPWM_DEMO_100_400KHZ
+    default 25 if APP_SPWM_DEMO_200_800KHZ
+    help
+        Derived from the selected descriptor mode preset.
+        type unsigned
+
+config APP_SPWM_APP_BURST_US
+    int
+    default 80 if APP_SPWM_DEMO_440_480KHZ
+    default 30 if APP_SPWM_DEMO_800_840KHZ
+    default 90 if APP_SPWM_DEMO_100_400KHZ
+    default 80 if APP_SPWM_DEMO_200_800KHZ
+    help
+        Derived from the selected descriptor mode preset.
+        type unsigned
+
+endmenu # SPWM Descriptor Mode Parameters
+
+endmenu # SPWM Descriptor Mode Configuration
+
+endif # APP_SPWM_PWM_MODE_DESC
+
+menu "SPWM Runtime Parameters"
+
+# SPWM PWM: Deadtime, Pseudo Random, Timer, Capture Parameters
+
+config APP_PWM_PERIOD
+    int "PWM_PERIOD"
+    default 10000
+
+config APP_PWM_CC0
+    int "PWM_CC0"
+    default 4000
+
+config APP_PWM_PERIOD_BUFF
+    int "PWM_PERIOD_BUFF"
+    default 5000
+
+config APP_PWM_CC0_BUFF
+    int "PWM_CC0_BUFF"
+    default 1000
+
+config APP_DEADTIME
+    int "DEADTIME"
+    default 2000
+
+config APP_COMPL_DEADTIME
+    int "COMPL_DEADTIME"
+    default 3000
+
+config APP_CAPTURE_GRP_PERIOD
+    hex "CAPTURE_GRP_PERIOD"
+    default 0xFFFFFFFF
+
+config APP_TIMER_PERIOD
+    int "TIMER_PERIOD"
+    default 10000
+
+config APP_TIMER_CC0
+    int "TIMER_CC0"
+    default 1000
+
+config APP_TIMER_DEMO_TIMEOUT_MS
+    int "TIMER_DEMO_TIMEOUT_MS"
+    default 3000
+
+config APP_CAPTURE_PERIOD
+    int "CAPTURE_PERIOD"
+    default 60000
+
+config APP_PWMPR_DUTY_CYCLE
+    string "PWMPR_DUTY_CYCLE"
+    default "0.3"
+    help
+        type float
+
+config APP_COUNTER_32BIT_SHIFT
+    int "COUNTER_32BIT_SHIFT"
+    default 16
+
+config APP_PWM_DUTY_SCALE_FACTOR
+    hex "PWM_DUTY_SCALE_FACTOR"
+    default 0x8000
+    help
+        type unsigned
+
+config APP_SPWM_MAX_GROUPS
+    int "SPWM_MAX_GROUPS"
+    default 12
+
+config APP_SPWM_DEMO_DESC_ID
+    int "SPWM_DEMO_DESC_ID"
+    default 0
+
+config APP_TIMEOUT
+    int "TIMEOUT"
+    default 1000
+
+endmenu # SPWM Runtime Parameters
+
+endif # APP_SPWM_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

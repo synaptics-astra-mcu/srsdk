@@ -1,0 +1,240 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+#ifndef _SPI_SAMPLE_APP_H_
+#define _SPI_SAMPLE_APP_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*******************************************************************************
+*                              Include files
+*******************************************************************************/
+#include "syna_device.h"
+#include "spi.h"
+/*******************************************************************************
+*                              Macro definitions
+*******************************************************************************/
+
+#define SPI_CONTROLLER_XFER_MODE                       SPI_TRANSMIT_AND_RECEIVE
+#define SPI_PERIPHERAL_XFER_MODE                       SPI_TRANSMIT_AND_RECEIVE
+
+#if CONFIG_APP_SPI_PREROLL_TRANSFER
+#define ALIGN(wt, x)		                           ( ( (wt + x - 1) / x ) * x )
+#define JPEG_FRAME_SIZE		                           ALIGN((480 * 270 / 7), 64)
+#define MAX_JPEG_FRAME_SIZE                            (480 * 270)
+#define SPI_TRANSFER_TIMEOUT                           (((JPEG_FRAME_SIZE * CONFIG_APP_SPI_FRAME_SIZE * \
+                                                        1000) / (CONFIG_APP_SPI_CLOCK_FREQ * 1000)) + 100)
+#else
+#define SPI_TRANSFER_TIMEOUT                           (((CONFIG_APP_SPI_TRANSFER_LENGTH * CONFIG_APP_SPI_FRAME_SIZE * \
+                                                       1000) / (CONFIG_APP_SPI_CLOCK_FREQ * 1000)) + 100)
+#endif
+
+/*******************************************************************************
+*                              Function declarations
+*******************************************************************************/
+
+/*******************************************************************************
+* Function Name: spi_sample_app_start
+********************************************************************************
+*
+* Initializes and starts the SPI sample application. This function sets up
+* the necessary resources and prepares the application for execution.
+*
+* \return void
+*
+*******************************************************************************/
+void spi_sample_app_start(void);
+
+/*******************************************************************************
+* Function Name: spi_sample_app_main
+********************************************************************************
+*
+* The main function of the SPI sample application. This function contains
+* the core logic and runs the sample operations using the SPI interface.
+*
+* \return void
+*
+*******************************************************************************/
+void spi_sample_app_main(void);
+/*******************************************************************************
+* Function Name: spi_driver_test
+********************************************************************************
+*
+* Executes a set of tests to validate the functionality of the SPI driver.
+* This function is typically used to ensure correct configuration, data
+* transfer, and error handling of the SPI driver implementation.
+*
+* \return void
+*
+*******************************************************************************/
+void spi_driver_test(void);
+
+/*******************************************************************************
+* Function Name: spi_preroll_test
+********************************************************************************
+*
+* Runs a pre-roll test over the SPI interface. This function receives/send
+* pre-roll image/data transfers to verify SPI communication before
+* full data streaming operations are executed.
+*
+* \return void
+*
+*******************************************************************************/
+void spi_preroll_test(void);
+
+/*******************************************************************************
+* Function Name: spi_contr_xfer_complete_cb
+********************************************************************************
+*
+* SPI controller transfer complete callback. This function is called when a
+* non-blocking SPI transfer from the controller side completes. It sets a
+* completion flag and gives a semaphore to notify waiting tasks.
+*
+* \param status     Status of the SPI transfer
+* \param user_data  Optional user data pointer
+*
+* \return void
+*
+*******************************************************************************/
+void spi_contr_xfer_complete_cb(spi_transfer_status_en status, void* user_data);
+
+/*******************************************************************************
+* Function Name: spi_periph_xfer_complete_cb
+********************************************************************************
+*
+* SPI peripheral transfer complete callback. This function is called when a
+* non-blocking SPI transfer from the peripheral side completes. It sets a
+* completion flag and gives a semaphore to notify waiting tasks.
+*
+* \param status     Status of the SPI transfer
+* \param user_data  Optional user data pointer
+*
+* \return void
+*
+*******************************************************************************/
+void spi_periph_xfer_complete_cb(spi_transfer_status_en status, void* user_data);
+
+/*******************************************************************************
+* Typedef Name: spi_callback_t
+********************************************************************************
+*
+* Function pointer type for SPI transfer completion callbacks. Functions of this
+* type are called when a non-blocking SPI transfer completes, either on the
+* controller or peripheral side.
+*
+* \param status     Status of the SPI transfer
+* \param user_data  Optional user data pointer
+*
+*******************************************************************************/
+typedef void (*spi_callback_t)(spi_transfer_status_en status, void* user_data);
+
+/*******************************************************************************
+* Function Name: controller_init
+********************************************************************************
+*
+* Initializes the SPI controller (controller). This function sets the controller
+* configuration such as clock polarity, phase, frame size, and enables the
+* peripheral for communication.
+*
+* \return void
+*
+*******************************************************************************/
+void controller_init();
+
+/*******************************************************************************
+* Function Name: peripheral_init
+********************************************************************************
+*
+* Initializes the SPI peripheral (peripheral). This function sets the required
+* configurations and prepares the peripheral for SPI communication.
+*
+* \return void
+*
+*******************************************************************************/
+void peripheral_init();
+
+/*******************************************************************************
+* Function Name: controller_transfer
+********************************************************************************
+*
+* Starts a data transfer from the SPI controller (controller). This function can
+* perform blocking or non-blocking transfers depending on the implementation.
+*
+* \param tx_buf
+* Pointer to the transmit buffer.
+*
+* \param rx_buf
+* Pointer to the receive buffer.
+*
+* \param len
+* Length of the data to transfer (in bytes or words depending on config).
+*
+* \return void
+*
+*******************************************************************************/
+void controller_transfer(void *tx_buf, void *rx_buf, int len);
+/*******************************************************************************
+* Function Name: controller_receive
+********************************************************************************
+*
+* Starts receiving data from the SPI peripheral. This function can
+* perform blocking or non-blocking transfers depending on the implementation.
+*
+* \param tx_buf
+* Pointer to the transmit buffer.
+*
+* \param rx_buf
+* Pointer to the receive buffer.
+*
+* \param len
+* Length of the data to transfer (in bytes or words depending on config).
+*
+* \return void
+*
+*******************************************************************************/
+void controller_receive(void *tx_buf, void *rx_buf, int len);
+
+/*******************************************************************************
+* Function Name: peripheral_transfer
+********************************************************************************
+*
+* Starts a data transfer from the SPI peripheral (peripheral). This function
+* initiates a non-blocking SPI transfer using the provided transmit and
+* receive buffers. It waits for the transfer to complete using a semaphore.
+*
+* \param tx_buf
+* Pointer to the transmit buffer.
+*
+* \param rx_buf
+* Pointer to the receive buffer.
+*
+* \param len
+* Length of the data to transfer (in bytes or words depending on config).
+*
+* \return void
+*
+*******************************************************************************/
+void peripheral_transfer(void *tx_buf, void *rx_buf, int len);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  /* _SPI_SAMPLE_APP_H_ */

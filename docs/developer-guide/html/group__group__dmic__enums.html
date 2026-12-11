@@ -1,0 +1,139 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astra MCU SDK Peripheral Driver Library: Enumerated Types</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><div id="titlearea"><table cellspacing="0" cellpadding="0"><tbody><tr id="projectrow"><td id="projectlogo"><img alt="Logo" src="syna_logo.png"/></td><td id="projectalign"><div id="projectname">Astra MCU SDK Peripheral Driver Library</div></td></tr></tbody></table></div></div>
+<div id="container"><div id="doc-content">
+<div class="header"><div class="headertitle"><div class="title">Enumerated Types <div class="ingroups"><a class="el" href="group__peripherals.html">Peripherals</a> &raquo; <a class="el" href="group__api__ref.html">Driver API Reference</a> &raquo; <a class="el" href="group__group__dmic__driver.html">DMIC</a></div></div></div></div>
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">DMIC enums</h2></td></tr>
+<tr class="memitem:ga_dmic_instance_en" id="r_ga_dmic_instance_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_instance_en">dmic_instance_en</a></td></tr>
+<tr class="memitem:ga_dmic_event_en" id="r_ga_dmic_event_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_event_en">dmic_event_en</a></td></tr>
+<tr class="memitem:ga_dmic_status_en" id="r_ga_dmic_status_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_status_en">dmic_status_en</a></td></tr>
+<tr class="memitem:ga_dmic_decimation_ratio_en" id="r_ga_dmic_decimation_ratio_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_decimation_ratio_en">dmic_decimation_ratio_en</a></td></tr>
+<tr class="memitem:ga_dmic_in_phase_en" id="r_ga_dmic_in_phase_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_in_phase_en">dmic_in_phase_en</a></td></tr>
+<tr class="memitem:ga_dmic_gain_ctrl_en" id="r_ga_dmic_gain_ctrl_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_gain_ctrl_en">dmic_gain_ctrl_en</a></td></tr>
+<tr class="memitem:ga_dmic_boost_en" id="r_ga_dmic_boost_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_boost_en">dmic_boost_en</a></td></tr>
+<tr class="memitem:ga_dmic_int_en" id="r_ga_dmic_int_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_int_en">dmic_int_en</a></td></tr>
+<tr class="memitem:ga_dmic_transfer_mode_en" id="r_ga_dmic_transfer_mode_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_transfer_mode_en">dmic_transfer_mode_en</a></td></tr>
+<tr class="memitem:ga_dmic_buffer_mode_en" id="r_ga_dmic_buffer_mode_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_buffer_mode_en">dmic_buffer_mode_en</a></td></tr>
+<tr class="memitem:ga_dmic_sample_size_en" id="r_ga_dmic_sample_size_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_sample_size_en">dmic_sample_size_en</a></td></tr>
+</table>
+<a id="ga_dmic_instance_en" name="ga_dmic_instance_en"></a><h2 class="memtitle">dmic_instance_en</h2><div class="memitem"><div class="memdoc"><p>DMIC instance identifier enumeration (SoC-defined).</p></div></div>
+<a id="ga_dmic_event_en" name="ga_dmic_event_en"></a><h2 class="memtitle">dmic_event_en</h2><div class="memitem"><div class="memdoc"><p>Asynchronous event notifications for runtime and transfer status reporting.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_NONE" name="gga_dmic_event_en_DMIC_EVENT_NONE"></a>DMIC_EVENT_NONE&#160;</td><td class="fielddoc"><p>No event.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_OVERFLOW" name="gga_dmic_event_en_DMIC_EVENT_OVERFLOW"></a>DMIC_EVENT_OVERFLOW&#160;</td><td class="fielddoc"><p>Hardware/driver overflow indication.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_FULL" name="gga_dmic_event_en_DMIC_EVENT_FULL"></a>DMIC_EVENT_FULL&#160;</td><td class="fielddoc"><p>Optional FIFO full indication.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_UNDERFLOW" name="gga_dmic_event_en_DMIC_EVENT_UNDERFLOW"></a>DMIC_EVENT_UNDERFLOW&#160;</td><td class="fielddoc"><p>Reserved underflow indication.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_ALMOST_FULL" name="gga_dmic_event_en_DMIC_EVENT_ALMOST_FULL"></a>DMIC_EVENT_ALMOST_FULL&#160;</td><td class="fielddoc"><p>Optional FIFO almost-full indication.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_MUTE_ENABLED" name="gga_dmic_event_en_DMIC_EVENT_MUTE_ENABLED"></a>DMIC_EVENT_MUTE_ENABLED&#160;</td><td class="fielddoc"><p>Mute enabled state changed.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_INVALID_CONFIG" name="gga_dmic_event_en_DMIC_EVENT_INVALID_CONFIG"></a>DMIC_EVENT_INVALID_CONFIG&#160;</td><td class="fielddoc"><p>Configuration issue notification.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_READ_COMPLETE" name="gga_dmic_event_en_DMIC_EVENT_READ_COMPLETE"></a>DMIC_EVENT_READ_COMPLETE&#160;</td><td class="fielddoc"><p>Transfer-ready event (DMA period/FIFO threshold complete).</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_READ_NOT_READY" name="gga_dmic_event_en_DMIC_EVENT_READ_NOT_READY"></a>DMIC_EVENT_READ_NOT_READY&#160;</td><td class="fielddoc"><p>Non-blocking read attempted with no ready data.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_READ_PARTIAL_COMPLETE" name="gga_dmic_event_en_DMIC_EVENT_READ_PARTIAL_COMPLETE"></a>DMIC_EVENT_READ_PARTIAL_COMPLETE&#160;</td><td class="fielddoc"><p>Transfer-ready with partial data.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_event_en_DMIC_EVENT_ERROR" name="gga_dmic_event_en_DMIC_EVENT_ERROR"></a>DMIC_EVENT_ERROR&#160;</td><td class="fielddoc"><p>Generic runtime error event.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_status_en" name="ga_dmic_status_en"></a><h2 class="memtitle">dmic_status_en</h2><div class="memitem"><div class="memdoc"><p>DMIC API status/error return codes.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_OK" name="gga_dmic_status_en_DMIC_OK"></a>DMIC_OK&#160;</td><td class="fielddoc"><p>Operation completed successfully.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR" name="gga_dmic_status_en_DMIC_ERROR"></a>DMIC_ERROR&#160;</td><td class="fielddoc"><p>General error.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_TIMEOUT" name="gga_dmic_status_en_DMIC_ERROR_TIMEOUT"></a>DMIC_ERROR_TIMEOUT&#160;</td><td class="fielddoc"><p>Operation timed out.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_DATA_STUCK" name="gga_dmic_status_en_DMIC_ERROR_DATA_STUCK"></a>DMIC_ERROR_DATA_STUCK&#160;</td><td class="fielddoc"><p>Data stuck error.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_OVERFLOW" name="gga_dmic_status_en_DMIC_ERROR_OVERFLOW"></a>DMIC_ERROR_OVERFLOW&#160;</td><td class="fielddoc"><p>Overflow error.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_GAIN" name="gga_dmic_status_en_DMIC_ERROR_INVALID_GAIN"></a>DMIC_ERROR_INVALID_GAIN&#160;</td><td class="fielddoc"><p>Invalid gain value.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_BOOST" name="gga_dmic_status_en_DMIC_ERROR_INVALID_BOOST"></a>DMIC_ERROR_INVALID_BOOST&#160;</td><td class="fielddoc"><p>Invalid boost value.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_CLK_DIV" name="gga_dmic_status_en_DMIC_ERROR_INVALID_CLK_DIV"></a>DMIC_ERROR_INVALID_CLK_DIV&#160;</td><td class="fielddoc"><p>Invalid clock divider.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_PHASE" name="gga_dmic_status_en_DMIC_ERROR_INVALID_PHASE"></a>DMIC_ERROR_INVALID_PHASE&#160;</td><td class="fielddoc"><p>Invalid phase value.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_MUTE_STATE" name="gga_dmic_status_en_DMIC_ERROR_MUTE_STATE"></a>DMIC_ERROR_MUTE_STATE&#160;</td><td class="fielddoc"><p>Invalid mute state.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_NOT_CLEARED" name="gga_dmic_status_en_DMIC_ERROR_NOT_CLEARED"></a>DMIC_ERROR_NOT_CLEARED&#160;</td><td class="fielddoc"><p>Not cleared.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_CONTEXT" name="gga_dmic_status_en_DMIC_ERROR_INVALID_CONTEXT"></a>DMIC_ERROR_INVALID_CONTEXT&#160;</td><td class="fielddoc"><p>Invalid DMIC instance.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_PARAM" name="gga_dmic_status_en_DMIC_ERROR_INVALID_PARAM"></a>DMIC_ERROR_INVALID_PARAM&#160;</td><td class="fielddoc"><p>Invalid parameter.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_DMA_FAILED" name="gga_dmic_status_en_DMIC_ERROR_DMA_FAILED"></a>DMIC_ERROR_DMA_FAILED&#160;</td><td class="fielddoc"><p>DMA transfer failed.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_UNKNOWN" name="gga_dmic_status_en_DMIC_ERROR_UNKNOWN"></a>DMIC_ERROR_UNKNOWN&#160;</td><td class="fielddoc"><p>Unknown error.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_NOT_SUPPORTED" name="gga_dmic_status_en_DMIC_ERROR_NOT_SUPPORTED"></a>DMIC_ERROR_NOT_SUPPORTED&#160;</td><td class="fielddoc"><p>Operation/configuration not supported.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_status_en_DMIC_ERROR_INVALID_CONFIG" name="gga_dmic_status_en_DMIC_ERROR_INVALID_CONFIG"></a>DMIC_ERROR_INVALID_CONFIG&#160;</td><td class="fielddoc"><p>Invalid runtime/configuration state.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_decimation_ratio_en" name="ga_dmic_decimation_ratio_en"></a><h2 class="memtitle">dmic_decimation_ratio_en</h2><div class="memitem"><div class="memdoc"><p>Output decimation ratio selection.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_64" name="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_64"></a>DMIC_DECIMATE_BY_64&#160;</td><td class="fielddoc"><p>64x decimation.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_32" name="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_32"></a>DMIC_DECIMATE_BY_32&#160;</td><td class="fielddoc"><p>32x decimation.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_16" name="gga_dmic_decimation_ratio_en_DMIC_DECIMATE_BY_16"></a>DMIC_DECIMATE_BY_16&#160;</td><td class="fielddoc"><p>16x decimation.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_in_phase_en" name="ga_dmic_in_phase_en"></a><h2 class="memtitle">dmic_in_phase_en</h2><div class="memitem"><div class="memdoc"><p>Input clock phase relationship options.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_in_phase_en_DMIC_PHASE_POS_EDGE_ALIGN_NEG" name="gga_dmic_in_phase_en_DMIC_PHASE_POS_EDGE_ALIGN_NEG"></a>DMIC_PHASE_POS_EDGE_ALIGN_NEG&#160;</td><td class="fielddoc"><p>Positive edge aligned negative.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_in_phase_en_DMIC_PHASE_NEG_EDGE_ALIGN_POS" name="gga_dmic_in_phase_en_DMIC_PHASE_NEG_EDGE_ALIGN_POS"></a>DMIC_PHASE_NEG_EDGE_ALIGN_POS&#160;</td><td class="fielddoc"><p>Negative edge aligned positive.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_gain_ctrl_en" name="ga_dmic_gain_ctrl_en"></a><h2 class="memtitle">dmic_gain_ctrl_en</h2><div class="memitem"><div class="memdoc"><p>Microphone gain settings.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_3DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_3DB"></a>DMIC_GAIN_NEG_3DB&#160;</td><td class="fielddoc"><p>-3 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_2_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_2_5DB"></a>DMIC_GAIN_NEG_2_5DB&#160;</td><td class="fielddoc"><p>-2.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_2DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_2DB"></a>DMIC_GAIN_NEG_2DB&#160;</td><td class="fielddoc"><p>-2 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_1_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_1_5DB"></a>DMIC_GAIN_NEG_1_5DB&#160;</td><td class="fielddoc"><p>-1.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_1DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_1DB"></a>DMIC_GAIN_NEG_1DB&#160;</td><td class="fielddoc"><p>-1 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_0_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_NEG_0_5DB"></a>DMIC_GAIN_NEG_0_5DB&#160;</td><td class="fielddoc"><p>-0.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_0DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_0DB"></a>DMIC_GAIN_0DB&#160;</td><td class="fielddoc"><p>0 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_0_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_0_5DB"></a>DMIC_GAIN_POS_0_5DB&#160;</td><td class="fielddoc"><p>+0.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_1DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_1DB"></a>DMIC_GAIN_POS_1DB&#160;</td><td class="fielddoc"><p>+1 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_1_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_1_5DB"></a>DMIC_GAIN_POS_1_5DB&#160;</td><td class="fielddoc"><p>+1.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_2DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_2DB"></a>DMIC_GAIN_POS_2DB&#160;</td><td class="fielddoc"><p>+2 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_2_5DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_2_5DB"></a>DMIC_GAIN_POS_2_5DB&#160;</td><td class="fielddoc"><p>+2.5 dB gain.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_3DB" name="gga_dmic_gain_ctrl_en_DMIC_GAIN_POS_3DB"></a>DMIC_GAIN_POS_3DB&#160;</td><td class="fielddoc"><p>+3 dB gain.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_boost_en" name="ga_dmic_boost_en"></a><h2 class="memtitle">dmic_boost_en</h2><div class="memitem"><div class="memdoc"><p>Input boost settings.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_boost_en_DMIC_BOOST_0DB" name="gga_dmic_boost_en_DMIC_BOOST_0DB"></a>DMIC_BOOST_0DB&#160;</td><td class="fielddoc"><p>0 dB boost.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_boost_en_DMIC_BOOST_6DB" name="gga_dmic_boost_en_DMIC_BOOST_6DB"></a>DMIC_BOOST_6DB&#160;</td><td class="fielddoc"><p>6 dB boost.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_boost_en_DMIC_BOOST_12DB" name="gga_dmic_boost_en_DMIC_BOOST_12DB"></a>DMIC_BOOST_12DB&#160;</td><td class="fielddoc"><p>12 dB boost.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_boost_en_DMIC_BOOST_18DB" name="gga_dmic_boost_en_DMIC_BOOST_18DB"></a>DMIC_BOOST_18DB&#160;</td><td class="fielddoc"><p>18 dB boost.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_boost_en_DMIC_BOOST_24DB" name="gga_dmic_boost_en_DMIC_BOOST_24DB"></a>DMIC_BOOST_24DB&#160;</td><td class="fielddoc"><p>24 dB boost.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_int_en" name="ga_dmic_int_en"></a><h2 class="memtitle">dmic_int_en</h2><div class="memitem"><div class="memdoc"><p>Interrupt bit masks used by interrupt-control APIs.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_int_en_DMIC_INT_AFULL" name="gga_dmic_int_en_DMIC_INT_AFULL"></a>DMIC_INT_AFULL&#160;</td><td class="fielddoc"><p>Almost full interrupt.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_int_en_DMIC_INT_FULL" name="gga_dmic_int_en_DMIC_INT_FULL"></a>DMIC_INT_FULL&#160;</td><td class="fielddoc"><p>Full interrupt.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_int_en_DMIC_INT_OVER" name="gga_dmic_int_en_DMIC_INT_OVER"></a>DMIC_INT_OVER&#160;</td><td class="fielddoc"><p>Overflow interrupt.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_transfer_mode_en" name="ga_dmic_transfer_mode_en"></a><h2 class="memtitle">dmic_transfer_mode_en</h2><div class="memitem"><div class="memdoc"><p>FIFO/DMA transfer mode selection and capability bitmask.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_NONE" name="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_NONE"></a>DMIC_TRANSFER_MODE_NONE&#160;</td><td class="fielddoc"><p>No transfer mode available.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_FIFO" name="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_FIFO"></a>DMIC_TRANSFER_MODE_FIFO&#160;</td><td class="fielddoc"><p>Supports FIFO data path.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_DMA" name="gga_dmic_transfer_mode_en_DMIC_TRANSFER_MODE_DMA"></a>DMIC_TRANSFER_MODE_DMA&#160;</td><td class="fielddoc"><p>Supports DMA data path.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_buffer_mode_en" name="ga_dmic_buffer_mode_en"></a><h2 class="memtitle">dmic_buffer_mode_en</h2><div class="memitem"><div class="memdoc"><p>Per-channel/interleaved buffer layout mode selection.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_NONE" name="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_NONE"></a>DMIC_BUFFER_MODE_NONE&#160;</td><td class="fielddoc"><p>No buffer mode available.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_PER_CHANNEL" name="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_PER_CHANNEL"></a>DMIC_BUFFER_MODE_PER_CHANNEL&#160;</td><td class="fielddoc"><p>Separate per-channel buffers.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_INTERLEAVED" name="gga_dmic_buffer_mode_en_DMIC_BUFFER_MODE_INTERLEAVED"></a>DMIC_BUFFER_MODE_INTERLEAVED&#160;</td><td class="fielddoc"><p>Interleaved multi-channel buffer.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_dmic_sample_size_en" name="ga_dmic_sample_size_en"></a><h2 class="memtitle">dmic_sample_size_en</h2><div class="memitem"><div class="memdoc"><p>Logical PCM sample size selector (stored in 32-bit containers in current implementation).</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_dmic_sample_size_en_DMIC_SAMPLE_16BIT" name="gga_dmic_sample_size_en_DMIC_SAMPLE_16BIT"></a>DMIC_SAMPLE_16BIT&#160;</td><td class="fielddoc"><p>16-bit sample.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_sample_size_en_DMIC_SAMPLE_24BIT" name="gga_dmic_sample_size_en_DMIC_SAMPLE_24BIT"></a>DMIC_SAMPLE_24BIT&#160;</td><td class="fielddoc"><p>24-bit sample.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_dmic_sample_size_en_DMIC_SAMPLE_32BIT" name="gga_dmic_sample_size_en_DMIC_SAMPLE_32BIT"></a>DMIC_SAMPLE_32BIT&#160;</td><td class="fielddoc"><p>32-bit sample.</p></td></tr>
+</table>
+</div></div>
+</div></div></div>
+<div id="nav-path" class="navpath"><ul><li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li></ul></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+config INFRA_SHELL_ENABLED
+    bool "INFRA_SHELL_ENABLED"
+    default y
+    help
+        This config enables the shell utility.

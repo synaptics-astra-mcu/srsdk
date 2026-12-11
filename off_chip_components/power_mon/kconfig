@@ -1,0 +1,6 @@
+config MODULE_POWER_MON_ENABLED
+    bool "MODULE_POWER_MON_ENABLED"
+    depends on MODULE_I2C_ENABLED
+    default y
+    help
+        This config enables the Power Monitor Driver

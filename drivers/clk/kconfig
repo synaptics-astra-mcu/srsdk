@@ -1,0 +1,5 @@
+config MODULE_CLK_ENABLED
+    bool "MODULE_CLK_ENABLED"
+    default y
+    help
+        This config Includes the CLK driver

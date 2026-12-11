@@ -1,0 +1,13 @@
+config MODULE_WATCHDOG_ENABLED
+    bool "MODULE_WATCHDOG_ENABLED"
+    default n
+    select SERVICE_WATCHDOG_ENABLED
+    help
+        This config enables the Watchdog driver
+
+config MODULE_WATCHDOG_SLOWCLK_ENABLED
+    bool "MODULE_WATCHDOG_SLOWCLK_ENABLED"
+    depends on MODULE_WATCHDOG_ENABLED
+    default n
+    help
+        This config enables the watchdog slow clock implementation

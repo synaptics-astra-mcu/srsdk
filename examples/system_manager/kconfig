@@ -1,0 +1,27 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_SYSTEM_MANAGER_ENABLED
+    bool "SYSTEM_MANAGER_ENABLED"
+    help
+        This config enables the system manager module
+
+config APP_SD_BOOT_ENABLED
+    bool "Enable SD boot fallback"
+    default n
+    help
+        Enables SD-card-based A-core image loading in System Manager.
+        When enabled, cold boot will try SD boot first,
+        and fall back to XSPI boot flow if SD init/partition parsing fails.
+
+config APP_SD_BOOT_SDIO_INSTANCE
+    int "SDIO instance for SD boot"
+    default 1
+    help
+        SDIO controller instance to use for SD card access during SD boot.
+        Typically SDIO1 on SL2610 boards (values: 0=SDIO0, 1=SDIO1).
+
+endmenu

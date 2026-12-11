@@ -1,0 +1,60 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_USB_CDC_TX_SAMPLE_APP_ENABLED
+    bool "USB_CDC_TX_SAMPLE_APP_ENABLED"
+    help
+        This config enables the USB_CDC_TX sample application
+
+if APP_USB_CDC_TX_SAMPLE_APP_ENABLED
+
+config APP_INCLUDE_SAMPLE_APP_IMAGES
+    bool "INCLUDE_SAMPLE_APP_IMAGES"
+    default y
+    help
+        Enable to include Sample App Images
+
+menu "QVGA_00 CONFIGURATION"
+
+config APP_SAMPLE_APP_IMAGE_QVGA_00_WIDTH
+    int "SAMPLE_APP_IMAGE_QVGA_00_WIDTH"
+    default 324
+
+config APP_SAMPLE_APP_IMAGE_QVGA_00_HEIGHT
+    int "SAMPLE_APP_IMAGE_QVGA_00_HEIGHT"
+    default 324
+
+endmenu # QVGA_00 CONFIGURATION
+
+menu "VGA_00 CONFIGURATION"
+
+config APP_SAMPLE_APP_IMAGE_VGA_00_WIDTH
+    int "SAMPLE_APP_IMAGE_VGA_00_WIDTH"
+    default 640
+
+config APP_SAMPLE_APP_IMAGE_VGA_00_HEIGHT
+    int "SAMPLE_APP_IMAGE_VGA_00_HEIGHT"
+    default 480
+
+endmenu # QVGA_00 CONFIGURATION
+
+menu "VGA_01 CONFIGURATION"
+
+# configuration for SAMPLE_APP_IMAGE_VGA_01
+config APP_SAMPLE_APP_IMAGE_VGA_01_WIDTH
+    int "SAMPLE_APP_IMAGE_VGA_01_WIDTH"
+    default 640
+
+config APP_SAMPLE_APP_IMAGE_VGA_01_HEIGHT
+    int "SAMPLE_APP_IMAGE_VGA_01_HEIGHT"
+    default 480
+
+endmenu # VGA_01 CONFIGURATION
+
+endif # APP_USB_CDC_TX_SAMPLE_APP_ENABLED
+
+endmenu

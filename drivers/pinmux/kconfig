@@ -1,0 +1,6 @@
+config MODULE_PINMUX_ENABLED
+    bool "MODULE_PINMUX_ENABLED"
+    default y
+    select SERVICE_PINMUX_ENABLED
+    help
+        This config Includes the PINMUX driver

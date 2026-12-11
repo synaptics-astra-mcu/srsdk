@@ -1,0 +1,21 @@
+config MODULE_CACHE_ENABLED
+    bool "MODULE_CACHE_ENABLED"
+    default n
+    help
+        This config enables the Cache driver 
+
+#Cache configuration
+
+config MODULE_CACHE_ICACHE_ENABLED
+    bool "MODULE_CACHE_ICACHE_ENABLED"
+    default y if BUILD_TYPE = "cm55_fw"
+    depends on MODULE_CACHE_ENABLED
+    help
+        This config enables the Icache module
+
+config MODULE_CACHE_DCACHE_ENABLED
+    bool "MODULE_CACHE_DCACHE_ENABLED"
+    default y if BUILD_TYPE = "cm55_fw"
+    depends on MODULE_CACHE_ENABLED
+    help
+        This config enables the Dcache module 

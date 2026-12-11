@@ -1,0 +1,39 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_CLK_SAMPLE_APP
+    bool "CLK_SAMPLE_APP"
+    help
+        This option selects Clock Sample App 
+
+if APP_CLK_SAMPLE_APP
+
+menu "Clock Sample App Configuration"
+
+config APP_TEST_CPU_CLK
+    int "TEST_CPU_CLK"
+    default 11
+    help
+        CPU clock frequency used for testing (in MHz).
+
+config APP_TEST_PLL
+    int "TEST_PLL"
+    default 0
+    help
+        PLL selection for test clock.
+
+config APP_TEST_PLL_CONFIG
+    int "TEST_PLL_CONFIG"
+    default 4
+    help
+        PLL configuration selection used during PLL testing.
+
+endmenu # Clock Sample App Configuration
+
+endif # APP_CLK_SAMPLE_APP
+
+endmenu # Application Configuration

@@ -1,0 +1,11 @@
+#SRSDK Utilities - flash_randomizer - CMakeLists.txt
+
+target_sources(utilities PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/nand_randomizer.c
+    ${CMAKE_CURRENT_LIST_DIR}/prbs15.c
+)
+
+target_include_directories(sdk_includes INTERFACE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
+    $<INSTALL_INTERFACE:include/utilities/nand_randomizer>
+)

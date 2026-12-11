@@ -1,0 +1,90 @@
+config SERVICE_HOST_API_ENABLED
+    bool "SERVICE_HOST_API_ENABLED"
+    default n
+    help
+        This config enables the Host API module
+
+config SERVICE_UART_HOST_API_ENABLED
+    bool "SERVICE_UART_HOST_API_ENABLED"
+    depends on MODULE_UART_ENABLED
+    default n
+    help
+        This config enables the UART Host api service
+
+config SERVICE_I2C_HOST_API_ENABLED
+    bool "SERVICE_I2C_HOST_API_ENABLED"
+    depends on MODULE_I2C_ENABLED
+    default n
+    help
+        This config enables the I2C Host api service
+
+config SERVICE_USB_HOST_API_ENABLED
+    bool "SERVICE_USB_HOST_API_ENABLED"
+    depends on MODULE_USB_ENABLED
+    default n
+    help
+        This config enables the USB Host api service
+
+config SERVICE_UC_MANAGER_ENABLED
+    bool "SERVICE_UC_MANAGER_ENABLED"
+    default n
+    help
+        This config enables the UC Manager module
+
+choice
+    prompt "HOST_API_ACTIVE_INTERFACE"
+    default ACTIVE_INTERFACE_USB if SERVICE_USB_HOST_API_ENABLED && !SERVICE_USB_BOOT_ENABLED
+    default ACTIVE_INTERFACE_UART if SERVICE_UART_HOST_API_ENABLED && !SERVICE_USB_HOST_API_ENABLED
+    default ACTIVE_INTERFACE_I2C if SERVICE_I2C_HOST_API_ENABLED && !SERVICE_USB_HOST_API_ENABLED && !SERVICE_UART_HOST_API_ENABLED
+    default ACTIVE_INTERFACE_LAST if SERVICE_USB_HOST_API_ENABLED && SERVICE_USB_BOOT_ENABLED
+    default ACTIVE_INTERFACE_USB
+    depends on SERVICE_HOST_API_ENABLED
+    help
+        Select the active communication interface for Host API
+
+config ACTIVE_INTERFACE_UART
+    bool "UART Interface"
+    depends on SERVICE_UART_HOST_API_ENABLED
+    help
+        This configures UART as the active host API interface
+
+config ACTIVE_INTERFACE_USB
+    bool "USB Interface"
+    depends on SERVICE_USB_HOST_API_ENABLED
+    help
+        This configures USB as the active host API interface
+
+config ACTIVE_INTERFACE_I2C
+    bool "I2C Interface"
+    depends on SERVICE_I2C_HOST_API_ENABLED
+    help
+        This configures I2C as the active host API interface
+
+config ACTIVE_INTERFACE_SPI
+    bool "SPI Interface"
+    help
+        This configures SPI as the active host API interface
+
+config ACTIVE_INTERFACE_LAST
+    bool "Invalid Interface"
+    help
+        This configures Invalid as the active host API interface
+
+endchoice
+
+config HOST_API_ACTIVE_INTERFACE
+    int
+    default 0 if ACTIVE_INTERFACE_UART
+    default 1 if ACTIVE_INTERFACE_USB
+    default 2 if ACTIVE_INTERFACE_I2C
+    default 3 if ACTIVE_INTERFACE_SPI
+    default 4 if ACTIVE_INTERFACE_LAST
+
+config SERVICE_USB_BOOT_ENABLED
+    bool "SERVICE_USB_BOOT_ENABLED"
+    default n
+    help
+        This config enables the USB Boot service module
+
+rsource "./*/kconfig"
+

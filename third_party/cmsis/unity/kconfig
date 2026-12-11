@@ -1,0 +1,6 @@
+config UNITY_ENABLED
+    bool "UNITY_ENABLED"
+    default n
+    select CMSIS_ENABLED
+    help
+        Includes cmsis Unity.

@@ -1,0 +1,5 @@
+config MODULE_CAN_ENABLED
+    bool "MODULE_CAN_ENABLED"
+    default n
+    help
+        This config Includes the CAN driver

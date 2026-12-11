@@ -1,0 +1,279 @@
+#! armclang --target=arm-arm-none-eabi -march=armv8.1-m.main -E -xc
+
+;/* Tag1
+; * Copyright (c) 2018-2021 Arm Limited. All rights reserved.
+; *
+; * Licensed under the Apache License, Version 2.0 (the "License");
+; * you may not use this file except in compliance with the License.
+; * You may obtain a copy of the License at
+; *
+; *     http://www.apache.org/licenses/LICENSE-2.0
+; *
+; * Unless required by applicable law or agreed to in writing, software
+; * distributed under the License is distributed on an "AS IS" BASIS,
+; * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+; * See the License for the specific language governing permissions and
+; * limitations under the License.
+; *
+; */
+
+/* Non Secure Code */
+#define NS_ROM_ALIAS              (0x00000000) /* ITCM_BASE_NS */
+#define TOTAL_NS_ROM_SIZE         (0x00020000) /* 128 kB */
+
+/* Non Secure Data */
+#define NS_RAM_ALIAS              (0x20000000) /* DTCM_BASE_NS */
+#define TOTAL_NS_RAM_SIZE         (0x00020000) /* 128 kB */
+
+/* NS Secure SRAM */
+#define NS_VM0_ALIAS              (0x23E80000) /* NS_VM0_BASE */
+#define TOTAL_NS_VM0_SIZE         (0x00080000) /* 512KB       */
+
+/* NS Secure SRAM */
+#define NS_VM1_ALIAS              (0x23F00000) /* NS_VM1_BASE */
+#define TOTAL_NS_VM1_SIZE         (0x00100000) /* 1 MB */
+
+/* Secure Code */
+#define S_ROM_ALIAS               (0x10000000) /* ITCM_BASE_S */
+#define TOTAL_S_ROM_SIZE          (0x00020000) /* 128 kB */
+
+/* Secure Data */
+#define S_RAM_ALIAS               (0x30000000) /* DTCM_BASE_S */
+#define TOTAL_S_RAM_SIZE          (0x00020000) /* 128 kB */
+
+/* Secure SRAM */
+#define S_VM0_ALIAS               (0x33E80000) /* VM0_BASE */
+#define TOTAL_S_VM0_SIZE          (0x00080000) /* 512KB */
+
+/* Secure SRAM */
+#define S_VM1_ALIAS               (0x33F00000) /* VM1_BASE */
+#define TOTAL_S_VM1_SIZE          (0x00100000) /* 1 MB */
+
+/* Secure SRAM */
+#define S_LP_MEMA                 (0x34000000) /* LP_MEMA  */
+#define TOTAL_S_LP_MEMA           (0x00100000) /* 1 MB     */
+
+/* Secure SRAM */
+#define S_LP_MEMB                 (0x34100000) /* LP_MEMB  */
+#define TOTAL_S_LP_MEMB           (0x00070000) /* 448 KB     */
+
+
+/* Heap and Stack sizes for secure and nonsecure applications */
+#define HEAP_SIZE                 (0x00008000) /* 32 KiB */
+#define STACK_SIZE                (0x00001000) /* 4 KiB */
+#define HEAP_MEM_SIZE             (0x00001000) /* 4 KiB */
+
+
+/* LP Sense memory */
+#define LPSENSE_MEMORY_ALIAS		  (0xB4900000)
+#define TOTAL_LPSENSE_MEMORY_SIZE     (630*1024) /* 630 KB */
+
+
+/* BOOTLOADER CODE / DATA should sync on any size change */
+/* BOOTLOADER Code Size*/
+#define BOOTLOADER_CODE_SIZE             (64*1024)
+
+/* BOOTLOADER Data Size*/
+#define BOOTLOADER_DATA_SIZE             (12*1024)
+
+/* Secure regions */
+#define S_CODE_START     ( S_ROM_ALIAS )
+#define S_CODE_SIZE      ( TOTAL_S_ROM_SIZE )
+#define S_CODE_LIMIT     ( S_CODE_START + S_CODE_SIZE )
+
+#define S_DATA_START     ( S_RAM_ALIAS )
+#define S_DATA_SIZE      ( TOTAL_S_RAM_SIZE )
+#define S_DATA_LIMIT     ( S_DATA_START + S_DATA_SIZE )
+
+#define S_VM0_START      ( S_VM0_ALIAS )
+#define S_FW_START       ( S_VM0_ALIAS + BOOTLOADER_CODE_SIZE + BOOTLOADER_DATA_SIZE )
+#define S_VM0_SIZE       ( TOTAL_S_VM0_SIZE )
+#define S_VM0_LIMIT      ( S_VM0_START + S_VM0_SIZE )
+
+#define S_VM1_START      ( S_VM1_ALIAS )
+#define S_VM1_SIZE       ( TOTAL_S_VM1_SIZE )
+#define S_VM1_LIMIT      ( S_VM1_START + S_VM1_SIZE )
+
+/* Non-secure regions */
+#define NS_VM0_START      ( NS_VM0_ALIAS )
+#define NS_VM0_SIZE       ( TOTAL_NS_VM0_SIZE )
+#define NS_VM0_LIMIT      ( NS_VM0_START + NS_VM0_SIZE )
+
+#define NS_VM1_START      ( NS_VM1_ALIAS )
+#define NS_VM1_SIZE       ( TOTAL_NS_VM1_SIZE )
+#define NS_VM1_LIMIT      ( NS_VM1_START + NS_VM1_SIZE )
+
+#define NS_VM1_START      ( NS_VM1_ALIAS )
+#define NS_VM1_SIZE       ( TOTAL_NS_VM1_SIZE )
+#define NS_VM1_LIMIT      ( NS_VM1_START + NS_VM1_SIZE )
+
+/* LP Sense memory */
+#define LPSENSE_MEMORY_START  ( LPSENSE_MEMORY_ALIAS )
+#define LPSENSE_MEMORY_SIZE   ( TOTAL_LPSENSE_MEMORY_SIZE )
+#define LPSENSE_MEMORY_LIMIT  ( LPSENSE_MEMORY_ALIAS + TOTAL_LPSENSE_MEMORY_SIZE )
+
+;---------------------------------------------------------
+; ITCM region size S_CODE_SIZE(128KB)
+;---------------------------------------------------------
+LR_CODE S_CODE_START {
+
+	ER_CODE S_CODE_START{
+		*.o				(RESET+First)
+		*.o				(ISR_CODE)
+	
+			
+		port.o 				(+RO)
+		portasm.o			(+RO)
+		queue.o				(+RO)
+		tasks.o				(+RO)
+		timers.o			(+RO)
+		heap_5.o			(+RO)
+		list.o				(+RO)
+	}
+    /*
+     * This dummy region ensures that the next one will be aligned on a 32 bytes
+     * boundary, so that the following region will not be mistakenly configured
+     * as Non-Secure Callable by the SAU.
+     */
+    ER_CODE_CMSE_VENEER_DUMMY +0 ALIGN 32 EMPTY 0 {}
+
+    /* This empty, zero long execution region is here to mark the limit address
+     * of the last execution region that is allocated in SRAM.
+     */
+    CODE_WATERMARK +0 EMPTY 0x0 {
+    }
+    /* Make sure that the sections allocated in the SRAM does not exceed the
+     * size of the SRAM available.
+     */
+    ScatterAssert(ImageLimit(CODE_WATERMARK) <= S_CODE_START + S_CODE_SIZE)
+}
+
+;---------------------------------------------------------
+; DTCM region size S_DATA_SIZE(128KB)
+;---------------------------------------------------------
+LR_DATA  S_DATA_START{
+	  ER_DATA S_DATA_START {
+        .ANY (+RW)               
+    }
+    
+    /* DATA_ZI_WATERMARK  must be after ER_DATA_ZI 
+    * Water mark MUST be after the ER_DATA_ZI as it used to calcluate 
+    * the area to be memset 0 
+    */
+    ER_DATA_ZI +0{
+        .ANY (+ZI)
+    }
+    DATA_ZI_WATERMARK +0 EMPTY 0x0 {
+    }
+    /*
+    * DATA_ZI_WATERMARK  must be after ER_DATA_ZI
+    */
+       
+    #if HEAP_SIZE > 0
+    ARM_LIB_HEAP +0 ALIGN 8 EMPTY  HEAP_SIZE  {   ; Reserve empty region for heap
+    }
+    #endif
+
+    ARM_LIB_STACK +0 ALIGN 32 EMPTY STACK_SIZE {   ; Reserve empty region for stack
+    }
+
+    /* This empty, zero long execution region is here to mark the limit address
+     * of the last execution region that is allocated in DTCM.
+     */
+    SDATA_WATERMARK +0 EMPTY 0x0 {
+    }
+    /* Make sure that the sections allocated in the SRAM does not exceed the
+     * size of the DTCM available.
+     */
+    ScatterAssert(ImageLimit(SDATA_WATERMARK) <= S_DATA_START + S_DATA_SIZE)
+}
+
+;-----------------------------------------------------------
+; Virtual Memory, start: 0x33E80000, 400 MHz, size 1.536 MB 
+; LP Proc Memory, start: 0x34000000, 100 MHz, size 1.472 MB 
+;
+; Total Memory size: 							   3.008 MB
+;-----------------------------------------------------------
+LR_VM0 S_FW_START ALIGN 16 {
+	
+	ER_CODE_SRAM +0 ALIGN 16{
+	 	*.o  (INIT_CODE)
+	 	* (.init_array)
+        .ANY (+RO)
+    }
+	
+	/* Read only code */
+	ER_CODE_TFLM +0 {
+		; tensroflow lite micro library 
+		*libtflm.a* (+RO)
+		
+		; nn .tflite model content    
+		*model*     (+RO)
+	}
+	
+	/* Empty Buffer between sections for MPU */	
+	ER_EMPTY_1 +0 FILL 0xFFFFFFFF 0x4 {}
+	
+	/* Read Write */			
+	ER_DATA_CACHED +0 ALIGN 32 {
+		; input feature map for the model 
+		*.o (ifm)
+		
+		; model expected outputs (labels, predictions)
+		*.o (labels) 
+
+		; used by unity tests of ethosu driver
+		*.o (.sram.data)
+	}
+		
+	/* .bss NO INIT */
+	ER_DATA_TF_ARENA +0 ALIGN 32 UNINIT{
+		; non initialized tensor arena buffer
+		i2s.* (.bss.NoInit.i2s_recording)
+		*.o (.bss.NoInit.imgproc_frame_dest)
+		;*.o (HD_frame_dest)
+		
+	}
+	
+	/* Empty Buffer between sections for MPU */	
+	ER_EMPTY_2 +0 FILL 0xFFFFFFFF 0x4 {}
+	
+	/* Read Write */			
+	ER_DATA_NON_CACHED +0 ALIGN 32 NOCOMPRESS{
+	        ;*.o (.bss.NoInit.imgproc_frame_dest)
+		osal_shm.* (osal_mem_zone)
+        imgproc_demo_rx.* (imgproc_frame_dest)
+		image_proc_test.* (imgproc_frame_dest)
+		uc_usb_sample.* (imgproc_frame_dest)
+		usb_cdc_tx_sample_app.* (imgproc_frame_dest)
+		usb_cdc_image_downloader_sample_app.* (imgproc_frame_dest)
+		usb_cdc_camera_sensor_tx_sample_app.* (imgproc_frame_dest)
+		dma_test.* (dma_test_buffers)
+		lp_sense_test.* (dma_test_buffers)
+		jpeg_encoder_memory_to_memory.* (imgproc_frame_dest)
+		jpeg_encoder_sensor_to_memory.* (imgproc_frame_dest)
+		jpeg_encoder_sensor_imgproc_memory.* (imgproc_frame_dest)
+		ipc.* (ipc)
+	}
+
+    #if HEAP_MEM_SIZE > 0
+    ER_DATA_SRAM_HEAP +0 ALIGN 8 EMPTY  HEAP_MEM_SIZE  {   ; Reserve empty region for heap
+    }
+    #endif   
+   
+	/* .bss NO INIT */
+	ER_DATA_NOINIT +0 UNINIT{
+		; non initialized tensor arena buffer
+		*.o (.bss.NoInit.motion_detection)
+		*.o (.bss.NoInit.demosaic_rgb)
+		*.o (.bss.NoInit.tensor_arena)
+	}
+	
+    VM_LP_WATERMARK +0 EMPTY 0x0 {
+    }
+    /* Make sure that the sections allocated in the LP Memory does not exceed the
+     * size of the available memory.
+     */
+    ScatterAssert(ImageLimit(VM_LP_WATERMARK) <= S_VM0_START + S_VM0_SIZE + S_VM1_SIZE + TOTAL_S_LP_MEMA + TOTAL_S_LP_MEMB - BOOTLOADER_CODE_SIZE - BOOTLOADER_DATA_SIZE)		  		   
+}
+	

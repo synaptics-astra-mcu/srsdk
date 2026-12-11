@@ -1,0 +1,124 @@
+menu "SRSDK BUILD CONFIGURATION"
+
+config PROJECT
+    string "Project Selection"
+    default "sr110"
+    help
+        Select which project to build. Only one project can be active at a time.
+        available projects :
+            sr110   : Synaptics SR110 Project
+            sl2610  : Synaptics SL2610 Project
+
+config BUILD_TYPE
+    string "Firmware Build Type"
+    help
+        Available firmware builds for SR110 project:
+            cm55_fw : Build for CM55 Firmware
+            cm4_fw  : Build for CM4 Firmware
+            bootloader : Build for Bootloader
+            tflite_micro : Build for TFLite Micro
+        Available firmware builds for SL2610 project:
+            cm52 : Build for CM52 Firmware
+            bootloader : Build for Bootloader
+
+config BUILD_LIST
+    string "List of build types"
+    help
+        list of build types
+
+config BUILD_MODE
+    string "SDK Build Mode"
+    default "release"
+    help
+        Available build types:
+            release        : Set the Build to Release mode
+            debug          : Set the Build to Debug mode
+            unittestdebug  : Set the Build to UnitestDebug mode
+
+        Choose the build type for your project:
+
+        # - Release: Optimized for production with performance enhancements.
+        #   Debugging symbols are removed, assertions are disabled, and unnecessary
+        #   logging is reduced for a smaller, faster, and more secure binary.
+
+        - Debug: Includes debugging symbols, assertions, and detailed logging.
+            It is optimized for debugging and development, making it easier to track
+            down issues but with a performance overhead.
+
+        - UnitestDebug: Enables unit testing for drivers and services with additional debugging features.
+            - This build type is specifically for testing individual units (drivers, services) in isolation.
+            - Includes detailed logging and debug information during test execution to facilitate troubleshooting.
+            - Enables assertions and checks to ensure correctness during testing.
+            - Debugging symbols are included to allow step-through debugging of unit tests.
+            - This build type may have performance overhead due to the extra debugging features and detailed logging.
+            - Use this configuration when developing or debugging drivers and services.
+
+config CPU_LIST
+    string "CPU LIST"
+
+config COMPILER
+    string "Compiler Selection"
+    default "gcc"
+    help
+        Available compilers:
+            gcc : GNU Compiler Collection
+            ac6 : ARMCLANG Compiler
+            llvm : LLVM Compiler
+
+config TOOLCHAIN
+    string "Toolchain Selection"
+    default "GCC.13.2.1"
+    help
+        ----- PROJECT TOOLCHAIN SELECTION -------
+        Toolchain for GCC  : GCC.13.2.1
+        Toolchain for AC6  : AC6.6.18.0
+        Toolchain for LLVM : LLVM
+        ----- PROJECT TOOLCHAIN SELECTION -------
+
+source "soc/kconfig"
+
+source "board/kconfig"
+
+endmenu #SRSDK BUILD CONFIGURATION
+
+menu "COMPONENTS CONFIGURATION"
+
+menu "Drivers"
+
+source "AI/kconfig"
+source "drivers/kconfig"
+source "bootloader/*/kconfig"
+
+endmenu #Drivers
+
+menu "Utilities"
+
+source "utilities/kconfig"
+
+endmenu #Utilities
+
+menu "off chip components"
+
+source "off_chip_components/kconfig"
+
+endmenu #off chip components
+
+endmenu #COMPONENTS CONFIGURATION
+
+menu "RTOS CONFIGURATION"
+
+source "os/kconfig"
+
+endmenu #RTOS CONFIGURATION
+
+menu "Third party components"
+
+source "third_party/kconfig"
+
+endmenu #Third party components
+
+if BUILD_TYPE = "bootloader"
+
+source "bootloader/kconfig"
+
+endif

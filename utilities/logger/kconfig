@@ -1,0 +1,126 @@
+config INFRA_LOGGER_ENABLED
+    bool "INFRA_LOGGER_ENABLED"
+    default n
+    select INFRA_MAILBOX_ENABLED
+    select SERVICE_LOGGER_ENABLED
+
+    help
+        This config enables the Logger module
+
+#Logger configuration
+
+config LOG_USE_HW_TIMER
+    bool "LOG_USE_HW_TIMER"
+    default n
+    depends on INFRA_LOGGER_ENABLED
+    help
+        This Enables high-resolution log timestamps using the hardware timer.
+
+config LOGGER_TIMEOUT_MS
+    int "LOGGER_TIMEOUT_MS"
+    default 10
+    depends on INFRA_LOGGER_ENABLED
+    help
+        This configures the Logger timeout in ms.
+
+config LOG_LVL_LOWEST_AVAILABLE
+    int "LOG_LVL_LOWEST_AVAILABLE"
+    default 5
+    depends on INFRA_LOGGER_ENABLED
+    help
+        This configures the lowest log level
+
+choice
+    depends on INFRA_LOGGER_ENABLED
+    prompt "LOGGER_DEFAULT_INTERFACE"
+    default LOGGER_IF_UART_1 if !DAP_ENABLED
+    default LOGGER_IF_UART_1_CONSOLE if DAP_ENABLED
+
+config LOGGER_IF_UART_1
+    bool "LOGGER_IF_UART_1"
+    help
+        This configures UART 1 as logger interface
+
+config LOGGER_IF_CONSOLE_TEST
+    bool "LOGGER_IF_CONSOLE_TEST"
+    help
+        This configures CONSOLE TEST as logger interface
+
+config LOGGER_IF_CONSOLE
+    bool "LOGGER_IF_CONSOLE"
+    help
+        This configures CONSOLE as logger interface
+
+config LOGGER_IF_UART_0
+    bool "LOGGER_IF_UART_0"
+    help
+        This configures UART 0 as logger interface
+
+config LOGGER_IF_UART_1_CONSOLE
+    bool "LOGGER_IF_UART_1_CONSOLE"
+    help
+        This configures UART 1 as logger interface
+
+config LOGGER_IF_UART_LP
+    bool "LOGGER_IF_UART_LP"
+    help
+        This configures UART LP as logger interface
+
+config LOGGER_IF_UART_LP_CONSOLE
+    bool "LOGGER_IF_UART_LP_CONSOLE"
+    help
+        This configures UART LP CONSOLE as logger interface
+
+config LOGGER_IF_UART_2
+    bool "LOGGER_IF_UART_2"
+    help
+        This configures UART 2 as logger interface
+
+config LOGGER_IF_UART_2_CONSOLE
+    bool "LOGGER_IF_UART_2_CONSOLE"
+    help
+        This configures UART 2 CONSOLE as logger interface
+
+config LOGGER_IF_UART_3
+    bool "LOGGER_IF_UART_3"
+    help
+        This configures UART 3 as logger interface
+
+config LOGGER_IF_UART_3_CONSOLE
+    bool "LOGGER_IF_UART_3_CONSOLE"
+    help
+        This configures UART 3 CONSOLE as logger interface
+
+config LOGGER_IF_USB_CDC_0
+    bool "LOGGER_IF_USB_CDC_0"
+    help
+        This configures USB CDC 0 as logger interface
+
+config LOGGER_IF_USB_CDC_1
+    bool "LOGGER_IF_USB_CDC_1"
+    help
+        This configures USB CDC 1 as logger interface
+
+config LOGGER_IF_LAST
+    bool "LOGGER_IF_LAST"
+    help
+        This configures LAST as logger interface
+
+endchoice
+
+config LOGGER_DEFAULT_INTERFACE
+    int
+    default 0  if LOGGER_IF_CONSOLE_TEST
+    default 1  if LOGGER_IF_CONSOLE
+    default 2  if LOGGER_IF_UART_0
+    default 3  if LOGGER_IF_UART_1
+    default 4  if LOGGER_IF_UART_1_CONSOLE
+    default 5  if LOGGER_IF_UART_LP
+    default 6  if LOGGER_IF_UART_LP_CONSOLE
+    default 7  if LOGGER_IF_UART_2
+    default 8  if LOGGER_IF_UART_2_CONSOLE
+    default 9  if LOGGER_IF_UART_3
+    default 10 if LOGGER_IF_UART_3_CONSOLE
+    default 11 if LOGGER_IF_USB_CDC_0
+    default 12 if LOGGER_IF_USB_CDC_1
+    default 13 if LOGGER_IF_LAST

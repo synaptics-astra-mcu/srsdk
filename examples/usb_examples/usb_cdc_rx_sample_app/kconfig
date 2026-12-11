@@ -1,0 +1,17 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_USB_CDC_RX_SAMPLE_APP_ENABLED
+    bool "USB_CDC_RX_SAMPLE_APP_ENABLED"
+    help
+        This config enables the USB_CDC_RX sample application
+
+config APP_USB_CDC_RX_SAMPLE_APP_BLOCKING_READ
+    bool "USB_CDC_RX_SAMPLE_APP_BLOCKING_READ"
+    default y
+
+endmenu

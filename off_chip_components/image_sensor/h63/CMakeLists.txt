@@ -1,0 +1,10 @@
+#SRSDK Off-Chip-Components - image_sensor - h63 - CMakeLists.txt
+
+target_sources(off_chip_components PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/h63_def_cfg.c
+)
+
+target_include_directories(sdk_includes INTERFACE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
+    $<INSTALL_INTERFACE:include/off_chip_components/image_sensor/h63>
+)

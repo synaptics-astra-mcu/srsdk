@@ -1,0 +1,6 @@
+config SERVICE_DEV_ENABLED
+    bool "COMMON_DEV"
+    default y
+    help
+        This config enables the common dev utility
+

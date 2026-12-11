@@ -1,0 +1,5 @@
+config MODULE_AON_ENABLED
+    bool "MODULE_AON_ENABLED"
+    default n
+    help
+        This config enables the AON driver.

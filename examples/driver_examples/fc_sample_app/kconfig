@@ -1,0 +1,447 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_FC_SAMPLE_APP
+    bool "FC_SAMPLE_APP"
+    select MODULE_FC_ENABLED
+    select MODULE_CACHE_ENABLED
+    select MODULE_DMA_ENABLED
+    select MODULE_DMA_250_ENABLED
+    select MODULE_WATCHDOG_ENABLED
+    help
+        This option selects the FC real-source validation application.
+
+if APP_FC_SAMPLE_APP
+
+menu "FC Validation"
+
+choice APP_FC_TEST_CASE
+    prompt "FC validation case"
+    default APP_FC_TEST_CASE_WD
+
+config APP_FC_TEST_CASE_WD
+    bool "FC_TEST_CASE_WATCHDOG"
+    help
+        Run watchdog FC interrupt validation first, then watchdog FC reset
+        validation after the interrupt path has passed.
+
+config APP_FC_TEST_CASE_PPC
+    bool "FC_TEST_CASE_PPC"
+    help
+        Run PPC FC interrupt validation first, then PPC DMA-trigger
+        validation, and finally PPC FC reset validation.
+
+config APP_FC_TEST_CASE_SYS_EXCEPTION
+    bool "FC_TEST_CASE_SYSTEM_FAULT"
+    help
+        Run CM52 system-fault FC interrupt validation first, then system-fault
+        FC reset validation after the interrupt path has passed.
+
+endchoice
+
+endmenu
+
+menu "FC Watchdog Parameters"
+
+config APP_FC_WD_INSTANCE
+    int "FC_WATCHDOG_INSTANCE"
+    range 0 2
+    default 0
+    help
+        Watchdog instance used to generate the real watchdog reset source.
+
+config APP_FC_WD_INSTANCE_MAX
+    int "FC_WATCHDOG_INSTANCE_MAX"
+    range 0 2
+    default 2
+    help
+        Highest watchdog instance index handled by the sample app.
+
+config APP_FC_WD_RST_FAULT_ID
+    int "FC_WATCHDOG_RST_FAULT_ID"
+    range 0 63
+    default 5 if APP_FC_WD_INSTANCE = 0
+    default 6 if APP_FC_WD_INSTANCE = 1
+    default 7 if APP_FC_WD_INSTANCE = 2
+    help
+        Legacy single-source watchdog fault ID. The watchdog validation app
+        currently configures and associates all FC fault inputs because the
+        watchdog source is selected through the FC fault group path rather than
+        a fixed software fault ID.
+
+config APP_FC_WD_INTERRUPT_ID
+    int "FC_WATCHDOG_INTERRUPT_ID"
+    range 0 15
+    default 0
+    help
+        FC interrupt output used as the software-observable validation output.
+
+config APP_FC_WD_RESET_ID
+    int "FC_WATCHDOG_RESET_ID"
+    range 0 7
+    default 0
+    help
+        FC reset output used by the watchdog reset validation case.
+
+config APP_FC_WD_TIMEOUT_SECONDS
+    int "FC_WATCHDOG_TIMEOUT_SECONDS"
+    range 1 30
+    default 2
+    help
+        Watchdog timeout used to generate the real watchdog reset source.
+
+config APP_FC_WD_INTERRUPT_TIMEOUT
+    int "FC_WATCHDOG_INTERRUPT_TIMEOUT"
+    range 0 4095
+    default 100
+    help
+        FC interrupt timeout-clear counter value.
+
+config APP_FC_WD_RESET_PULSE_WIDTH
+    int "FC_WATCHDOG_RESET_PULSE_WIDTH"
+    range 0 4095
+    default 16
+    help
+        FC reset pulse width value.
+
+config APP_FC_WD_CAPTURE_DELAY_LOOPS
+    int "FC_WATCHDOG_CAPTURE_DELAY_LOOPS"
+    range 0 10000000
+    default 100000
+    help
+        Busy-wait loop count used in watchdog_hook before sampling FC status
+        and log registers. This gives the watchdog fault source time to
+        propagate into FC before the sample app triggers the platform reset.
+
+config APP_FC_WD_VALIDATION_MAGIC
+    hex "FC_WATCHDOG_VALIDATION_MAGIC"
+    default 0x46435744
+    help
+        Retained noinit marker used to detect a watchdog validation reboot.
+
+config APP_FC_RESET_VALIDATION_MAGIC
+    hex "FC_RESET_VALIDATION_MAGIC"
+    default 0x46435253
+    help
+        Retained noinit marker used to detect PPC and system-fault reset
+        validation reboots.
+
+config APP_FC_WD_PHASE_INTR_ARMED
+    int "FC_WATCHDOG_PHASE_INTR_ARMED"
+    default 1
+    help
+        Retained watchdog phase value for the interrupt route armed state.
+
+config APP_FC_WD_PHASE_INTR_DONE
+    int "FC_WATCHDOG_PHASE_INTR_DONE"
+    default 2
+    help
+        Retained watchdog phase value after interrupt capture is complete.
+
+config APP_FC_WD_PHASE_DMA_ARMED
+    int "FC_WATCHDOG_PHASE_DMA_ARMED"
+    default 4
+    help
+        Retained watchdog phase value for the DMA-trigger route armed state.
+
+config APP_FC_WD_PHASE_DMA_DONE
+    int "FC_WATCHDOG_PHASE_DMA_DONE"
+    default 5
+    help
+        Retained watchdog phase value after DMA-trigger capture is complete.
+
+config APP_FC_WD_PHASE_RESET_ARMED
+    int "FC_WATCHDOG_PHASE_RESET_ARMED"
+    default 3
+    help
+        Retained watchdog phase value for the reset route armed state.
+
+config APP_FC_RESET_PHASE_PPC_ARMED
+    int "FC_RESET_PHASE_PPC_ARMED"
+    default 1
+    help
+        Retained reset phase value for PPC reset validation.
+
+config APP_FC_RESET_PHASE_SYS_ARMED
+    int "FC_RESET_PHASE_SYS_ARMED"
+    default 3
+    help
+        Retained reset phase value for system-fault reset validation.
+
+config APP_FC_INVALID_LOG_ID
+    hex "FC_INVALID_LOG_ID"
+    default 0xFFFF
+    help
+        Sentinel log ID used before any FC log entry is captured.
+
+config APP_FC_FAULTS_PER_GROUP
+    int "FC_FAULTS_PER_GROUP"
+    range 1 32
+    default 32
+    help
+        Number of FC fault inputs represented by one fault-association entry.
+
+config APP_FC_EXCEPTION_STACK_PC_INDEX
+    int "FC_EXCEPTION_STACK_PC_INDEX"
+    range 0 15
+    default 6
+    help
+        Stacked PC word index in an ARM exception frame.
+
+config APP_FC_EXCEPTION_SKIP_BYTES
+    int "FC_EXCEPTION_SKIP_BYTES"
+    range 1 4
+    default 2
+    help
+        Number of bytes to skip after the injected 16-bit UDF instruction.
+
+config APP_FC_USAGEFAULT_UDF_OPCODE
+    hex "FC_USAGEFAULT_UDF_OPCODE"
+    default 0xDE00
+    help
+        Undefined-instruction opcode used to inject a recoverable UsageFault.
+
+config APP_FC_EXCEPTION_ACTIVE_IRQ_OFFSET
+    int "FC_EXCEPTION_ACTIVE_IRQ_OFFSET"
+    range 0 64
+    default 16
+    help
+        Cortex-M exception number offset used to convert IPSR to IRQ number.
+
+config APP_FC_IDLE_DELAY_MS
+    int "FC_IDLE_DELAY_MS"
+    range 1 10000
+    default 100
+    help
+        Delay used by infinite wait loops after arming reset-based tests.
+
+config APP_FC_PPC_INTERRUPT_ID
+    int "FC_PPC_INTERRUPT_ID"
+    range 0 15
+    default 0
+    help
+        FC interrupt output used as the software-observable PPC validation
+        output.
+
+config APP_FC_PPC_TARGET_BIT
+    int "FC_PPC_TARGET_BIT"
+    range 0 31
+    default 30
+    help
+        PPC0 bit to make privileged-only for PPC violation generation. The
+        default targets MCU_ADC, matching the SL2610 secure-definition table.
+
+config APP_FC_PPC_RESET_ID
+    int "FC_PPC_RESET_ID"
+    range 0 7
+    default 0
+    help
+        FC reset output used by PPC reset validation.
+
+config APP_FC_PPC_DMA_TRIGGER_ID
+    int "FC_PPC_DMA_TRIGGER_ID"
+    range 0 7
+    default 0
+    help
+        FC trigger output used by the PPC DMA-trigger validation path.
+
+config APP_FC_PPC_DMA_TRIGGER_REQ_ID
+    int "FC_PPC_DMA_TRIGGER_REQ_ID"
+    range 0 31
+    default 10
+    help
+        DMA1 channel used by the PPC UART DMA validation. Default channel 10
+        is the SL2610 PDMA destination request line for UART0 TX. The DMA
+        hardware trigger selector remains DMA_TRIG_UART0_TX.
+
+config APP_FC_PPC_DMA_TRIGGER_FAULT_ID
+    int "FC_PPC_DMA_TRIGGER_FAULT_ID"
+    range 0 63
+    default 21
+    help
+        FC hardware fault ID associated with the PPC source for DMA-trigger
+        validation. Default fault ID 21 matches the validated PPC flow.
+
+config APP_FC_PPC_TARGET_ADDR
+    hex "FC_PPC_TARGET_ADDR"
+    default 0x48022000
+    help
+        Address read after the selected PPC0 bit is made privileged-only. The
+        default is MEMMAP_MCU_ADC_NS_BASE_ADDRESS.
+
+config APP_FC_PPC_INTERRUPT_TIMEOUT
+    int "FC_PPC_INTERRUPT_TIMEOUT"
+    range 0 4095
+    default 100
+    help
+        FC interrupt timeout-clear counter value for PPC validation.
+
+config APP_FC_PPC_DMA_TRIGGER_PULSE_WIDTH
+    int "FC_PPC_DMA_TRIGGER_PULSE_WIDTH"
+    range 0 4095
+    default 16
+    help
+        FC trigger pulse width used by PPC DMA-trigger validation.
+
+config APP_FC_PPC_DMA_TRANSFER_BYTES
+    int "FC_PPC_DMA_TRANSFER_BYTES"
+    range 1 512
+    default 500
+    help
+        Number of bytes moved by DMA during PPC trigger validation. The
+        default writes a 500-byte SRAM pattern to the UART0 transmit FIFO
+        register address using the UART0 TX DMA hardware trigger.
+
+config APP_FC_PPC_DMA_TIMEOUT_LOOPS
+    int "FC_PPC_DMA_TIMEOUT_LOOPS"
+    range 1 10000000
+    default 100000
+    help
+        Poll loop count used while waiting for DMA completion after the FC
+        trigger fires.
+
+config APP_FC_DMA_TIMEOUT_LOOPS
+    int "FC_DMA_TIMEOUT_LOOPS"
+    range 1 10000000
+    default 100000
+    help
+        Poll loop count used by watchdog and system-fault DMA-trigger tests.
+
+config APP_FC_WD_DMA_TRIGGER_ID
+    int "FC_WD_DMA_TRIGGER_ID"
+    range 0 7
+    default 0
+    help
+        FC trigger output used by the watchdog DMA-trigger validation path.
+
+config APP_FC_WD_DMA_TRIGGER_REQ_ID
+    int "FC_WD_DMA_TRIGGER_REQ_ID"
+    range 0 31
+    default 19
+    help
+        DMA1 hardware trigger request ID used by watchdog trigger validation.
+
+config APP_FC_WD_DMA_TRIGGER_PULSE_WIDTH
+    int "FC_WD_DMA_TRIGGER_PULSE_WIDTH"
+    range 0 4095
+    default 24
+    help
+        FC trigger pulse width used by watchdog DMA-trigger validation.
+
+config APP_FC_WD_DMA_TRANSFER_BYTES
+    int "FC_WD_DMA_TRANSFER_BYTES"
+    range 1 16
+    default 4
+    help
+        Number of bytes moved by DMA during watchdog trigger validation.
+
+config APP_FC_SYS_EXCEPTION_DMA_TRIGGER_ID
+    int "FC_SYS_EXCEPTION_DMA_TRIGGER_ID"
+    range 0 7
+    default 0
+    help
+        FC trigger output used by system-fault DMA-trigger validation.
+
+config APP_FC_SYS_EXCEPTION_DMA_TRIGGER_REQ_ID
+    int "FC_SYS_EXCEPTION_DMA_TRIGGER_REQ_ID"
+    range 0 31
+    default 19
+    help
+        DMA1 hardware trigger request ID used by system-fault trigger validation.
+
+config APP_FC_SYS_EXCEPTION_DMA_TRIGGER_PULSE_WIDTH
+    int "FC_SYS_EXCEPTION_DMA_TRIGGER_PULSE_WIDTH"
+    range 0 4095
+    default 32
+    help
+        FC trigger pulse width used by system-fault DMA-trigger validation.
+
+config APP_FC_SYS_EXCEPTION_DMA_TRANSFER_BYTES
+    int "FC_SYS_EXCEPTION_DMA_TRANSFER_BYTES"
+    range 1 16
+    default 8
+    help
+        Number of bytes moved by DMA during system-fault trigger validation.
+
+config APP_FC_SYS_EXCEPTION_DMA_EXPECTED_LOG_ID
+    hex "FC_SYS_EXCEPTION_DMA_EXPECTED_LOG_ID"
+    default 0x10
+    help
+        Expected first FC log ID for the recoverable CM52 system-fault source.
+
+config APP_FC_DMA_BUFFER_BYTES_MAX
+    int "FC_DMA_BUFFER_BYTES_MAX"
+    range 1 512
+    default 512
+    help
+        Maximum DMA validation buffer size used by FC trigger tests.
+
+config APP_FC_PPC_CAPTURE_DELAY_LOOPS
+    int "FC_PPC_CAPTURE_DELAY_LOOPS"
+    range 0 10000000
+    default 100000
+    help
+        Busy-wait loop count after PPC violation generation before sampling FC
+        status and log registers.
+
+config APP_FC_RESET_PULSE_WIDTH
+    int "FC_RESET_PULSE_WIDTH"
+    range 0 4095
+    default 16
+    help
+        FC reset pulse width value used by PPC and system-exception
+        reset validation cases.
+
+config APP_FC_SYS_EXCEPTION_FAULT_ID
+    int "FC_SYS_EXCEPTION_FAULT_ID"
+    range 0 63
+    default 0
+    help
+        FC hardware fault ID connected to the chosen CM52 system-exception
+        source, for example the fault-status signal exported by CM52.
+
+config APP_FC_SYS_EXCEPTION_INTERRUPT_ID
+    int "FC_SYS_EXCEPTION_INTERRUPT_ID"
+    range 0 15
+    default 0
+    help
+        FC interrupt output used as the software-observable system-exception
+        validation output.
+
+config APP_FC_SYS_EXCEPTION_RESET_ID
+    int "FC_SYS_EXCEPTION_RESET_ID"
+    range 0 7
+    default 0
+    help
+        FC reset output used by system-exception reset validation.
+
+config APP_FC_SYS_EXCEPTION_CAPTURE_DELAY_LOOPS
+    int "FC_SYS_EXCEPTION_CAPTURE_DELAY_LOOPS"
+    range 0 10000000
+    default 100000
+    help
+        Busy-wait loop count after the CM52 exception is recovered before
+        sampling FC status and log registers.
+
+config APP_FC_TASK_STACK_MINIMAL_MULTIPLIER
+    int "FC_TASK_STACK_MINIMAL_MULTIPLIER"
+    range 1 16
+    default 8
+    help
+        FC sample task stack depth as a multiplier of configMINIMAL_STACK_SIZE.
+
+config APP_FC_TASK_PRIORITY_OFFSET
+    int "FC_TASK_PRIORITY_OFFSET"
+    range 1 8
+    default 1
+    help
+        FC sample task priority offset from tskIDLE_PRIORITY.
+
+endmenu
+
+endif
+
+endmenu

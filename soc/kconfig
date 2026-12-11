@@ -1,0 +1,13 @@
+source "arch/kconfig"
+
+rsource "./*/kconfig"
+
+# ---- Booleans ----
+
+config TZ
+    bool
+
+config SECURE
+    bool
+
+# endmenu

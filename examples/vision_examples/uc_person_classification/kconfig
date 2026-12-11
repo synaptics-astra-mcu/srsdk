@@ -1,0 +1,145 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_PERSON_CLASSIFICATION_ENABLED
+    bool "UC_PERSON_CLASSIFICATION_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Person classification usecase. The UC_PERSON_CLASSIFICATION
+        sample application is used for binary classification of objects in the camera's field
+        of view. This application identifies whether the object in view is a person or not a
+        person, and classifies it accordingly into one of the two predefined classes.
+
+if APP_UC_PERSON_CLASSIFICATION_ENABLED
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+menu "Person Classification Model Configurations"
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 448 if WQVGA_MODEL
+    default 640 if VGA_MODEL
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 256 if WQVGA_MODEL
+    default 448 if VGA_MODEL
+
+config APP_CAPTURE_FRAME_WIDTH
+    int "CAPTURE_FRAME_WIDTH"
+    default 648 if VGA_MODEL
+
+endmenu
+
+menu "Timing and Timeout Configuration"
+    depends on APP_UC_PERSON_CLASSIFICATION_ENABLED
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+config APP_USB_CONNECT_TIMEOUT
+    int "USB_CONNECT_TIMEOUT"
+    depends on APP_UC_AUTO_RUN
+    default 10000
+
+endmenu
+
+menu "USB and Communication"
+    depends on APP_UC_PERSON_CLASSIFICATION_ENABLED
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+endmenu
+
+menu "Image Processing"
+    depends on APP_UC_PERSON_CLASSIFICATION_ENABLED
+
+config APP_IMAGE_SENSE_ENABLED
+    bool "IMAGE_SENSE_ENABLED"
+    default y
+    depends on MODULE_LP_SENSE_ENABLED && !MODULE_M4_ACTIVATED
+    help
+        Enables low-power image sensing instead of full
+        image processing.
+
+config APP_HIGH_FPS_OV02C210_IMAGE_PROC
+    bool "HIGH_FPS_OV02C210_IMAGE_PROC"
+    default y
+    depends on !APP_IMAGE_SENSE_ENABLED
+    help
+        Enables high FPS image processing when LP Sense
+        is disabled.
+
+endmenu
+
+menu "Class Configuration"
+
+config APP_NUM_CLASSES
+    int "NUM_CLASSES"
+    default 2
+
+config APP_META_DATA_LENGTH
+    int "META_DATA_LENGTH"
+    default 100
+
+config APP_MAX_CLASS_NAME_LENGTH
+    int "MAX_CLASS_NAME_LENGTH"
+    default 50
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    depends on APP_UC_PERSON_CLASSIFICATION_ENABLED
+    help
+        Automatically start the person classification usecase
+        during system boot.
+
+endif
+
+endmenu # Application Configuration

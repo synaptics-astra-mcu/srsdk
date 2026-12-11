@@ -1,0 +1,5 @@
+config MODULE_HW_SEM_ENABLED
+    bool "MODULE_HW_SEM_ENABLED"
+    default n
+    help
+        This config enables the Hardware Semaphore driver

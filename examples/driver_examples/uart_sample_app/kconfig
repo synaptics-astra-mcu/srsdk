@@ -1,0 +1,69 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UART_SAMPLE_APP
+    bool "UART_SAMPLE_APP"
+    help
+        This option selects UART_SAMPLE_APP
+
+if APP_UART_SAMPLE_APP
+
+# ============================================================
+# Basic UART Parameters
+# ============================================================
+
+config APP_UART_RX_SIZE
+    int "UART_RX_SIZE"
+    default 1000
+
+config APP_UART_TX_TIMEOUT
+    int "UART_TX_TIMEOUT"
+    default 10000
+
+config APP_UART_RX_TIMEOUT
+    int "UART_RX_TIMEOUT"
+    default 10000
+
+
+# ============================================================
+# Flow Control Configuration
+# ============================================================
+
+config APP_FLOW_CONTROL_ENABLED
+    bool "FLOW_CONTROL_ENABLED"
+    default y
+    help
+        Enables hardware flow control (RTS/CTS).
+
+
+# ============================================================
+# Flow-Control Specific Settings
+# ============================================================
+
+if APP_FLOW_CONTROL_ENABLED
+
+config APP_FLOW_CONTROL_HOST_SAMPLE_APP
+    bool "FLOW_CONTROL_HOST_SAMPLE_APP"
+    default y
+
+config APP_NON_BLOCKING_MODE
+    bool "NON_BLOCKING_MODE"
+    default y
+
+config APP_TEST_BAUDRATE1
+    int "TEST_BAUDRATE1"
+    default 115200
+
+config APP_TEST_BAUDRATE2
+    int "TEST_BAUDRATE2"
+    default 3000000
+
+endif
+
+endif
+
+endmenu # Application Configuration

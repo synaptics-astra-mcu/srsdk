@@ -1,0 +1,5 @@
+config MODULE_DMIC_ENABLED
+    bool "MODULE_DMIC_ENABLED"
+    default n
+    help
+        This config enables the DMIC driver

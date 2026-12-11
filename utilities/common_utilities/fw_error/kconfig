@@ -1,0 +1,5 @@
+config SERVICE_FW_ERROR_ENABLED
+    bool "FW_ERROR"
+    default y
+    help
+        This config enables the common fw error utility

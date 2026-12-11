@@ -1,0 +1,7 @@
+config CMSIS_ENABLED
+    bool "CMSIS_ENABLED"
+    default y
+    help
+        Integrate CMSIS
+
+rsource "./*/kconfig"

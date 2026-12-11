@@ -1,0 +1,100 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_DMA_SAMPLE_APP_ENABLED
+    bool "DMA_SAMPLE_APP_ENABLED"
+    help
+        Enable the DMA sample application and its related configurations.
+
+if APP_DMA_SAMPLE_APP_ENABLED
+
+menu "DMA Instance Selection"
+
+choice DMA_INSTANCE
+    prompt "Select DMA instance"
+    default APP_DMA_INSTANCE_0
+
+config APP_DMA_INSTANCE_0
+    bool "DMA_INSTANCE_0"
+
+config APP_DMA_INSTANCE_1
+    bool "DMA_INSTANCE_1"
+
+endchoice
+
+config APP_DMA_TEST_INSTANCE
+    int
+    default 0 if APP_DMA_INSTANCE_0
+    default 1 if APP_DMA_INSTANCE_1
+
+endmenu # DMA Instance Selection
+
+menu "DMA Test Selection"
+
+config APP_DMA_TRANSFER_1D_COPY
+    bool "DMA_TRANSFER_1D_COPY"
+    default n
+
+config APP_DMA_TRANSFER_2D_COPY
+    bool "DMA_TRANSFER_2D_COPY"
+    default n
+
+config APP_DMA_TRANSFER_LINKED
+    bool "DMA_TRANSFER_LINKED"
+    default n
+
+config APP_DMA_TRANSFER_SW_TRIG
+    bool "DMA_TRANSFER_SW_TRIG"
+    default n
+
+endmenu # DMA Test Selection
+
+menu "DMA Transfer Parameters"
+
+config APP_DMA_TRANSFER_SIZE
+    int "DMA_TRANSFER_SIZE"
+    default 65536
+    help
+        Total number of bytes transferred in 1D DMA copy tests.
+
+config APP_DMA_TIMEOUT_MS
+    int "DMA_TIMEOUT_MS"
+    default 6553600
+    help
+        Timeout value for DMA transfer completion.
+
+endmenu # DMA Transfer Parameters
+
+menu "DMA 2D Transfer Parameters"
+
+config APP_DMA_SAMPLE_ROWS
+    int "DMA_SAMPLE_ROWS"
+    default 8
+    help
+        Number of rows for 2D DMA transfers.
+
+config APP_DMA_SAMPLE_COLS
+    int "DMA_SAMPLE_COLS"
+    default 8
+    help
+        Number of columns for 2D DMA transfers.
+
+endmenu # DMA 2D Transfer Parameters
+
+menu "DMA Cache Configuration"
+
+config APP_DMA_SAMPLE_CACHE_SUPPORTED
+    bool "DMA_SAMPLE_CACHE_SUPPORTED"
+    default n
+    help
+        Enable cache maintenance operations for DMA buffers.
+
+endmenu # DMA Cache Configuration
+
+endif # APP_DMA_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

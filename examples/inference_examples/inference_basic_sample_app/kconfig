@@ -1,0 +1,28 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_NPU_SAMPLE_APP_ENABLED
+    bool "NPU_SAMPLE_APP_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This option selects Inference sample application.
+
+config APP_INFERENCE_BASIC_SAMPLE_APP
+    bool "INFERENCE_BASIC_SAMPLE_APP"
+    help
+        Enable Inference Basic Sample Application.
+
+if APP_INFERENCE_BASIC_SAMPLE_APP
+
+config APP_DELAY_BETWEEN_INFERENCES_MS
+    int "DELAY_BETWEEN_INFERENCES_MS"
+    default 2000
+    help
+        Time delay in milliseconds between consecutive inferences.
+
+endif
+
+endmenu

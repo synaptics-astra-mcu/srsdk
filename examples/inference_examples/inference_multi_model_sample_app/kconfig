@@ -1,0 +1,42 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_NPU_SAMPLE_APP_ENABLED
+    bool "NPU_SAMPLE_APP_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This option selects Inference sample application.
+
+config APP_INFERENCE_MULTI_MODEL_SAMPLE_APP
+    bool "INFERENCE_MULTI_MODEL_SAMPLE_APP"
+    help
+        Enable Inference Multi ModelSample Application.
+
+if APP_INFERENCE_MULTI_MODEL_SAMPLE_APP
+
+choice
+    prompt "ARENA_TYPE"
+    default APP_SHARED_TENSOR_ARENA
+
+config APP_SHARED_TENSOR_ARENA
+    bool "SHARED_TENSOR_ARENA"
+    help
+        This reuses the arena for both the models. 
+
+config APP_INDEPENDENT_ARENA
+    bool "INDEPENDENT_ARENA"
+    help
+        This allocates separate arena for each model.
+endchoice
+
+config APP_ARENA_TYPE
+    int
+    default 0 if APP_SHARED_TENSOR_ARENA
+    default 1 if APP_INDEPENDENT_ARENA
+
+endif
+
+endmenu

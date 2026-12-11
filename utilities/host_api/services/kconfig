@@ -1,0 +1,59 @@
+config SERVICE_FLASH_AUX_ENABLED
+    bool "SERVICE_FLASH_AUX_ENABLED"
+    default n
+    help
+        Enable the auxiliary flash service.
+
+config SERVICE_GPIO_ENABLED
+    bool "SERVICE_GPIO_ENABLED"
+    default n
+    help
+        Enable the gpio service.
+
+config SERVICE_I2S_ENABLED
+    bool "SERVICE_I2S_ENABLED"
+    default n
+    help
+        Enable the i2s service.
+
+config SERVICE_IMG_SENSOR_ENABLED
+    bool "SERVICE_IMG_SENSOR_ENABLED"
+    default n
+    help
+        Enable the img sensor service.
+
+config SERVICE_LOGGER_ENABLED
+    bool "SERVICE_LOGGER_ENABLED"
+    default n
+    help
+        Enable the logger service.
+
+config SERVICE_PINMUX_ENABLED
+    bool "SERVICE_PINMUX_ENABLED"
+    default n
+    help
+        Enable the pinmux service.
+
+config SERVICE_PWR_MNG_ENABLED
+    bool "SERVICE_PWR_MNG_ENABLED"
+    default n
+    help
+        Enable the pwr_mng service.
+
+config SERVICE_SYSTEM_ENABLED
+    bool "SERVICE_SYSTEM_ENABLED"
+    default n
+    help
+        Enable the system service.
+
+config SERVICE_TIMER_ENABLED
+    bool "SERVICE_TIMER_ENABLED"
+    default n
+    help
+        Enable the timer service.
+
+config SERVICE_WATCHDOG_ENABLED
+    bool "SERVICE_WATCHDOG_ENABLED"
+    default n
+    help
+        Enable the Watchdog service.

@@ -1,0 +1,5 @@
+config MODULE_SPI_ENABLED
+    bool "MODULE_SPI_ENABLED"
+    default n
+    help
+        This config enables the SPI driver

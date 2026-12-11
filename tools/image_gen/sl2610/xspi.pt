@@ -1,0 +1,9 @@
+#layout         partition_name          erase/format    first action    write_protection
+64K             bootinfo                default         default         none
+256K            preboot                 default         default         none
+256K            sysmgr_a                default         default         none
+700K            tzk_a                   default         default         none
+800K            bl_a                    default         default         none
+256K            sysmgr_b                default         default         none
+700K            tzk_b                   default         default         none
+800K            bl_b                    default         default         none

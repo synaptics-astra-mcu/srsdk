@@ -1,0 +1,27 @@
+config MODULE_I2S_ENABLED
+    bool "MODULE_I2S_ENABLED"
+    default n
+    select SERVICE_I2S_ENABLED
+    help
+        This config enables the I2S driver
+
+config MODULE_I2S_SYNA_ENABLED
+    bool "MODULE_I2S_SYNA_ENABLED"
+    depends on MODULE_I2S_ENABLED
+    default n
+    help
+        Enable support for the SYNA I2S IP.
+
+
+config MODULE_I2S_CNXT_ENABLED
+    bool "MODULE_I2S_CNXT_ENABLED"
+    depends on MODULE_I2S_ENABLED
+    default n
+    help
+        Enable support for the CNXT I2S IP.
+
+config MODULE_I2S_DHUB_ENABLED
+    bool "MODULE_I2S_DHUB_ENABLED"
+    default n
+    help
+        This config enables the I2S DHUB driver.

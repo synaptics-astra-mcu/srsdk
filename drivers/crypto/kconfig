@@ -1,0 +1,55 @@
+config MODULE_CRYPTO_ENABLED
+    bool "MODULE_CRYPTO_ENABLED"
+    default n
+    help
+        This config enables the Crypto driver
+
+#crypto configuration
+
+config SECLIB_ENABLED
+    bool "SECLIB_ENABLED"
+    default n
+    help
+        This config enables the SecLib library
+
+config MODULE_CRYPTO_BOOT_ENABLED
+    bool "MODULE_CRYPTO_BOOT_ENABLED"
+    default y
+    depends on MODULE_CRYPTO_ENABLED
+    help
+        This config enables the Crypto boot module
+
+config MODULE_CRYPTO_TFM_ENABLED
+    bool "MODULE_CRYPTO_TFM_ENABLED"
+    default y
+    depends on MODULE_CRYPTO_ENABLED
+    help
+        This config enables the Crypto TFM module
+
+config MODULE_SACFG_ENABLED
+    bool "MODULE_SACFG_ENABLED"
+    default n
+
+config MODULE_CRYPTO_SECURE_DEVICE
+    bool "MODULE_CRYPTO_SECURE_DEVICE"
+    default n
+
+config MODULE_CRYPTO_STUBS
+    bool "MODULE_CRYPTO_STUBS"
+    default n
+    depends on MODULE_CRYPTO_ENABLED
+
+config MODULE_CRYPTO_SAU_CFG
+    bool "MODULE_CRYPTO_SAU_CFG"
+    default n
+    depends on MODULE_CRYPTO_ENABLED
+
+config MODULE_CRYPTO_PPC_CFG
+    bool "MODULE_CRYPTO_PPC_CFG"
+    default n
+    depends on MODULE_CRYPTO_ENABLED
+
+config MODULE_CRYPTO_MPC_CFG
+    bool "MODULE_CRYPTO_MPC_CFG"
+    default n
+    depends on MODULE_CRYPTO_ENABLED

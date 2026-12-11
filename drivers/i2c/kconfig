@@ -1,0 +1,21 @@
+config MODULE_I2C_ENABLED
+    bool "MODULE_I2C_ENABLED"
+    default n
+    select MODULE_IO_EXPANDER_ENABLED
+    help
+        This config enables the I2C driver
+
+#I2C configuration
+config MODULE_I2C_S_ENABLED
+    bool "MODULE_I2C_S_ENABLED"
+    default n
+    depends on MODULE_I2C_ENABLED
+    help
+        This config enables the I2C Slave module
+
+config MODULE_CMSIS_I2C_S_ENABLED
+    bool "MODULE_CMSIS_I2C_S_ENABLED"
+    default n
+    depends on MODULE_I2C_S_ENABLED
+    help
+        This config enables the I2C Slave cmsis module

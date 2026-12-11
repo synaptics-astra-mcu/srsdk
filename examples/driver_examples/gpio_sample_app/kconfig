@@ -1,0 +1,59 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_GPIO_SAMPLE_APP
+    bool "GPIO_SAMPLE_APP"
+    help
+        This option selects GPIO_SAMPLE_APP
+
+if APP_GPIO_SAMPLE_APP
+
+config APP_TEST_PIN_COUNT
+    int "TEST_PIN_COUNT"
+    default 4
+    help
+        Number of test pins to be used.
+
+config APP_TEST_PIN_0
+    hex "TEST_PIN_0"
+    default 0x1
+    help
+        Test Pin 0.
+
+config APP_TEST_PIN_1
+    hex "TEST_PIN_1"
+    default 0x2
+    help
+        Test Pin 1.
+
+config APP_TEST_PIN_2
+    hex "TEST_PIN_2"
+    default 0x4
+    help
+        Test Pin 2.
+
+config APP_TEST_PIN_3
+    hex "TEST_PIN_3"
+    default 0x8
+    help
+        Test Pin 3.
+
+config APP_INT_TEST_PIN_PORT0
+    hex "INT_TEST_PIN_PORT0"
+    default 0x100000
+    help
+        Port 0 Interrupt Test Pin.
+
+config APP_INT_TEST_PIN_PORT1
+    hex "INT_TEST_PIN_PORT1"
+    default 0x1000
+    help
+        Port 1 Interrupt Test Pin.
+
+endif
+
+endmenu # Application Configuration

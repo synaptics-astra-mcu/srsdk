@@ -1,0 +1,383 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_JPEG_PREROLL_ENABLED
+    bool "UC_JPEG_PREROLL_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Door bell usecase. This application continuously captures 20 
+        low-resolution JPEG images and 1 low-resolution RAW image. When a person is detected,
+        it captures a Full HD (1920×1080) image, which is split into four quadrants due to JPEG
+        encoder limitations. These quadrants are then reconstructed into a full image using the
+        uc_image_stitching use case for visualization in Vscode extension.
+
+config APP_UC_DOORBELL_ENABLED
+    bool "UC_DOORBELL_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Door bell usecase. This application continuously captures 20
+        low-resolution JPEG images and 1 low-resolution RAW image. When a person is detected,
+        it captures a Full HD (1920×1080) image, which is split into four quadrants due to JPEG
+        encoder limitations. These quadrants are then reconstructed into a full image using the
+        uc_image_stitching use case for visualization in Vscode extension.
+
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+# ================================================================
+# Feature Enables
+# ================================================================
+menu "Feature Enables"
+
+config APP_SPI_PREROLL_TRANSFER
+    bool "SPI_PREROLL_TRANSFER"
+    depends on MODULE_SPI_ENABLED
+    default y
+    help
+        Enables SPI-based preroll transfer instead of USB CDC.
+
+config APP_UC_PROFILING_INFO
+    bool "UC_PROFILING_INFO"
+    default y
+
+endmenu
+
+
+# ================================================================
+# Timing and Queue Configuration
+# ================================================================
+menu "Timing and Queue Configuration"
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+endmenu
+
+
+# ================================================================
+# Model Input Configuration
+# ================================================================
+menu "Model Input Configuration"
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 512
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 384
+
+endmenu
+
+
+# ================================================================
+# Image & Raw Frame Geometry
+# ================================================================
+menu "Image and Raw Frame Configuration"
+
+config APP_IMAGE_FRAME_WIDTH
+    int "IMAGE_FRAME_WIDTH"
+    default 648 if SENSOR_PS5416_PARALLEL
+    default 500 if SENSOR_K351_SERIAL
+    default 480
+
+config APP_IMAGE_FRAME_HEIGHT
+    int "IMAGE_FRAME_HEIGHT"
+    default 368 if SENSOR_PS5416_PARALLEL
+    default 500 if SENSOR_K351_SERIAL
+    default 270
+
+config APP_RAW_FRAME_WIDTH
+    int "RAW_FRAME_WIDTH"
+    default 648 if SENSOR_PS5416_PARALLEL
+    default 500 if SENSOR_K351_SERIAL
+    default 480
+
+config APP_RAW_FRAME_HEIGHT
+    int "RAW_FRAME_HEIGHT"
+    default 368 if SENSOR_PS5416_PARALLEL
+    default 500 if SENSOR_K351_SERIAL
+    default 270
+
+endmenu
+
+
+# ================================================================
+# Memory Configuration
+# ================================================================
+menu "Memory Configuration"
+
+config APP_LP_MEM_SIZE
+    int "LP_MEM_SIZE"
+    default 645120
+
+config APP_PROGRAMMER_MEMORY_SIZE
+    hex "PROGRAMMER_MEMORY_SIZE"
+    default 0x4000
+
+endmenu
+
+
+# ================================================================
+# SPI Preroll Configuration
+# ================================================================
+menu "SPI Preroll Configuration"
+    depends on APP_SPI_PREROLL_TRANSFER
+
+config APP_SPI_NON_BLOCKING_XFER
+    bool "SPI_NON_BLOCKING_XFER"
+    default n
+
+config APP_SPI_FRAME_SIZE
+    int "SPI_FRAME_SIZE"
+    default 32
+    help
+        If left as 8, data wraps after 255.
+
+config APP_SPI_CLOCK_FREQ
+    int "SPI_CLOCK_FREQ"
+    default 1000
+
+endmenu
+
+
+# ================================================================
+# SPI Streaming Protocol
+# ================================================================
+menu "SPI Streaming Protocol"
+    depends on APP_SPI_PREROLL_TRANSFER
+
+config APP_CMD_START_TAG
+    hex
+    default 0x3C3C
+
+config APP_CMD_END_TAG
+    hex
+    default 0xC3C3
+
+config APP_CMD_PRE_ROLL
+    hex
+    default 0x0001
+
+config APP_STREAM_HEADER_SIZE
+    int
+    default 6
+
+config APP_FRAME_HEADER_SIZE
+    int
+    default 12
+
+config APP_FRAME_FOOTER_SIZE
+    int
+    default 2
+
+config APP_STREAM_START_TAG
+    hex
+    default 0xAA55
+
+config APP_STREAM_END_TAG
+    hex
+    default 0x55AA
+
+config APP_PROTOCOL_VERSION
+    hex
+    default 0x01
+
+config APP_FRAME_TYPE
+    hex
+    default 0x01
+
+config APP_FRAME_START_TAG
+    hex
+    default 0xA5A5
+
+config APP_FRAME_END_TAG
+    hex
+    default 0x5A5A
+
+config APP_FRAME_HEADER_BYTES
+    int
+    default 10
+
+config APP_FRAME_FOOTER_BYTES
+    int
+    default 2
+
+endmenu
+
+
+# ================================================================
+# Sensor Buffering
+# ================================================================
+menu "Sensor Buffering"
+
+config APP_FMIN0_SUB_BUFF_COUNT
+    int "FMIN0_SUB_BUFF_COUNT"
+    default 11 if SENSOR_PS5416_PARALLEL
+    default 10 if SENSOR_K351_SERIAL
+    default 20
+
+endmenu
+
+
+# ================================================================
+# JPEG / Wakeup / Status Flags
+# ================================================================
+menu "JPEG and Wakeup Configuration"
+
+config APP_SEND_JPEG_PREROLL
+    bool "SEND_JPEG_PREROLL"
+    default y
+
+choice
+    prompt "JPEG Preroll WakeUP Trigger"
+    default APP_UC_JPEG_PREROLL_TIMER_WAKEUP
+
+config APP_UC_JPEG_PREROLL_TIMER_WAKEUP
+    bool "UC_JPEG_PREROLL_TIMER_WAKEUP"
+
+config APP_UC_JPEG_PREROLL_GPIO_WAKEUP
+    bool "UC_JPEG_PREROLL_GPIO_WAKEUP"
+
+endchoice
+
+config APP_WAKEUP_TRIGGER
+    int
+    default 1 if APP_UC_JPEG_PREROLL_TIMER_WAKEUP
+    default 2 if APP_UC_JPEG_PREROLL_GPIO_WAKEUP
+    help
+        1 = Timer, 2 = GPIO
+
+endmenu
+
+
+menu "Status Bit Masks"
+
+config APP_FRAME_PROCESSING_DONE_MASK
+    hex
+    default 0x1
+
+config APP_JPEG_DONE_STATUS_MASK
+    hex
+    default 0x8000000
+
+config APP_JPEG_INPUT_ERROR_STAT_MASK
+    hex
+    default 0x20000
+
+endmenu
+
+
+# ================================================================
+# USB Configuration (Non-SPI Path)
+# ================================================================
+menu "USB Configuration"
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1 if !APP_SPI_PREROLL_TRANSFER
+    default 0
+
+config APP_USB_CONNECT_TIMEOUT
+    int "USB_CONNECT_TIMEOUT"
+    default 3000 if !APP_SPI_PREROLL_TRANSFER
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    depends on APP_UC_JPEG_PREROLL_ENABLED || APP_UC_DOORBELL_ENABLED
+    default y
+    help
+        Automatically start the jpeg preroll usecase
+        during system boot.
+
+menu "Image Stitching Configuration"
+
+config APP_IMAGE_STITCHING_QUAD_JPEG_FRAME_SIZE
+    int "IMAGE_STITCHING_QUAD_JPEG_FRAME_SIZE"
+    default "126720"
+
+config APP_IMAGE_STITCHING_HIGH_RES_FRAME
+    bool "IMAGE_STITCHING_HIGH_RES_FRAME"
+    default y
+
+config APP_IMAGE_STITCHING_FHD_INFERENCE
+    bool "IMAGE_STITCHING_FHD_INFERENCE"
+    default n
+
+config APP_IMAGE_STITCHING_INPUT_WIDTH
+    int "IMAGE_STITCHING_INPUT_WIDTH"
+    default "1920"
+
+config APP_IMAGE_STITCHING_INPUT_HEIGHT
+    int "IMAGE_STITCHING_INPUT_HEIGHT"
+    default "1080"
+
+config APP_IMAGE_STITCHING_OUTPUT_WIDTH
+    int "IMAGE_STITCHING_OUTPUT_WIDTH"
+    default "512"
+
+config APP_IMAGE_STITCHING_OUTPUT_HEIGHT
+    int "IMAGE_STITCHING_OUTPUT_HEIGHT"
+    default "384"
+
+config APP_IMAGE_STITCHING_G3_G0_SWITCH_TIMEOUT
+    int "IMAGE_STITCHING_G3_G0_SWITCH_TIMEOUT"
+    default 7000
+    help
+        Measured in ms.
+
+config APP_IMAGE_STITCHING_COL_SIZE
+    int "IMAGE_STITCHING_COL_SIZE"
+    default "480"
+
+config APP_IMAGE_STITCHING_ROW_SIZE
+    int "IMAGE_STITCHING_ROW_SIZE"
+    default "264"
+
+endmenu
+
+endmenu # Application Configuration

@@ -1,0 +1,107 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_NAND_SAMPLE_APP
+    bool "APP_NAND_SAMPLE_APP"
+    help
+        This option selects NAND_SAMPLE_APP
+
+if APP_NAND_SAMPLE_APP
+
+config APP_NAND_FLASH_MAIN_ARRAY_SIZE_BYTES
+    int "NAND flash main array size in bytes"
+    default 268435456
+    help
+      Total NAND flash(256MB) main array capacity in bytes.
+
+config APP_NAND_TEST_BLOCK_RANDOM
+    int "TEST_BLOCK_RANDOM"
+    default "2047"
+    help
+        unsigned
+
+config APP_NAND_TEST_PAGE_IN_BLOCK
+    int "TEST_PAGE_IN_BLOCK"
+    default "0"
+    help
+        unsigned
+
+menu "NAND Flash Test Configuration"
+
+config APP_NAND_BASIC_TEST_SIZE
+    int "NAND basic test size (bytes)"
+    default 8
+    help
+        Size used for basic NAND test.
+
+config APP_NAND_PAGE_SIZE
+    int "NAND page size (bytes)"
+    default 2048
+    help
+        NAND flash page size.
+
+config APP_NAND_PAGES_PER_BLOCK
+    int "NAND pages per block"
+    default 64
+    help
+        Number of pages per block.
+
+config APP_NAND_THROUGHPUT_TEST_FLASH_BUFFER_SIZE
+    int "Throughput test flash buffer size (bytes)"
+    default 24576
+    help
+        Buffer size used for NAND throughput testing.
+
+config APP_NAND_PAGE_0_ADDR
+    hex "NAND page 0 address"
+    default 0x00000000
+    help
+        Starting address of NAND page 0.
+
+
+# -------------------------------------------------
+# Test Selection (Only one can be selected)
+# -------------------------------------------------
+
+choice
+    prompt "Select NAND test"
+    default APP_NAND_BASIC_TEST
+
+config APP_NAND_BASIC_TEST
+    bool "Enable NAND basic test"
+
+config APP_NAND_MULTI_REW_TEST
+    bool "Enable NAND multiple read-erase-write test"
+
+config APP_NAND_READ_RANDMIZER_TEST
+    bool "Enable NAND read randomizer test"
+
+config APP_NAND_THROUGHPUT_TEST
+    bool "Enable NAND throughput Test"
+
+endchoice
+
+
+# -------------------------------------------------
+# Conditional configs (based on BASIC TEST)
+# -------------------------------------------------
+
+config APP_NAND_BASIC_REW_TEST
+    bool "Enable NAND basic read-erase-write test"
+    depends on APP_NAND_BASIC_TEST
+    default y
+
+config APP_NAND_READ_TEST
+    bool "Enable NAND read test"
+    depends on APP_NAND_BASIC_TEST
+    default y
+
+endmenu
+
+endif # APP_NAND_SAMPLE_APP
+
+endmenu # Application Configuration

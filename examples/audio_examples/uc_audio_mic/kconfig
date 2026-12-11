@@ -1,0 +1,63 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_AUDIO_MIC_ENABLED
+    bool "UC_AUDIO_MIC_ENABLED"
+    help
+        This config enables Audio MIC usecase.
+
+if APP_UC_AUDIO_MIC_ENABLED
+
+menu "Audio Configuration"
+
+config APP_NUM_BYTES_PER_SAMPLE
+    int "NUM_BYTES_PER_SAMPLE"
+    default 2
+    help
+        Number of bytes per audio sample.
+        2 bytes corresponds to 16-bit audio.
+
+config APP_NUM_CHANNELS
+    int "NUM_CHANNELS"
+    default 2
+    help
+        Number of audio channels (e.g., 1 = mono, 2 = stereo).
+
+config APP_AUDIO_SAMPLING_RATE_HZ
+    int "AUDIO_SAMPLING_RATE_HZ"
+    default 48000
+    help
+        Audio sampling rate in Hertz.
+
+endmenu
+
+
+menu "Audio MIC Queue and Timing Configuration"
+
+config APP_UC_AUDIO_MIC_RESPONSE_READY_TIMEOUT
+    int "UC_AUDIO_MIC_RESPONSE_READY_TIMEOUT"
+    default 100
+    help
+        Timeout in milliseconds to wait for audio MIC response.
+
+config APP_UC_AUDIO_MIC_MAX_QUEUE_MESSAGES
+    int "UC_AUDIO_MIC_MAX_QUEUE_MESSAGES"
+    default 4
+    help
+        Maximum number of messages in the audio MIC queue.
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"    
+    help
+        Automatically start the audio mic usecase
+        during system boot.
+
+endif # APP_UC_AUDIO_MIC_ENABLED
+
+endmenu # Application Configuration

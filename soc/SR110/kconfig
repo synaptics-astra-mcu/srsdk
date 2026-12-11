@@ -1,0 +1,43 @@
+if PROJECT = "sr110" || PROJECT = "SR110"
+
+config SOC_SR110
+    bool
+    default y
+    select ENABLE_ARCH_ARM
+    help
+        Synaptics SR110 System-on-Chip with dual-core Cortex-M55 and Cortex-M4
+
+rsource "./*/kconfig"
+
+if BUILD_TYPE = "bootloader" || BUILD_TYPE = "BOOTLOADER"
+
+config BOOTLOADER_CORE_CM55
+    bool
+    default y
+    select ENABLE_ARCH_ARM
+    select SYNA_ARM_CMSE_ENABLED
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+
+endif
+
+if BUILD_TYPE = "tflite_micro" || BUILD_TYPE = "TFLITE_MICRO"
+
+config TFLITE_MICRO_CORE_CM55
+    bool
+    default y
+    select SYNA_ARM_CMSE_ENABLED
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+
+endif # BUILD_TFLITE_MICRO
+
+endif # SR110

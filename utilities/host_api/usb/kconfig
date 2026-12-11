@@ -1,0 +1,126 @@
+if MODULE_USB_ENABLED
+
+menu "USB Host API Configuration"
+
+config MODULE_USB_INIT_DEVICE_ON_BOOT
+    bool "MODULE_USB_INIT_DEVICE_ON_BOOT"
+    default y
+    help
+        This config creates and starts the USB device at startup.
+
+config MODULE_USB_USE_INTERNAL_TASK_BUFFERS
+    bool "MODULE_USB_USE_INTERNAL_TASK_BUFFERS"
+    default n
+    help
+        This configures internal task buffers for the Host API USB transport.
+
+config MODULE_USB_CDC_ENABLED
+    bool "MODULE_USB_CDC_ENABLED"
+    default y
+    help
+        This config enables USB CDC interfaces in the USB host API.
+
+config MODULE_USB_HID_ENABLED
+    bool "MODULE_USB_HID_ENABLED"
+    default n
+    help
+        This config enables USB HID interfaces in the USB host API.
+
+config USB_CDC0_INSTANCE_ENABLED
+    bool "USB_CDC0_INSTANCE_ENABLED"
+    default n
+    help
+        This config enables the USB CDC 0 instance creation.
+
+config USB_CDC1_INSTANCE_ENABLED
+    bool "USB_CDC1_INSTANCE_ENABLED"
+    default n
+    help
+        This config enables the USB CDC 1 instance creation.
+
+menu "TinyUSB Configuration"
+
+menu "Device Configuration"
+
+config TUD_ENDPOINT0_SIZE
+    int "Endpoint 0 Size"
+    default 64
+    help
+        Specifies the control endpoint (EP0) maximum packet size.
+
+config TUD_CDC
+    int "Number of CDC interfaces"
+    default 2
+    help
+        Number of USB CDC (Virtual COM Port) interfaces.
+
+config TUD_MSC
+    int "Number of MSC interfaces"
+    default 0
+    help
+        Number of USB Mass Storage Class interfaces.
+
+config TUD_HID
+    int "Number of HID interfaces"
+    default 1 if INFRA_DAP_ENABLED
+    default 0 if !INFRA_DAP_ENABLED
+    help
+        Number of USB Human Interface Device interfaces.
+
+config TUD_MIDI
+    int "Number of MIDI interfaces"
+    default 0
+    help
+        Number of USB MIDI interfaces.
+
+config TUD_VENDOR
+    int "Number of Vendor interfaces"
+    default 0
+    help
+        Number of USB Vendor-specific interfaces.
+
+endmenu
+
+menu "Board Configuration"
+
+config BOARD_TUD_RHPORT
+    int "USB Device RHPort Number"
+    default 0
+    help
+        Root hub port used by TinyUSB device stack.
+
+config TUD_OPT_RHPORT
+    int "TUD_OPT_RHPORT"
+    default 0
+    help
+        Optional RHPort override.
+
+config BOARD_TUD_MAX_SPEED
+    hex "BOARD_TUD_MAX_SPEED"
+    default 0x0000
+    help
+        RHPort max operational speed.
+
+endmenu
+
+menu "Common Configuration"
+
+config TUSB_OS_NONE
+    int "TUSB_OS_NONE"
+    default 1
+
+config CFG_TUSB_DEBUG
+    int "CFG_TUSB_DEBUG"
+    default 0
+
+config CFG_TUD_ENABLED
+    int "CFG_TUD_ENABLED"
+    default 1
+
+endmenu
+
+endmenu
+
+endmenu
+
+endif # MODULE_USB_ENABLED

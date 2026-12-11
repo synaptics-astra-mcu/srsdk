@@ -1,0 +1,76 @@
+config MODULE_SDIO_ENABLED
+    bool "MODULE_SDIO_ENABLED"
+    default n 
+    help
+        This config enables the SDIO driver
+        
+config SDIO_LOW_VOLTAGE
+    bool "SDIO_LOW_VOLTAGE"
+    default y
+    depends on MODULE_SDIO_ENABLED
+    help
+        This configures the voltage
+
+config SDIO_SDR50_SPEED 
+    bool "SDIO_SDR50_SPEED"
+    default y
+    depends on MODULE_SDIO_ENABLED
+    help
+        Default Speed is set if disabled
+
+config SDIO_CLOCK
+    int "SDIO_CLOCK"
+    default 100
+    depends on MODULE_SDIO_ENABLED
+    help 
+        100MHz clock is used
+
+choice 
+    depends on MODULE_SDIO_ENABLED
+    prompt "SDIO_HOST_DMA_TYPE"
+    default SDIO_DMA_SDMA
+
+config SDIO_DMA_SDMA
+    bool "SDIO_DMA_SDMA"
+    help
+        This sets SDIO in SDMA mode
+
+config SDIO_DMA_ADMA2
+    bool "SDIO_DMA_ADMA2"
+    help
+        This sets SDIO in ADMA2 mode
+endchoice
+
+config SDIO_CARD__LOW_VOLTAGE_SIGNALING
+    bool "SDIO_CARD_LOW_VOLTAGE_SIGNALING"
+    depends on MODULE_SDIO_ENABLED
+    default y
+    help 
+        Sets the card to low/high voltage
+
+choice
+    depends on MODULE_SDIO_ENABLED
+    prompt "SDIO_CARD_BUS_WIDTH" 
+    default SDIO_BUS_WIDTH_4_BIT
+
+config SDIO_BUS_WIDTH_4_BIT
+    bool "SDIO_BUS_WIDTH_4_BIT"
+    help
+        This sets SDIO to 4-bit mode data transfer width
+
+config SDIO_BUS_WIDTH_1_BIT
+    bool "SDIO_BUS_WIDTH_1_BIT"
+    help
+        This sets SDIO to 1-bit mode data transfer width
+
+endchoice
+
+config SDIO_HOST_DMA_TYPE
+    int
+    default 0 if SDIO_DMA_SDMA
+    default 2 if SDIO_DMA_ADMA2
+
+config SDIO_CARD_BUS_WIDTH
+    int 
+    default 0 if SDIO_BUS_WIDTH_1_BIT
+    default 1 if SDIO_BUS_WIDTH_4_BIT

@@ -1,0 +1,22 @@
+if BOARD = "sl2610_rdk" || BOARD = "SL2610_RDK"
+
+config BOARD_SL2610_RDK
+    bool
+    default y
+
+choice
+    prompt "RDK Revisions"
+    default SL2610_RDK_REV_C
+
+config SL2610_RDK_REV_A
+    bool "RDK REV A"
+
+config SL2610_RDK_REV_B
+    bool "RDK REV B"
+
+config SL2610_RDK_REV_C
+    bool "RDK REV C"
+
+endchoice #RDK Revisions
+
+endif

@@ -1,0 +1,30 @@
+config FREERTOS_OS_ENABLED
+    bool "FREERTOS_OS_ENABLED"
+    default y
+    help
+        This config enables the FreeRTOS OS
+
+choice
+    prompt "Heap"
+    default RTOS_FreeRTOS_HEAP_5
+    depends on FREERTOS_OS_ENABLED
+    help
+        Select the heap memory management scheme to be used by FreeRTOS.
+
+        Available compilers
+            1. RTOS_FreeRTOS_HEAP_5
+            2. RTOS_FreeRTOS_HEAP_4
+
+config RTOS_FreeRTOS_HEAP_5
+    bool "RTOS_FreeRTOS_HEAP_5"
+    help
+        This option selects RTOS_FreeRTOS_HEAP_5
+
+config RTOS_FreeRTOS_HEAP_4
+    bool "RTOS_FreeRTOS_HEAP_4"
+    help
+        This option selects RTOS_FreeRTOS_HEAP_4
+
+endchoice
+
+rsource "./*/kconfig"

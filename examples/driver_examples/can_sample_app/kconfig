@@ -1,0 +1,685 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_CAN_SAMPLE_APP
+    bool "CAN_SAMPLE_APP"
+    help
+        Enable the CAN sample application.
+
+if APP_CAN_SAMPLE_APP
+
+menu "CAN Test Configuration"
+
+choice APP_CAN_TEST_CASE
+    prompt "CAN Test Case"
+    default APP_CAN_TEST_CASE_LOOPBACK_TX
+
+config APP_CAN_TEST_CASE_LOOPBACK_TX
+    bool "CAN_TEST_CASE_CLASSIC_LOOPBACK"
+
+config APP_CAN_TEST_CASE_LOOPBACK_FD
+    bool "CAN_TEST_CASE_FD_LOOPBACK"
+
+config APP_CAN_TEST_CASE_CLASSIC_RTR_STD_EXT
+    bool "CAN_TEST_CASE_CLASSIC_RTR_LOOPBACK"
+
+config APP_CAN_TEST_CASE_SCHEDULED_TX_LOOPBACK
+    bool "CAN_TEST_CASE_SCHEDULED_TX_LOOPBACK"
+
+config APP_CAN_TEST_CASE_RX_ACCEPT_ALL_LOOPBACK
+    bool "CAN_TEST_CASE_RX_ACCEPT_ALL_LOOPBACK"
+
+config APP_CAN_TEST_CASE_DUAL_INSTANCE_TX_RX
+    bool "CAN_TEST_CASE_DUAL_INSTANCE_TX_RX"
+
+config APP_CAN_TEST_CASE_FUNCTIONAL_COVERAGE
+    bool "CAN_TEST_CASE_FUNCTIONAL_COVERAGE"
+
+endchoice
+
+if APP_CAN_TEST_CASE_LOOPBACK_TX
+
+menu "CAN Classic Loopback Configuration"
+
+choice APP_CAN_CLASSIC_LOOPBACK_VARIANT
+    prompt "CAN Classic Loopback Coverage"
+    default APP_CAN_CLASSIC_LOOPBACK_VARIANT_SINGLE_FRAME
+
+config APP_CAN_CLASSIC_LOOPBACK_VARIANT_SINGLE_FRAME
+    bool "Single frame"
+
+config APP_CAN_CLASSIC_LOOPBACK_VARIANT_DLC_SWEEP
+    bool "DLC sweep"
+
+endchoice
+
+choice APP_CAN_CLASSIC_LOOPBACK_FRAME
+    prompt "CAN Classic Identifier Type"
+    default APP_CAN_CLASSIC_LOOPBACK_FRAME_STANDARD
+
+config APP_CAN_CLASSIC_LOOPBACK_FRAME_STANDARD
+    bool "Standard"
+
+config APP_CAN_CLASSIC_LOOPBACK_FRAME_EXTENDED
+    bool "Extended"
+
+endchoice
+
+endmenu
+
+endif
+
+if APP_CAN_TEST_CASE_LOOPBACK_FD
+
+menu "CAN FD Loopback Configuration"
+
+choice APP_CAN_FD_LOOPBACK_VARIANT
+    prompt "CAN FD Loopback Coverage"
+    default APP_CAN_FD_LOOPBACK_VARIANT_SINGLE_FRAME
+
+config APP_CAN_FD_LOOPBACK_VARIANT_SINGLE_FRAME
+    bool "Single frame"
+
+config APP_CAN_FD_LOOPBACK_VARIANT_MATRIX
+    bool "Matrix"
+
+endchoice
+
+choice APP_CAN_FD_LOOPBACK_FRAME
+    prompt "CAN FD Identifier Type"
+    default APP_CAN_FD_LOOPBACK_FRAME_STANDARD
+
+config APP_CAN_FD_LOOPBACK_FRAME_STANDARD
+    bool "Standard"
+
+config APP_CAN_FD_LOOPBACK_FRAME_EXTENDED
+    bool "Extended"
+
+endchoice
+
+endmenu
+
+endif
+
+if APP_CAN_TEST_CASE_DUAL_INSTANCE_TX_RX
+
+menu "CAN Dual Instance Configuration"
+
+choice APP_CAN_DUAL_INSTANCE_VARIANT
+    prompt "CAN Dual Instance Coverage"
+    default APP_CAN_DUAL_INSTANCE_VARIANT_SINGLE_FRAME
+
+config APP_CAN_DUAL_INSTANCE_VARIANT_SINGLE_FRAME
+    bool "Single frame"
+
+config APP_CAN_DUAL_INSTANCE_VARIANT_MATRIX
+    bool "Matrix"
+
+endchoice
+
+endmenu
+
+endif
+
+if APP_CAN_TEST_CASE_FUNCTIONAL_COVERAGE
+
+menu "CAN Functional Coverage Configuration"
+
+choice APP_CAN_FUNCTIONAL_CLASSIC_FRAME
+    prompt "Functional coverage classic identifier type"
+    default APP_CAN_FUNCTIONAL_CLASSIC_FRAME_STANDARD
+
+config APP_CAN_FUNCTIONAL_CLASSIC_FRAME_STANDARD
+    bool "Standard"
+
+config APP_CAN_FUNCTIONAL_CLASSIC_FRAME_EXTENDED
+    bool "Extended"
+
+endchoice
+
+choice APP_CAN_FUNCTIONAL_FD_FRAME
+    prompt "Functional coverage FD identifier type"
+    default APP_CAN_FUNCTIONAL_FD_FRAME_STANDARD
+
+config APP_CAN_FUNCTIONAL_FD_FRAME_STANDARD
+    bool "Standard"
+
+config APP_CAN_FUNCTIONAL_FD_FRAME_EXTENDED
+    bool "Extended"
+
+endchoice
+
+endmenu
+
+endif
+
+endmenu
+
+menu "CAN Sample Configuration"
+
+config APP_CAN_CLASSIC_BITRATE
+    int "CAN classic bitrate"
+    default 500000
+    range 1 8000000
+    help
+        Classical CAN bitrate in bits per second.
+
+config APP_CAN_FD_BITRATE
+    int "CAN FD bitrate"
+    default 2000000
+    range 1 8000000
+    help
+        CAN FD data-phase bitrate in bits per second.
+
+config APP_CAN_CLASSIC_SAMPLE_POINT
+    int "CAN classic sample point"
+    default 80
+    range 50 90
+    help
+        Classical CAN sample point percentage.
+
+config APP_CAN_FD_SAMPLE_POINT
+    int "CAN FD sample point"
+    default 80
+    range 1 90
+    help
+        CAN FD sample point percentage.
+
+config APP_CAN_SSP
+    int "CAN secondary sample point delay"
+    default 31
+    range 0 255
+    help
+        Secondary sample point delay programmed during sample controller
+        configuration.
+
+config APP_CAN_RETRANSMIT_COUNT
+    int "CAN retransmit count"
+    default 4
+    range 0 31
+    help
+        Maximum retransmission attempts used by the sample app.
+
+config APP_CAN_WATCHDOG_TIMEOUT_US
+    int "CAN watchdog timeout in microseconds"
+    default 10000 if APP_CAN_TEST_CASE_SCHEDULED_TX_LOOPBACK
+    default 1000
+    range 0 1000000
+    help
+        Watchdog timeout programmed during sample controller configuration.
+        For the scheduled transmit test, this value should be greater than
+        APP_CAN_SCHEDULED_TX_DELAY_US.
+
+config APP_CAN_ENABLE_LOOPBACK
+    bool "Enable CAN loopback mode"
+    default n if APP_CAN_TEST_CASE_DUAL_INSTANCE_TX_RX
+    default y
+    help
+        Enable internal loopback so the sample can run without an external CAN node.
+
+config APP_CAN_ENABLE_SELF_ACK
+    bool "Enable CAN self acknowledgment"
+    default n if APP_CAN_TEST_CASE_DUAL_INSTANCE_TX_RX
+    default y
+    help
+        Allow self-acknowledgment for loopback-oriented testing.
+
+if APP_CAN_TEST_CASE_LOOPBACK_FD || \
+   APP_CAN_TEST_CASE_DUAL_INSTANCE_TX_RX || \
+   APP_CAN_TEST_CASE_SCHEDULED_TX_LOOPBACK || \
+   APP_CAN_TEST_CASE_RX_ACCEPT_ALL_LOOPBACK || \
+   APP_CAN_TEST_CASE_FUNCTIONAL_COVERAGE
+
+choice APP_CAN_FD_FRAMING_MODE
+    prompt "CAN FD framing mode"
+    default APP_CAN_FD_FRAMING_MODE_ISO
+
+config APP_CAN_FD_FRAMING_MODE_ISO
+    bool "ISO CAN FD"
+
+config APP_CAN_FD_FRAMING_MODE_BOSCH
+    bool "Bosch / non-ISO CAN FD"
+
+endchoice
+
+endif
+
+config APP_CAN_ENABLE_ISO_FD
+    bool
+    default y
+    default n if APP_CAN_FD_FRAMING_MODE_BOSCH
+    help
+        Enable ISO CAN FD operation in the sample configuration.
+
+config APP_CAN_ENABLE_FD_WITHOUT_SBC
+    bool
+    default y if APP_CAN_FD_FRAMING_MODE_BOSCH
+    default n
+    help
+        Enable Bosch/non-ISO CAN FD framing without stuff-bit-count support.
+
+config APP_CAN_LOOPBACK_TIMEOUT_MS
+    int "CAN loopback wait timeout in milliseconds"
+    default 1000
+    range 1 60000
+    help
+        Timeout used by the sample transfer tests while waiting for TX-complete
+        and RX callback notification.
+
+config APP_CAN_CLASSIC_STD_TEST_ID
+    hex "Classic standard loopback test identifier"
+    default 0x123
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier used by the single-frame classic loopback test
+        and the accept-all RX loopback test.
+
+config APP_CAN_CLASSIC_SWEEP_STD_ID0
+    hex "Classic sweep standard identifier 0"
+    default 0x000
+    range 0x0 0x7FF
+
+config APP_CAN_CLASSIC_SWEEP_STD_ID1
+    hex "Classic sweep standard identifier 1"
+    default 0x7EF
+    range 0x0 0x7FF
+
+config APP_CAN_CLASSIC_SWEEP_STD_ID2
+    hex "Classic sweep standard identifier 2"
+    default 0x555
+    range 0x0 0x7FF
+
+config APP_CAN_CLASSIC_SWEEP_STD_ID3
+    hex "Classic sweep standard identifier 3"
+    default 0x2AA
+    range 0x0 0x7FF
+
+config APP_CAN_CLASSIC_EXT_TEST_ID
+    hex "Classic extended loopback test identifier"
+    default 0x18DAF110
+    range 0x0 0x1FFFFFFF
+    help
+        Extended CAN identifier used by the classic loopback and accept-all RX
+        loopback sample tests.
+
+config APP_CAN_CLASSIC_SWEEP_EXT_ID0
+    hex "Classic sweep extended identifier 0"
+    default 0x00000000
+    range 0x0 0x1FFFFFFF
+
+config APP_CAN_CLASSIC_SWEEP_EXT_ID1
+    hex "Classic sweep extended identifier 1"
+    default 0x1FBFFFFF
+    range 0x0 0x1FFFFFFF
+
+config APP_CAN_CLASSIC_SWEEP_EXT_ID2
+    hex "Classic sweep extended identifier 2"
+    default 0x15555555
+    range 0x0 0x1FFFFFFF
+
+config APP_CAN_CLASSIC_SWEEP_EXT_ID3
+    hex "Classic sweep extended identifier 3"
+    default 0x0AAAAAAA
+    range 0x0 0x1FFFFFFF
+
+config APP_CAN_FD_TEST_ID
+    hex "CAN FD loopback test identifier"
+    default 0x456
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier used by the single-frame CAN FD loopback test.
+
+config APP_CAN_FD_TEST_DLC
+    int "CAN FD loopback payload length in bytes"
+    default 16
+    range 0 64
+    help
+        Payload length used by the single-frame CAN FD loopback test and the
+        accept-all RX CAN FD test frame. Valid CAN FD payload lengths are
+        0-8, 12, 16, 20, 24, 32, 48, and 64 bytes.
+
+config APP_CAN_DUAL_INSTANCE_TEST_STD_ID
+    hex "Dual-instance transfer test identifier"
+    default 0x321
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier used by the CAN0-to-CAN1 transfer validation
+        test case.
+
+config APP_CAN_DUAL_INSTANCE_TEST_DLC
+    int "Dual-instance transfer payload length in bytes"
+    default 4
+    range 0 8
+    help
+        Classic CAN payload length used by the CAN0-to-CAN1 transfer
+        validation test case.
+
+config APP_CAN_DUAL_INSTANCE_TEST_EXT_ID
+    hex "Dual-instance extended transfer test identifier"
+    default 0x019A26C7
+    range 0x0 0x1FFFFFFF
+    help
+        Extended CAN identifier used by the dual-instance matrix validation.
+
+config APP_CAN_FD_DLC_CODE_COUNT
+    int "CAN FD DLC code count"
+    default 16
+    range 16 16
+    help
+        Number of encoded CAN FD DLC values covered by matrix tests.
+
+config APP_CAN_FD_DLC_BYTES_0
+    int "CAN FD DLC 0 payload length"
+    default 0
+    range 0 0
+
+config APP_CAN_FD_DLC_BYTES_1
+    int "CAN FD DLC 1 payload length"
+    default 1
+    range 1 1
+
+config APP_CAN_FD_DLC_BYTES_2
+    int "CAN FD DLC 2 payload length"
+    default 2
+    range 2 2
+
+config APP_CAN_FD_DLC_BYTES_3
+    int "CAN FD DLC 3 payload length"
+    default 3
+    range 3 3
+
+config APP_CAN_FD_DLC_BYTES_4
+    int "CAN FD DLC 4 payload length"
+    default 4
+    range 4 4
+
+config APP_CAN_FD_DLC_BYTES_5
+    int "CAN FD DLC 5 payload length"
+    default 5
+    range 5 5
+
+config APP_CAN_FD_DLC_BYTES_6
+    int "CAN FD DLC 6 payload length"
+    default 6
+    range 6 6
+
+config APP_CAN_FD_DLC_BYTES_7
+    int "CAN FD DLC 7 payload length"
+    default 7
+    range 7 7
+
+config APP_CAN_FD_DLC_BYTES_8
+    int "CAN FD DLC 8 payload length"
+    default 8
+    range 8 8
+
+config APP_CAN_FD_DLC_BYTES_9
+    int "CAN FD DLC 9 payload length"
+    default 12
+    range 12 12
+
+config APP_CAN_FD_DLC_BYTES_10
+    int "CAN FD DLC 10 payload length"
+    default 16
+    range 16 16
+
+config APP_CAN_FD_DLC_BYTES_11
+    int "CAN FD DLC 11 payload length"
+    default 20
+    range 20 20
+
+config APP_CAN_FD_DLC_BYTES_12
+    int "CAN FD DLC 12 payload length"
+    default 24
+    range 24 24
+
+config APP_CAN_FD_DLC_BYTES_13
+    int "CAN FD DLC 13 payload length"
+    default 32
+    range 32 32
+
+config APP_CAN_FD_DLC_BYTES_14
+    int "CAN FD DLC 14 payload length"
+    default 48
+    range 48 48
+
+config APP_CAN_FD_DLC_BYTES_15
+    int "CAN FD DLC 15 payload length"
+    default 64
+    range 64 64
+
+config APP_CAN_MULTI_FILTER_COUNT
+    int "CAN functional multi-filter count"
+    default 2
+    range 2 2
+    help
+        Number of simultaneously installed filters used by the functional
+        multi-filter coverage step.
+
+config APP_CAN_PAYLOAD_TEXT_BYTES_PER_BYTE
+    int "CAN payload text bytes per payload byte"
+    default 3
+    range 3 3
+    help
+        Characters reserved per payload byte while formatting hexadecimal
+        payload strings.
+
+config APP_CAN_STRING_TERMINATOR_BYTES
+    int "CAN formatted string terminator bytes"
+    default 1
+    range 1 1
+
+config APP_CAN_TEST_LABEL_SHORT_LEN
+    int "CAN short test label buffer length"
+    default 96
+    range 64 256
+
+config APP_CAN_TEST_LABEL_LONG_LEN
+    int "CAN long test label buffer length"
+    default 112
+    range 64 256
+
+config APP_CAN_TEST_LABEL_DUAL_LEN
+    int "CAN dual-instance test label buffer length"
+    default 128
+    range 64 256
+
+config APP_CAN_SCHEDULED_TX_BASE_ID
+    hex "Scheduled TX loopback base identifier"
+    default 0x500
+    range 0x0 0x7FF
+    help
+        Base standard CAN identifier used when generating scheduled transmit
+        loopback frames.
+
+config APP_CAN_SCHEDULED_TX_DELAY_US
+    int "Scheduled TX frame spacing in microseconds"
+    default 5000
+    range 1 1000000
+    help
+        Relative delay applied before each scheduled transmit loopback frame.
+
+config APP_CAN_ACCEPT_ALL_STD_DLC
+    int "Accept-all classic standard payload length in bytes"
+    default 4
+    range 0 8
+    help
+        Payload length used for the standard-ID classic CAN frame in the
+        accept-all RX loopback test.
+
+config APP_CAN_ACCEPT_ALL_FD_ID
+    hex "Accept-all CAN FD test identifier"
+    default 0x15555555
+    range 0x0 0x1FFFFFFF
+    help
+        Extended CAN FD identifier used by the accept-all RX loopback test.
+
+config APP_CAN_SCHEDULED_TX_FRAME_COUNT
+    int "Scheduled TX frame count"
+    default 10 if APP_CAN_TEST_CASE_SCHEDULED_TX_LOOPBACK
+    default 10 if APP_CAN_TEST_CASE_FUNCTIONAL_COVERAGE
+    default 10
+    range 1 64
+    help
+        Number of frames to queue when running the scheduled transmit loopback
+        test case.
+
+config APP_CAN_BURST_BASE_ID
+    hex "Burst loopback base identifier"
+    default 0x640
+    range 0x0 0x7FF
+    help
+        Base standard CAN identifier used by the functional coverage burst
+        loopback sequence.
+
+config APP_CAN_BURST_FRAME_COUNT
+    int "Burst loopback frame count"
+    default 16
+    range 1 64
+    help
+        Number of back-to-back loopback frames sent by the functional coverage
+        test case.
+
+config APP_CAN_FUNCTIONAL_EXACT_FILTER_ID
+    hex "Functional coverage exact filter identifier"
+    default 0x610
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier used by the exact-filter coverage step.
+
+config APP_CAN_FUNCTIONAL_MASKED_FILTER_ID
+    hex "Functional coverage masked filter identifier"
+    default 0x700
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier installed for masked-filter coverage.
+
+config APP_CAN_FUNCTIONAL_MASKED_FILTER_MASK
+    hex "Functional coverage masked filter mask"
+    default 0x700
+    range 0x0 0x7FF
+    help
+        Standard CAN identifier mask used by the masked-filter coverage step.
+
+config APP_CAN_FUNCTIONAL_MASKED_FRAME_ID
+    hex "Functional coverage masked frame identifier"
+    default 0x755
+    range 0x0 0x7FF
+    help
+        Standard CAN frame identifier expected to match the masked filter.
+
+config APP_CAN_TIMESTAMP_SAMPLE_COUNT
+    int "Timestamp monotonicity sample count"
+    default 8
+    range 2 64
+    help
+        Number of timestamp samples checked by the functional coverage test.
+
+config APP_CAN_TASK_STACK_MULTIPLIER
+    int "CAN sample task stack multiplier"
+    default 8
+    range 1 32
+    help
+        Multiplier applied to configMINIMAL_STACK_SIZE for the CAN sample task.
+
+config APP_CAN_TASK_PRIORITY_OFFSET
+    int "CAN sample task priority offset"
+    default 1
+    range 0 8
+    help
+        Priority offset added to tskIDLE_PRIORITY for the CAN sample task.
+
+config APP_CAN_POLL_INTERVAL_MS
+    int "CAN sample poll interval in milliseconds"
+    default 1
+    range 1 100
+    help
+        Poll interval used in sample-app wait loops for transfer completion and
+        timestamp checks.
+
+config APP_CAN_EXT_ID_STD_SHIFT
+    int "CAN extended identifier standard-field shift"
+    default 18
+    range 1 28
+    help
+        Bit shift used to split a 29-bit extended identifier into standard and
+        extended register fields.
+
+config APP_CAN_EXT_ID_LOW_MASK
+    hex "CAN extended identifier low-field mask"
+    default 0x3FFFF
+    help
+        Low-field mask used with APP_CAN_EXT_ID_STD_SHIFT for extended IDs.
+
+config APP_CAN_STD_ID_UPPER_SHIFT
+    int "CAN standard identifier upper-field shift"
+    default 7
+    range 7 7
+    help
+        Bit shift used to combine the split standard identifier fields in RX
+        descriptors.
+
+config APP_CAN_FILTER_EXACT_INDEX
+    int "CAN functional exact-filter result index"
+    default 0
+    range 0 0
+
+config APP_CAN_FILTER_MASKED_INDEX
+    int "CAN functional masked-filter result index"
+    default 1
+    range 1 1
+
+config APP_CAN_SINGLE_MATCH_COUNT
+    int "CAN expected single-match count"
+    default 1
+    range 1 1
+
+config APP_CAN_FD_FLAG_MIN
+    int "CAN FD flag loop minimum"
+    default 0
+    range 0 0
+
+config APP_CAN_FD_FLAG_MAX
+    int "CAN FD flag loop maximum"
+    default 1
+    range 1 1
+
+config APP_CAN_BURST_BRS_TOGGLE_MASK
+    hex "CAN burst BRS toggle mask"
+    default 0x1
+    help
+        Frame-index mask used to alternate BRS during burst validation.
+
+config APP_CAN_TEST_PAYLOAD_WORD0
+    hex "CAN test payload word 0"
+    default 0x12345678
+
+config APP_CAN_TEST_PAYLOAD_WORD1
+    hex "CAN test payload word 1"
+    default 0x9ABCDEF0
+
+config APP_CAN_TEST_PAYLOAD_WORD2
+    hex "CAN test payload word 2"
+    default 0x23456789
+
+config APP_CAN_TEST_PAYLOAD_WORD3
+    hex "CAN test payload word 3"
+    default 0xABCDEF01
+
+config APP_CAN_SCHEDULED_WATCHDOG_MARGIN_MULTIPLIER
+    int "Scheduled TX watchdog margin multiplier"
+    default 2
+    range 1 10
+    help
+        If scheduled TX delay exceeds watchdog timeout, timeout is increased to
+        APP_CAN_SCHEDULED_TX_DELAY_US multiplied by this value.
+
+endmenu
+
+endif
+
+endmenu

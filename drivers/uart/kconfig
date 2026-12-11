@@ -1,0 +1,35 @@
+config MODULE_UART_ENABLED
+    bool "MODULE_UART_ENABLED"
+    default n
+    help
+        This config enables the UART driver
+
+#UART configuration
+
+config MODULE_UART_LP_ENABLED
+    bool "MODULE_UART_LP_ENABLED"
+    default n
+    depends on MODULE_UART_ENABLED
+    help
+        This config enables the UART LP driver
+
+config MODULE_UART_DMA_ENABLED
+    bool "MODULE_UART_DMA_ENABLED"
+    default y
+    depends on MODULE_UART_ENABLED && MODULE_DMA_ENABLED
+    help
+        This config enables the UART DMA driver
+
+config MODULE_UART_HIGH_BAUD_RATE
+    int "MODULE_UART_HIGH_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_ENABLED
+    help
+        This configures the High Baud Rate for UART driver
+
+config MODULE_UART_LOW_BAUD_RATE
+    int "MODULE_UART_LOW_BAUD_RATE"
+    default 230400
+    depends on MODULE_UART_ENABLED
+    help
+        This configures the Low Baud Rate for UART driver

@@ -1,0 +1,347 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+/**
+ * \file	board.c
+ *
+ * \brief	Contains board related initalizations
+ */
+
+/*******************************************************************************
+*                              Include files
+*******************************************************************************/
+#include <stdio.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include "logger.h"
+#include "syna_device.h"
+#include "pinmux.h"
+#include "board.h"
+#include "global.h"
+#include "klamath_memmap.h"
+#include "logger.h"
+#include "asoc_gpio.h"
+#include "asoc_pinmux.h"
+#if CONFIG_MODULE_PMIC_ENABLED
+#include "voltage.h"
+#endif
+#if CONFIG_MODULE_UART_ENABLED
+#include "uart.h"
+#endif /* CONFIG_MODULE_UART_ENABLED */
+#if CONFIG_MODULE_DHL_DDR_ENABLED
+#include "dhl_lib.h"
+#endif /* CONFIG_MODULE_DHL_DDR_ENABLED */
+
+/******************************************************************************
+*                             Function definitions
+******************************************************************************/
+#if CONFIG_MODULE_DHL_DDR_ENABLED
+ddr_status_t sys_ddr_read_cfg_sw_strap(uint32_t sw_strap, ddr_hw_param_t *ddr_hw_param)
+{
+    if((sw_strap >> 2) & 0x1) {
+        ddr_hw_param->hw_cfg = DDR_HW_CFG_2X8;
+        ddr_hw_param->sub_type = DDR_SUB_TYPE_C83;
+        ddr_hw_param->cfg_str = "2X8 C83"; /* fly-by */
+    } else {
+        ddr_hw_param->hw_cfg = DDR_HW_CFG_1X16;
+        ddr_hw_param->sub_type = DDR_SUB_TYPE_C81;
+        ddr_hw_param->cfg_str = "1x16 C81";
+    }
+
+    return DDR_INIT_SUCCESS;
+}
+#endif /* CONFIG_MODULE_DHL_DDR_ENABLED */
+
+/**
+ * \brief Initialize the board pin multiplexing.
+ *
+ * \details Base pinmux configuration is provided by the application through
+ * its board-local hardware initialization layer. This board layer applies
+ * only the board-revision dependent remaps and preserves this function as a
+ * compatibility hook for callers that still invoke board pinmux setup here.
+ */
+__attribute__((weak)) void board_pinmux_init(void)
+{
+
+}
+
+/**
+ * \brief Power on SDRAM (DDR) at board level.
+ *
+ * \details Controls external GPIOs enable DDR power rails (VDDM/VTT). The
+ * function toggles port 0 GPIOs 2 and 3 low to assert power and logs the
+ * result. Any non-zero return from the expander API is treated as an
+ * error and reported via the logger.
+ */
+void board_sdram_poweron(void)
+{
+    int rc = 0;
+    rc = sm_gpio_set_output(GPIO_PORT1, GPIO17, GPIO_17, false);
+    if (rc != 0)
+        LOG_ERROR(LOG_MOD_SYSTEM, "DDR ON failed\n");
+}
+
+/**
+ * \brief Power off SDRAM (DDR) at board level.
+ *
+ * \details disable DDR power rails
+ *
+ * The function logs whether the operation succeeded or failed.
+ */
+void board_sdram_poweroff(void)
+{
+    int rc = 0;
+
+    rc = sm_gpio_set_output(GPIO_PORT1, GPIO17, GPIO_17, true);
+    if (rc != 0)
+        LOG_ERROR(LOG_MOD_SYSTEM, "DDR OFF failed\n");
+}
+
+/**
+ * \brief Refresh SDRAM power/sequence.
+ *
+ * \details Performs a targeted toggle of the VTT control GPIO to trigger a refresh/sequence
+ * required by board-level DDR management. Logs success or failure.
+ */
+void board_sdram_refresh(void)
+{
+    /* VTT off no GPIO */
+}
+
+/**
+ * \brief Power on SoC core voltage domain.
+ *
+ * \details Calls `vcore_on("VCORE", true)` to enable the SoC core power
+ * domain and logs the action. This is part of bringing the SoC out of a
+ * low-power state and must be coordinated with other power sequencing
+ * steps elsewhere in the boot flow.
+ */
+void board_soc_poweron(void)
+{
+    int rc = 0;
+
+    rc = sm_gpio_set_output(GPIO_PORT1, GPIO16, GPIO_16, false);
+    if (rc != 0)
+        LOG_ERROR(LOG_MOD_SYSTEM, "Standy off failed\n");
+
+#if CONFIG_MODULE_PMIC_ENABLED
+    vcore_on("VCORE", true);
+#endif
+    acpu_power_off(false);
+
+}
+
+/**
+ * \brief Power off SoC core voltage domain.
+ *
+ * \details Calls `vcore_on("VCORE", false)` to disable the SoC core power
+ * domain and logs the action. Use this when entering low-power or shutdown
+ * sequences; other dependent subsystems should be quiesced prior to
+ * calling this function.
+ */
+void board_soc_poweroff(void)
+{
+    int rc = 0;
+#if CONFIG_MODULE_PMIC_ENABLED
+    vcore_on("VCORE", false);
+#endif
+    rc = sm_gpio_set_output(GPIO_PORT1, GPIO16, GPIO_16, true);
+    if (rc != 0)
+        LOG_ERROR(LOG_MOD_SYSTEM, "Standy on failed\n");
+
+    acpu_power_off(true);
+}
+
+/**
+ * \brief Deassert board peripherals as part of boot/initialization flow.
+ *
+ * \details Placeholder for any peripheral deassertion required during
+ * boot. Currently this function logs completion; platform-specific
+ * deassert operations may be added here if needed by the board.
+ */
+void board_peripheral_deassert(void)
+{
+    /*It will happen as part of bootflow */
+    return;
+}
+
+/**
+ * \brief Assert board peripherals (prepare for power-off).
+ *
+ * \details Invokes `asoc_chip_ctrl_poweroff()` to apply SoC-level power
+ * down register settings and assert peripherals as required during a
+ * shutdown/power-off sequence.
+ */
+void board_peripheral_assert(void)
+{
+    return;
+}
+
+/******************************************************************************
+ *                               UART Section
+*******************************************************************************/
+
+#if CONFIG_MODULE_UART_ENABLED
+
+/**
+ * \brief Check if UART is available for host API
+ * \return uart_instance_en UART Instance , UART_COUNT otherwise
+ *
+ * \note On RDK board, UART0 is shared with DAP chip and is disabled
+ */
+uart_instance_en board_get_uart_instance(void)
+{
+    /* UART0 is shared by DAP chip and Application chip in RDK,
+       hence UART0 is disabled in RDK */
+    return UART_COUNT;
+}
+
+/**
+ * \brief Logger UART instance look-up table.
+ *
+ * Format: { uart_id }
+ * This table defines the UART instance associated with each logger interface.
+ * Interfaces mapped to UART_COUNT indicate that no valid UART instance is available.
+ */
+logger_uart_info_t logger_uart_map[LOGGER_IF_LAST] = {
+    [LOGGER_IF_UART_0]          = { .uart_id = UART0 },
+    [LOGGER_IF_UART_1]          = { .uart_id = UART1 },
+    [LOGGER_IF_UART_1_CONSOLE]  = { .uart_id = UART1 },
+    [LOGGER_IF_UART_2]          = { .uart_id = UART2 },
+    [LOGGER_IF_UART_2_CONSOLE]  = { .uart_id = UART2 },
+    [LOGGER_IF_UART_3]          = { .uart_id = UART3 },
+    [LOGGER_IF_UART_3_CONSOLE]  = { .uart_id = UART3 },
+    [LOGGER_IF_UART_LP]         = { .uart_id = UART_COUNT},
+    [LOGGER_IF_UART_LP_CONSOLE] = { .uart_id = UART_COUNT},
+};
+
+/**
+ * \brief	Initialize the UART instances and sets config parameters
+ * \return	Success/error status
+ */
+uint32_t board_uart_init(uart_instance_en id)
+{
+    uint32_t rc;
+    uint32_t achieved_baudrate;
+    uart_config_t ctl;
+
+    if ((rc = uart_init(id)) != UART_OK)
+        return rc;
+
+    ctl.baud_rate = CONFIG_MODULE_UART_HIGH_BAUD_RATE;
+    ctl.flow_control = 0;
+    ctl.stop_bits = UART_STOP_BITS_ONE;
+    ctl.parity = UART_PARITY_NONE;
+    ctl.char_len = UART_CHAR_LEN_EIGHT;
+
+    /* configure to UART mode: 8 bits, no parity, 1 stop bit, no flow control */
+    if ((rc = uart_set_configuration(id, &ctl, &achieved_baudrate)) != UART_OK)
+        return rc;
+
+    return UART_OK;
+}
+
+uart_instance_en board_get_uart_logger_instance(int interface)
+{
+    if (interface < LOGGER_IF_CONSOLE_TEST || interface >= LOGGER_IF_LAST)
+        return UART_COUNT;
+
+    return logger_uart_map[interface].uart_id;
+}
+
+#endif /* CONFIG_MODULE_UART_ENABLED */
+
+#if CONFIG_MODULE_I2C_ENABLED
+
+/******************************************************************************
+ *                                I2C Section
+*******************************************************************************/
+
+/*
+* Returns the appropriate I2C instance based on the active board revision
+* configuration.
+*
+* This function abstracts the board-specific I2C instance selection logic.
+* - returns I2C0
+*
+* \return
+* i2c_instance_en - Selected I2C instance identifier (e.g., I2C0).
+*/
+i2c_instance_en board_get_i2c_instance(void)
+{
+    return I2C0;
+}
+
+#endif /* CONFIG_MODULE_I2C_ENABLED */
+
+/******************************************************************************
+ *                                Board Init Section
+*******************************************************************************/
+
+/*
+* Sets the specified SDIO voltage control signal using the board abstraction
+* layer.
+*
+* This function abstracts board-specific voltage control logic and allows
+* the SDIO driver to request voltage changes without knowledge of whether
+* the signal is driven via an IO expander or direct GPIO.
+*
+* \param signal
+* sdio_gpio_signal_en - SDIO voltage signal to control.
+*
+* \param value
+* uint8_t - Output value to apply to the voltage control signal.
+*/
+void board_sdio_set_voltage_signal(sdio_gpio_signal_en signal, uint8_t value)
+{
+    /* Configure pinmux for GPIO53 and GPIO55 as GPIO function */
+    asoc_pinmux_set_gpio_function(53, 0);
+    asoc_pinmux_set_gpio_function(55, 0);
+
+    switch (signal) {
+        case SDIO_GPIO_1V8_EN:
+            /* Select 1.8v / 3.3v */
+            asoc_gpio_set_output(ASOC_GPIO_PORT1, 23, !value);
+            break;
+
+        case SDIO_GPIO_3V3_EN_SDIO1:
+            /* Enable / Disable SD Rail VDD */
+            asoc_gpio_set_output(ASOC_GPIO_PORT1, 21, value);
+            break;
+
+        default:
+            LOG_ERROR(LOG_MOD_SDIO, "Invalid SDIO GPIO signal %d\n", signal);
+            return;
+    }
+}
+
+#if CONFIG_MODULE_SDIO_ENABLED
+
+/*
+* Selects the SDIO instance to be used for boot operations based on
+* board configuration.
+*
+* \return
+* sdio_instance_en - Selected SDIO instance identifier.
+*/
+sdio_instance_en sd_boot_select_instance(void)
+{
+    return SDIO1;
+}
+
+#endif /* CONFIG_MODULE_SDIO_ENABLED */

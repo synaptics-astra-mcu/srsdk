@@ -1,0 +1,5 @@
+config SECLIB_ENABLED
+    bool "SECLIB_ENABLED"
+    default n
+    help
+        Integrate SECLIB

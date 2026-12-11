@@ -1,0 +1,6 @@
+config MODULE_NAND_RANDOMIZER_ENABLED
+    bool "MODULE_NAND_RANDOMIZER_ENABLED"
+    depends on MODULE_XSPI_FLASH_ENABLED
+    default n
+    help
+        This config enables NAND Randomizer support

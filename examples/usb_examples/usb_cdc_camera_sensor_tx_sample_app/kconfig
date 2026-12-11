@@ -1,0 +1,71 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED
+    bool "USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED"
+    help
+        This config enables the USB_CDC_CAMERA_SENSOR_TX sample application
+
+if APP_USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED
+
+menu "Camera Sensor Selection"
+
+config APP_USB_CDC_CAMERA_SENSOR_OV02C10
+    bool "USB_CDC_CAMERA_SENSOR_OV02C10"
+    default y if SENSOR_OV02C10
+    default n
+
+config APP_USB_CDC_CAMERA_SENSOR_OV08X40
+    bool "USB_CDC_CAMERA_SENSOR_OV08X40"
+    default y if SENSOR_OV08X40
+    default n
+
+config APP_USB_CDC_CAMERA_SENSOR_OV05647
+    bool "USB_CDC_CAMERA_SENSOR_OV05647"
+    default y if SENSOR_OV5647
+    default n
+
+config APP_USB_CDC_CAMERA_SENSOR_OS02H10
+    bool "USB_CDC_CAMERA_SENSOR_OS02H10"
+    default y if SENSOR_OS02H10
+    default n
+
+endmenu # Camera Sensor Selection
+
+menu "Camera Frame Configuration"
+
+config APP_USB_CDC_CAMERA_FRAME_WIDTH
+    int "USB_CDC_CAMERA_FRAME_WIDTH"
+    default 640 if APP_USB_CDC_CAMERA_SENSOR_OS02H10
+    default 480
+
+config APP_USB_CDC_CAMERA_FRAME_HEIGHT
+    int "USB_CDC_CAMERA_FRAME_HEIGHT"
+    default 480 if APP_USB_CDC_CAMERA_SENSOR_OS02H10
+    default 270
+
+endmenu # Camera Frame Configuration
+
+menu "Transfer Configuration"
+
+config APP_USB_CDC_CAMERA_SESNOR_TX_SAMPLE_APP_SEND_METADATA
+    bool "USB_CDC_CAMERA_SESNOR_TX_SAMPLE_APP_SEND_METADATA"
+    default y
+
+config APP_USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_DISPLAY_IMG_STATUS
+    bool "USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_DISPLAY_IMG_STATUS"
+    default n
+
+config APP_USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_TIMEOUT
+    int "USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_TIMEOUT"
+    default "2000"
+
+endmenu # Transfer Configuration
+
+endif # APP_USB_CDC_CAMERA_SENSOR_TX_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

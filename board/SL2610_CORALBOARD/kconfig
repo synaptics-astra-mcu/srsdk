@@ -1,0 +1,7 @@
+if BOARD = "sl2610_coralboard" || BOARD = "SL2610_CORALBOARD"
+
+config BOARD_SL2610_CORALBOARD
+    bool
+    default y
+
+endif

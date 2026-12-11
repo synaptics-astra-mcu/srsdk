@@ -1,0 +1,21 @@
+config MODULE_PWR_MNG_ENABLED 
+    bool "MODULE_PWR_MNG_ENABLED"
+    default n
+    depends on MODULE_AON_ENABLED
+    select SERVICE_PWR_MNG_ENABLED
+    help
+        This config enables the Power Manager driver
+
+config MODULE_GEAR_SWITCH_ENABLED
+    bool "MODULE_GEAR_SWITCH_ENABLED"
+    default n
+    depends on MODULE_PWR_MNG_ENABLED
+    help
+        This config enables the Gear Switch module
+
+config MODULE_PWR_MNG_WFI_ENABLED
+    bool "MODULE_PWR_MNG_WFI_ENABLED"
+    default y
+    depends on MODULE_PWR_MNG_ENABLED
+    help
+        This config enables the Power Manager WFI driver

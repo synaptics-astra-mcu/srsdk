@@ -1,0 +1,13 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_WIFI_SAMPLE_APP
+    bool "WIFI_SAMPLE_APP"
+    help
+        This option selects Wifi Sample App.
+
+endmenu # Application Configuration

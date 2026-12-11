@@ -1,0 +1,6 @@
+config CMSIS_FREERTOS_ENABLED
+    bool "CMSIS_FREERTOS_ENABLED"
+    depends on FREERTOS_OS_ENABLED
+    default y
+    help
+        Integrate CMSIS_FREERTOS

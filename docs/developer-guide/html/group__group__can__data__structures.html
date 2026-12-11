@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astra MCU SDK Peripheral Driver Library: Data Structures</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><div id="titlearea"><table cellspacing="0" cellpadding="0"><tbody><tr id="projectrow"><td id="projectlogo"><img alt="Logo" src="syna_logo.png"/></td><td id="projectalign"><div id="projectname">Astra MCU SDK Peripheral Driver Library</div></td></tr></tbody></table></div></div>
+<div id="container"><div id="doc-content">
+<div class="header"><div class="headertitle"><div class="title">Data Structures <div class="ingroups"><a class="el" href="group__peripherals.html">Peripherals</a> &raquo; <a class="el" href="group__api__ref.html">Driver API Reference</a> &raquo; <a class="el" href="group__group__can__driver.html">CAN</a></div></div></div></div>
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">CAN data structures</h2></td></tr>
+<tr class="memitem:ga_can_tx_frame_t" id="r_ga_can_tx_frame_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_tx_frame_t">can_tx_frame_t</a></td></tr>
+<tr class="memitem:ga_can_tx_schedule_time_t" id="r_ga_can_tx_schedule_time_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_tx_schedule_time_t">can_tx_schedule_time_t</a></td></tr>
+<tr class="memitem:ga_can_rx_classic_header_t" id="r_ga_can_rx_classic_header_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_classic_header_t">can_rx_classic_header_t</a></td></tr>
+<tr class="memitem:ga_can_rx_fd_header_t" id="r_ga_can_rx_fd_header_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_fd_header_t">can_rx_fd_header_t</a></td></tr>
+<tr class="memitem:ga_can_rx_frame_t" id="r_ga_can_rx_frame_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_frame_t">can_rx_frame_t</a></td></tr>
+<tr class="memitem:ga_can_rx_filter_t" id="r_ga_can_rx_filter_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_filter_t">can_rx_filter_t</a></td></tr>
+<tr class="memitem:ga_can_hw_config_t" id="r_ga_can_hw_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_hw_config_t">can_hw_config_t</a></td></tr>
+<tr class="memitem:ga_can_config_t" id="r_ga_can_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_config_t">can_config_t</a></td></tr>
+<tr class="memitem:ga_can_tx_handler_t" id="r_ga_can_tx_handler_t"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_tx_handler_t">can_tx_handler_t</a>) (void *user_data, <a class="el" href="group__group__can__enums.html#ga_can_transfer_status_en">can_transfer_status_en</a> status)</td></tr>
+<tr class="memitem:ga_can_rx_handler_t" id="r_ga_can_rx_handler_t"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_handler_t">can_rx_handler_t</a>) (void *user_data, const <a class="el" href="#ga_can_rx_frame_t">can_rx_frame_t</a> *frame)</td></tr>
+<tr class="memitem:ga_can_timestamp_handler_t" id="r_ga_can_timestamp_handler_t"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_timestamp_handler_t">can_timestamp_handler_t</a>) (void *user_data, uint32_t timestamp_low, uint32_t timestamp_high)</td></tr>
+</table>
+<a id="ga_can_tx_frame_t" name="ga_can_tx_frame_t"></a><h2 class="memtitle">can_tx_frame_t</h2><div class="memitem"><div class="memdoc"><p>Transmit frame descriptor including header and payload fields.</p></div></div>
+<a id="ga_can_tx_schedule_time_t" name="ga_can_tx_schedule_time_t"></a><h2 class="memtitle">can_tx_schedule_time_t</h2><div class="memitem"><div class="memdoc"><p>64-bit timestamp container for scheduled transmission.</p></div></div>
+<a id="ga_can_rx_classic_header_t" name="ga_can_rx_classic_header_t"></a><h2 class="memtitle">can_rx_classic_header_t</h2><div class="memitem"><div class="memdoc"><p>Classical CAN RX descriptor header view.</p></div></div>
+<a id="ga_can_rx_fd_header_t" name="ga_can_rx_fd_header_t"></a><h2 class="memtitle">can_rx_fd_header_t</h2><div class="memitem"><div class="memdoc"><p>CAN FD RX descriptor header view.</p></div></div>
+<a id="ga_can_rx_frame_t" name="ga_can_rx_frame_t"></a><h2 class="memtitle">can_rx_frame_t</h2><div class="memitem"><div class="memdoc"><p>Receive frame container returned to RX callbacks.</p></div></div>
+<a id="ga_can_rx_filter_t" name="ga_can_rx_filter_t"></a><h2 class="memtitle">can_rx_filter_t</h2><div class="memitem"><div class="memdoc"><p>RX filter structure containing mask, id, and flags.</p></div></div>
+<a id="ga_can_hw_config_t" name="ga_can_hw_config_t"></a><h2 class="memtitle">can_hw_config_t</h2><div class="memitem"><div class="memdoc"><p>Hardware-specific runtime options (watchdog, retransmissions, mode).</p></div></div>
+<a id="ga_can_config_t" name="ga_can_config_t"></a><h2 class="memtitle">can_config_t</h2><div class="memitem"><div class="memdoc"><p>Top-level runtime CAN controller configuration.</p></div></div>
+<a id="ga_can_tx_handler_t" name="ga_can_tx_handler_t"></a><h2 class="memtitle">can_tx_handler_t</h2><div class="memitem"><div class="memdoc"><p>TX completion callback invoked from ISR context.</p></div></div>
+<a id="ga_can_rx_handler_t" name="ga_can_rx_handler_t"></a><h2 class="memtitle">can_rx_handler_t</h2><div class="memitem"><div class="memdoc"><p>RX callback invoked for matching subscribed filters.</p></div></div>
+<a id="ga_can_timestamp_handler_t" name="ga_can_timestamp_handler_t"></a><h2 class="memtitle">can_timestamp_handler_t</h2><div class="memitem"><div class="memdoc"><p>Timestamp sample callback invoked from ISR context.</p></div></div>
+</div></div></div>
+<div id="nav-path" class="navpath"><ul><li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li></ul></div>
+</body>
+</html>

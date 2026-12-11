@@ -1,0 +1,43 @@
+config MODULE_EMMC_ENABLED
+    bool "MODULE_EMMC_ENABLED"
+    default n
+    help
+        This config enables the emmc driver
+
+config USE_ROM_EMMC_DRIVER
+    bool "USE_ROM_EMMC_DRIVER"
+    default y
+    depends on MODULE_EMMC_ENABLED
+    depends on ROM_RAM_IFC_ENABLED
+    help
+        This config enables the ROM EMMC driver
+
+config SET_EMMC_MODE
+    bool "SET_EMMC_MODE"
+    default y
+    depends on MODULE_EMMC_ENABLED
+    help
+        This enables to set emmc mode
+
+choice
+    prompt "Select eMMC Mode"
+    default EMMC_MODE_HS200_OPT
+    depends on SET_EMMC_MODE
+
+config EMMC_MODE_LEGACY_OPT
+    bool "Legacy Mode"
+    select EMMC_MODE_LEGACY
+
+config EMMC_MODE_HSSDR_OPT
+    bool "High-Speed SDR"
+    select EMMC_MODE_HSSDR
+
+config EMMC_MODE_HS200_OPT
+    bool "HS200"
+    select EMMC_MODE_HS200
+
+config EMMC_MODE_HS400_OPT
+    bool "HS400"
+    select EMMC_MODE_HS400
+
+endchoice

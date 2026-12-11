@@ -1,0 +1,5 @@
+config MODULE_IRQ_ENABLED
+    bool "MODULE_IRQ_ENABLED"
+    default y
+    help
+        This config Includes the IRQ driver

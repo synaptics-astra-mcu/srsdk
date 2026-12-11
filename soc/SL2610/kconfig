@@ -1,0 +1,24 @@
+if PROJECT = "sl2610" || PROJECT = "SL2610"
+
+config SOC_SL2610
+    bool
+    default y
+    select ENABLE_ARCH_ARM
+
+rsource "./*/kconfig"
+
+if BUILD_TYPE = "bootloader"
+config BOOTLOADER_CORE_CM52
+    bool
+    default y
+    select ENABLE_ARCH_ARM
+    select SYNA_ARM_CMSE_ENABLED
+    select SYNA_CPU_HAS_SP_FPU
+    select SYNA_MVE_FP_MVE
+    select BYTE_ORDER_LITTLE
+    select SYNA_CPU_HAS_DSP
+    select TZ
+    select SECURE
+endif
+
+endif

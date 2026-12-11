@@ -1,0 +1,5 @@
+config MODULE_SPWM_ENABLED
+    bool "MODULE_SPWM_ENABLED"
+    default n
+    help
+        Enable the SPWM driver

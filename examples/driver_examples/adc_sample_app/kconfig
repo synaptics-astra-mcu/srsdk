@@ -1,0 +1,99 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_ADC_SAMPLE_APP
+    bool "ADC_SAMPLE_APP"
+    help
+        This option selects ADC_SAMPLE_APP
+
+if APP_ADC_SAMPLE_APP
+
+# ADC Test Channel Selection
+choice APP_ADC_TEST_CHANNEL
+    prompt "ADC Test Channel"
+    default APP_ADC_CHANNEL_0
+
+config APP_ADC_CHANNEL_0
+    bool "ADC_CHANNEL_0"
+    help
+        Use ADC input channel 0 as the primary polling test channel.
+
+config APP_ADC_CHANNEL_1
+    bool "ADC_CHANNEL_1"
+    help
+        Use ADC input channel 1 as the primary polling test channel.
+
+config APP_ADC_CHANNEL_2
+    bool "ADC_CHANNEL_2"
+    help
+        Use ADC input channel 2 as the primary polling test channel.
+
+endchoice
+
+config APP_ADC_CHANNEL_NUM
+    int
+    default 0 if APP_ADC_CHANNEL_0
+    default 1 if APP_ADC_CHANNEL_1
+    default 2 if APP_ADC_CHANNEL_2
+
+# Test scenario selection
+config APP_ADC_TEST_POLLING
+    bool "Enable polling mode test"
+    default y
+    help
+        Run the single-shot polling conversion test.
+
+config APP_ADC_TEST_INTERRUPT
+    bool "Enable interrupt-driven test"
+    default y
+    help
+        Run the single-shot interrupt-driven conversion test.
+
+config APP_ADC_TEST_CONTINUOUS
+    bool "Enable continuous mode test"
+    default y
+    help
+        Run the continuous conversion test (N samples collected via interrupt).
+
+config APP_ADC_CONTINUOUS_SAMPLE_COUNT
+    int "Number of continuous mode samples"
+    default 8
+    depends on APP_ADC_TEST_CONTINUOUS
+    help
+        Number of samples to collect in continuous mode before stopping.
+
+config APP_ADC_TEST_WINDOW
+    bool "Enable window comparison mode test"
+    default y
+    help
+        Run the window comparison test with upper/lower limit interrupts.
+
+config APP_ADC_WINDOW_ULIMIT
+    hex "Window upper limit (12-bit)"
+    default 0xC00
+    depends on APP_ADC_TEST_WINDOW
+    help
+        Upper threshold for window comparison mode (0x000–0xFFF).
+        An interrupt fires when the result exceeds this value.
+
+config APP_ADC_WINDOW_LLIMIT
+    hex "Window lower limit (12-bit)"
+    default 0x400
+    depends on APP_ADC_TEST_WINDOW
+    help
+        Lower threshold for window comparison mode (0x000–0xFFF).
+        An interrupt fires when the result falls below this value.
+
+config APP_ADC_TEST_BIST
+    bool "Enable BIST test"
+    default y
+    help
+        Run the SAR ADC Built-In Self-Test (BIST).
+
+endif # APP_ADC_SAMPLE_APP
+
+endmenu

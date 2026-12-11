@@ -1,0 +1,5 @@
+config MODULE_I3C_ENABLED
+    bool "MODULE_I3C_ENABLED"
+    default n
+    help
+        Enable I3C driver

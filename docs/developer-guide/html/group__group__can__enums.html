@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astra MCU SDK Peripheral Driver Library: Enumerated Types</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><div id="titlearea"><table cellspacing="0" cellpadding="0"><tbody><tr id="projectrow"><td id="projectlogo"><img alt="Logo" src="syna_logo.png"/></td><td id="projectalign"><div id="projectname">Astra MCU SDK Peripheral Driver Library</div></td></tr></tbody></table></div></div>
+<div id="container"><div id="doc-content">
+<div class="header"><div class="headertitle"><div class="title">Enumerated Types <div class="ingroups"><a class="el" href="group__peripherals.html">Peripherals</a> &raquo; <a class="el" href="group__api__ref.html">Driver API Reference</a> &raquo; <a class="el" href="group__group__can__driver.html">CAN</a></div></div></div></div>
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">CAN enums</h2></td></tr>
+<tr class="memitem:ga_can_instance_en" id="r_ga_can_instance_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_instance_en">can_instance_en</a> { CAN0 = 0, CAN_COUNT }</td></tr>
+<tr class="memitem:ga_can_status_en" id="r_ga_can_status_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_status_en">can_status_en</a></td></tr>
+<tr class="memitem:ga_can_transfer_status_en" id="r_ga_can_transfer_status_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_transfer_status_en">can_transfer_status_en</a></td></tr>
+<tr class="memitem:ga_can_frame_format_en" id="r_ga_can_frame_format_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_frame_format_en">can_frame_format_en</a></td></tr>
+<tr class="memitem:ga_can_rx_frame_type_en" id="r_ga_can_rx_frame_type_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rx_frame_type_en">can_rx_frame_type_en</a></td></tr>
+<tr class="memitem:ga_can_id_type_en" id="r_ga_can_id_type_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_id_type_en">can_id_type_en</a></td></tr>
+<tr class="memitem:ga_can_rtr_type_en" id="r_ga_can_rtr_type_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_rtr_type_en">can_rtr_type_en</a></td></tr>
+<tr class="memitem:ga_can_operating_mode_en" id="r_ga_can_operating_mode_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_operating_mode_en">can_operating_mode_en</a></td></tr>
+<tr class="memitem:ga_can_bus_state_en" id="r_ga_can_bus_state_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_bus_state_en">can_bus_state_en</a></td></tr>
+<tr class="memitem:ga_can_interrupt_en" id="r_ga_can_interrupt_en"><td class="memItemLeft">enum&#160;</td><td class="memItemRight"><a class="el" href="#ga_can_interrupt_en">can_interrupt_en</a></td></tr>
+</table>
+<a id="ga_can_instance_en" name="ga_can_instance_en"></a><h2 class="memtitle">can_instance_en</h2>
+<div class="memitem"><div class="memdoc"><p>CAN controller instance identifier enumeration.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname">CAN0&#160;</td><td class="fielddoc"><p>CAN instance 0.</p></td></tr>
+<tr><td class="fieldname">CAN_COUNT&#160;</td><td class="fielddoc"><p>Total number of CAN instances.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_can_status_en" name="ga_can_status_en"></a><h2 class="memtitle">can_status_en</h2>
+<div class="memitem"><div class="memdoc"><p>CAN API status codes.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_OK" name="gga_can_status_en_CAN_OK"></a>CAN_OK&#160;</td><td class="fielddoc"><p>Operation succeeded.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR" name="gga_can_status_en_CAN_ERROR"></a>CAN_ERROR&#160;</td><td class="fielddoc"><p>Internal or unspecified driver error.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_PARAMETER" name="gga_can_status_en_CAN_ERROR_PARAMETER"></a>CAN_ERROR_PARAMETER&#160;</td><td class="fielddoc"><p>Invalid parameter.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_BUSY" name="gga_can_status_en_CAN_ERROR_BUSY"></a>CAN_ERROR_BUSY&#160;</td><td class="fielddoc"><p>Driver busy.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_TIMEOUT" name="gga_can_status_en_CAN_ERROR_TIMEOUT"></a>CAN_ERROR_TIMEOUT&#160;</td><td class="fielddoc"><p>Operation timeout.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_UNSUPPORTED" name="gga_can_status_en_CAN_ERROR_UNSUPPORTED"></a>CAN_ERROR_UNSUPPORTED&#160;</td><td class="fielddoc"><p>Unsupported operation.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_NOT_INITIALIZED" name="gga_can_status_en_CAN_ERROR_NOT_INITIALIZED"></a>CAN_ERROR_NOT_INITIALIZED&#160;</td><td class="fielddoc"><p>Instance not initialized/configured.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_NOT_RUNNING" name="gga_can_status_en_CAN_ERROR_NOT_RUNNING"></a>CAN_ERROR_NOT_RUNNING&#160;</td><td class="fielddoc"><p>Controller not running.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_NO_RESOURCE" name="gga_can_status_en_CAN_ERROR_NO_RESOURCE"></a>CAN_ERROR_NO_RESOURCE&#160;</td><td class="fielddoc"><p>No resource available.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_TX_FAILED" name="gga_can_status_en_CAN_ERROR_TX_FAILED"></a>CAN_ERROR_TX_FAILED&#160;</td><td class="fielddoc"><p>TX failed.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_RX_FAILED" name="gga_can_status_en_CAN_ERROR_RX_FAILED"></a>CAN_ERROR_RX_FAILED&#160;</td><td class="fielddoc"><p>RX failed.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_DMA_FAILED" name="gga_can_status_en_CAN_ERROR_DMA_FAILED"></a>CAN_ERROR_DMA_FAILED&#160;</td><td class="fielddoc"><p>DMA failed.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_BUS_OFF" name="gga_can_status_en_CAN_ERROR_BUS_OFF"></a>CAN_ERROR_BUS_OFF&#160;</td><td class="fielddoc"><p>Bus-off state.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_status_en_CAN_ERROR_ECC" name="gga_can_status_en_CAN_ERROR_ECC"></a>CAN_ERROR_ECC&#160;</td><td class="fielddoc"><p>ECC/parity error.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_can_transfer_status_en" name="ga_can_transfer_status_en"></a><h2 class="memtitle">can_transfer_status_en</h2><div class="memitem"><div class="memdoc"><p>Transfer completion status codes for callback reporting.</p></div></div>
+<a id="ga_can_frame_format_en" name="ga_can_frame_format_en"></a><h2 class="memtitle">can_frame_format_en</h2><div class="memitem"><div class="memdoc"><p>Classical CAN or CAN FD frame format selector.</p></div></div>
+<a id="ga_can_rx_frame_type_en" name="ga_can_rx_frame_type_en"></a><h2 class="memtitle">can_rx_frame_type_en</h2><div class="memitem"><div class="memdoc"><p>Raw hardware frame-type encoding in RX descriptors.</p></div></div>
+<a id="ga_can_id_type_en" name="ga_can_id_type_en"></a><h2 class="memtitle">can_id_type_en</h2>
+<div class="memitem"><div class="memdoc"><p>Standard (11-bit) or extended (29-bit) identifier type.</p>
+<table class="fieldtable"><tr><th colspan="2">Enumerator</th></tr>
+<tr><td class="fieldname"><a id="gga_can_id_type_en_CAN_ID_STANDARD" name="gga_can_id_type_en_CAN_ID_STANDARD"></a>CAN_ID_STANDARD&#160;</td><td class="fielddoc"><p>11-bit standard identifier.</p></td></tr>
+<tr><td class="fieldname"><a id="gga_can_id_type_en_CAN_ID_EXTENDED" name="gga_can_id_type_en_CAN_ID_EXTENDED"></a>CAN_ID_EXTENDED&#160;</td><td class="fielddoc"><p>29-bit extended identifier.</p></td></tr>
+</table>
+</div></div>
+<a id="ga_can_rtr_type_en" name="ga_can_rtr_type_en"></a><h2 class="memtitle">can_rtr_type_en</h2><div class="memitem"><div class="memdoc"><p>Data frame or remote frame selector.</p></div></div>
+<a id="ga_can_operating_mode_en" name="ga_can_operating_mode_en"></a><h2 class="memtitle">can_operating_mode_en</h2><div class="memitem"><div class="memdoc"><p>Controller operating mode.</p></div></div>
+<a id="ga_can_bus_state_en" name="ga_can_bus_state_en"></a><h2 class="memtitle">can_bus_state_en</h2><div class="memitem"><div class="memdoc"><p>CAN bus error state classification.</p></div></div>
+<a id="ga_can_interrupt_en" name="ga_can_interrupt_en"></a><h2 class="memtitle">can_interrupt_en</h2><div class="memitem"><div class="memdoc"><p>Interrupt mask bits used by CAN interrupt control APIs.</p></div></div>
+</div></div></div>
+<div id="nav-path" class="navpath"><ul><li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li></ul></div>
+</body>
+</html>

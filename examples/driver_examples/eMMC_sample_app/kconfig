@@ -1,0 +1,22 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_EMMC_SAMPLE_APP_ENABLED
+    bool "EMMC_SAMPLE_APP_ENABLED"
+    help
+        Enable the eMMC Sample Application and its related configurations.
+
+if APP_EMMC_SAMPLE_APP_ENABLED
+
+config APP_BUF_LENGTH
+    int "BUF_LENGTH"
+    default 1048576
+    help
+        set the BUF_LENGTH by default it is 512
+
+endif
+
+endmenu

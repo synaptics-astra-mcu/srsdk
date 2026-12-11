@@ -1,0 +1,451 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_FID_HGD_ENABLED
+    bool "UC_FID_HGD_ENABLED"
+    select MODULE_NPU_ENABLED
+    select INFRA_IMAGE_PROCESSING_ENABLED
+    help
+        This config enables the Face Identification + Hand Gesture Detection usecase.
+        The UC_FID_HGD sample application performs face detection, face ID and hand
+        gesture detection on live camera frames.
+
+if APP_UC_FID_HGD_ENABLED
+
+# FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+    hex
+    default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+    hex
+    default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+    hex
+    default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+    hex
+    default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+    hex
+    default 0x98
+
+config APP_INFER_FLASH_MODEL_C_OFFSET
+    hex
+    default 0x24
+
+config APP_INFER_NVM_C_OFFSET_IN_FLASH
+    hex
+    default 0x9C
+
+# INFERENCE CONFIGURATION
+
+config APP_ONE_INPUT_INDEX
+    int
+    default 0
+
+config APP_MAX_TENSORS
+    int
+    default 10
+
+menu "Model Configurations"
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 1280 if HD_MODEL
+    default 640 if VGA_MODEL
+    default 1280
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 704 if HD_MODEL
+    default 352 if VGA_MODEL
+    default 704
+
+config APP_CAPTURE_FRAME_WIDTH
+    int "CAPTURE_FRAME_WIDTH"
+    default 1296 if HD_MODEL
+    default 648 if VGA_MODEL
+    default 1296
+
+config APP_KPT_MODEL_INPUT_WIDTH
+    int "KPT_MODEL_INPUT_WIDTH"
+    default 56
+
+config APP_KPT_MODEL_INPUT_HEIGHT
+    int "KPT_MODEL_INPUT_HEIGHT"
+    default 56
+
+config APP_EMB_MODEL_INPUT_WIDTH
+    int "EMB_MODEL_INPUT_WIDTH"
+    default 112
+
+config APP_EMB_MODEL_INPUT_HEIGHT
+    int "EMB_MODEL_INPUT_HEIGHT"
+    default 112
+
+config APP_SECOND_MODEL_INPUT_WIDTH
+    int "SECOND_MODEL_INPUT_WIDTH"
+    default 320
+
+config APP_SECOND_MODEL_INPUT_HEIGHT
+    int "SECOND_MODEL_INPUT_HEIGHT"
+    default 320
+
+endmenu
+
+menu "Timing And Queue Configuration"
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+    help
+        Timeout in milliseconds to wait for response ready.
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+endmenu
+
+menu "USB And Camera Configuration"
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1
+
+config APP_USB_CDC_PORT0
+    int "USB_CDC_PORT0"
+    default 0
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+endmenu
+
+menu "Threshold Values"
+
+config APP_IOU_THRESHOLD
+    string "IOU_THRESHOLD"
+    default "0.4"
+    help
+        type double
+
+config APP_CONF_THRESHOLD
+    string "CONF_THRESHOLD"
+    default "0.25"
+    help
+        type double
+
+config APP_MOVE_FACTOR
+    string "MOVE_FACTOR"
+    default "3.0"
+    help
+        type double
+
+config APP_ABS_DIFF_THRESHOLD
+    int "ABS_DIFF_THRESHOLD"
+    default 0
+
+config APP_ENROLL_COS_THRESHOLD
+    string "ENROLL_COS_THRESHOLD"
+    default "0.3"
+    help
+        type double
+
+config APP_DETECT_MIN_COS_THRESHOLD
+    string "DETECT_MIN_COS_THRESHOLD"
+    default "0.6953125"
+    help
+        type double
+
+config APP_ENROL_MIN_COS_THRESHOLD
+    string "ENROL_MIN_COS_THRESHOLD"
+    default "0.5"
+    help
+        type double
+
+config APP_EMBEDDING_UPDATE_BETA
+    string "EMBEDDING_UPDATE_BETA"
+    default "0.05"
+    help
+        type double
+
+config APP_MIN_BOX_SIZE_THRESHOLD
+    string "MIN_BOX_SIZE_THRESHOLD"
+    default "0.048"
+    help
+        type double
+
+config APP_MIN_ENROLL_SIZE
+    string "MIN_ENROLL_SIZE"
+    default "0.02"
+    help
+        type double
+
+config APP_MAE_THRESHOLD
+    string "MAE_THRESHOLD"
+    default "2.0"
+    help
+        type double
+
+config APP_SIDE_RATIO_THRESHOLD
+    string "SIDE_RATIO_THRESHOLD"
+    default "0.6"
+    help
+        type double
+
+config APP_TEMPLATE_UPDATE_THRESHOLD
+    string "TEMPLATE_UPDATE_THRESHOLD"
+    default "0.6"
+    help
+        type double
+
+config APP_FACE_BORDER_THRESHOLD
+    string "FACE_BORDER_THRESHOLD"
+    default "0.01"
+    help
+        type double
+
+config APP_SATURATION_THRESHOLD
+    string "SATURATION_THRESHOLD"
+    default "0.2"
+    help
+        type double
+
+config APP_COS_SIM_NORM_EPSILON
+    string "COS_SIM_NORM_EPSILON"
+    default "0.0001"
+    help
+        type double
+
+endmenu
+
+menu "Tracking And Queue Configuration"
+
+config APP_MATCH_COUNT_THRESHOLD
+    int "MATCH_COUNT_THRESHOLD"
+    default 8
+
+config APP_INITIAL_TIMEOUT_FRAMES
+    int "INITIAL_TIMEOUT_FRAMES"
+    default 25
+
+config APP_MAX_MISSING_FRAMES
+    int "MAX_MISSING_FRAMES"
+    default 5
+
+config APP_TRACKED_SIZE
+    int "TRACKED_SIZE"
+    default 320
+
+config APP_HGD_MIN_FRAMES_NO_HANDS
+    int "HGD_MIN_FRAMES_NO_HANDS"
+    default 3
+
+config APP_HGD_MAX_FRAMES_NO_HANDS
+    int "HGD_MAX_FRAMES_NO_HANDS"
+    default 50
+
+config APP_HGD_TO_FACE_ID_FRAME_THRESHOLD
+    int "HGD_TO_FACE_ID_FRAME_THRESHOLD"
+    default 3
+
+endmenu
+
+menu "Bounding Box And Face Limits"
+
+config APP_BBOX_MAX_DETECTIONS
+    int "BBOX_MAX_DETECTIONS"
+    default 128
+
+config APP_MAX_SORTED_BOXES
+    int "MAX_SORTED_BOXES"
+    default 50
+
+config APP_MAX_FACE_COUNT
+    int "MAX_FACE_COUNT"
+    default 1
+
+config APP_MAX_FACES_FOR_VERIFICATION
+    int "MAX_FACES_FOR_VERIFICATION"
+    default 5
+
+config APP_DEFAULT_NO_FACES_FOR_VERIFICATION
+    int "DEFAULT_NO_FACES_FOR_VERIFICATION"
+    default 3
+
+config APP_MAX_SIZE
+    int "MAX_SIZE"
+    default 6
+
+endmenu
+
+menu "Face Embeddings And Keypoints"
+
+config APP_TOTAL_EMBEDDINGS_COUNT
+    int "TOTAL_EMBEDDINGS_COUNT"
+    default 256
+
+config APP_NUMBER_OF_TEMPLATES
+    int "NUMBER_OF_TEMPLATES"
+    default 3
+
+config APP_FACE_NAME_MAX
+    int "FACE_NAME_MAX"
+    default 32
+
+config APP_MAX_NUM_OF_KEYPOINTS
+    int "MAX_NUM_OF_KEYPOINTS"
+    default 136
+
+config APP_MAX_KEYPOINT_PAIRS
+    int "MAX_KEYPOINT_PAIRS"
+    default 68
+
+config APP_KPT_AVG_COUNT
+    int "KPT_AVG_COUNT"
+    default 5
+
+config APP_FACE_CROP_START_Y
+    int "FACE_CROP_START_Y"
+    default 28
+
+config APP_FACE_CROP_END_Y
+    int "FACE_CROP_END_Y"
+    default 84
+
+endmenu
+
+menu "Image And Metadata"
+
+config APP_PIXEL_MIN_CLIP_VALUE
+    int "PIXEL_MIN_CLIP_VALUE"
+    default 1
+
+config APP_PIXEL_MAX_CLIP_VALUE
+    int "PIXEL_MAX_CLIP_VALUE"
+    default 254
+
+config APP_MAX_CLASSES
+    int "MAX_CLASSES"
+    default 10
+
+config APP_BLANK_IMAGE_SIZE
+    int "BLANK_IMAGE_SIZE"
+    default 4
+
+config APP_METADATA_SIZE
+    int "METADATA_SIZE"
+    default 150
+
+config APP_KPT_METADATA_SIZE
+    int "KPT_METADATA_SIZE"
+    default 20
+
+config APP_META_DATA_LENGTH
+    int "META_DATA_LENGTH"
+    default 160
+
+config APP_MAX_CLASS_NAME_LENGTH
+    int "MAX_CLASS_NAME_LENGTH"
+    default 50
+
+config APP_IMAGE_ZERO_POINT
+    int "IMAGE_ZERO_POINT"
+    default 128
+
+config APP_INTER_BITS
+    int "INTER_BITS"
+    default 10
+
+endmenu
+
+menu "Flash Configuration"
+
+config APP_START_ADDRESS
+    hex "START_ADDRESS"
+    default 0x9DC000
+
+config APP_END_ADDRESS
+    hex "END_ADDRESS"
+    default 0xAD5000
+
+endmenu
+
+menu "SVD Configuration"
+
+config APP_MAX_ITER
+    int "MAX_ITER"
+    default 2
+
+config APP_TOLERANCE
+    string "TOLERANCE"
+    default "1e-10"
+    help
+        type double
+
+endmenu
+
+menu "Visualization Modes"
+
+config APP_SMART_TV_MODE
+    int "SMART_TV_MODE"
+    default 0
+
+config APP_HIGH_RESOLUTION_MODE
+    int "HIGH_RESOLUTION_MODE"
+    default 1
+
+config APP_LOW_RESOLUTION_MODE
+    int "LOW_RESOLUTION_MODE"
+    default 2
+
+config APP_TEXT_MODE
+    int "TEXT_MODE"
+    default 4
+
+endmenu
+
+menu "Frame IDs"
+
+config APP_FRAME_ID_SMART_TV_CONTROL_MODE
+    int "FRAME_ID_SMART_TV_CONTROL_MODE"
+    default -1
+
+config APP_FRAME_ID_TEXT_ONLY_MODE
+    int "FRAME_ID_TEXT_ONLY_MODE"
+    default -2
+
+config APP_FRAME_ID_320_MODE
+    int "FRAME_ID_320_MODE"
+    default -3
+
+endmenu
+
+menu "Command Buffers"
+
+config APP_CMD_BUFFER_MAX_LIMIT
+    int "CMD_BUFFER_MAX_LIMIT"
+    default 50
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    depends on APP_UC_FID_HGD_ENABLED
+    help
+        Automatically start the Face ID + HGD usecase during system boot.
+
+endif
+
+endmenu # Application Configuration

@@ -1,0 +1,56 @@
+config MODULE_XSPI_FLASH_ENABLED
+    bool "MODULE_XSPI_FLASH_ENABLED"
+    default n
+    depends on MODULE_XSPI_ENABLED
+    help
+        This config enables the XSPI driver
+
+config MODULE_FLASH_AUX_ENABLED
+    bool "MODULE_FLASH_AUX_ENABLED"
+    default n
+    depends on MODULE_XSPI_FLASH_ENABLED
+    help
+        This config enables the Flash AUX module
+
+config MODULE_FLASH_ATTRIB_DB_ENABLED
+    bool "MODULE_FLASH_ATTRIB_DB_ENABLED"
+    default y
+    depends on MODULE_XSPI_FLASH_ENABLED && SOC_SR110
+    help
+        Rewrites the flash attribute block with FAST settings from the
+        JEDEC-ID database when the programmed block is configured as SLOW
+        Includes 67 MHz quad-read settings for GD25LE128 and W25Q128JW.
+        Flash devices not in the database retain their programmed attributes.
+
+config SERVICE_FW_UPDATE_ENABLED
+    bool "SERVICE_FW_UPDATE_ENABLED"
+    default n
+    depends on MODULE_XSPI_FLASH_ENABLED
+    help
+        This config enables the FW Update module
+
+choice
+    prompt "Flash Type Selection"
+    depends on MODULE_XSPI_FLASH_ENABLED
+    default MODULE_FLASH_TYPE_GD25LE128
+
+config MODULE_FLASH_TYPE_ISSI25WX256
+    bool "ISSI25WX256"
+    help
+        Select the Flash Type ISSI25WX256
+
+config MODULE_FLASH_TYPE_W25Q128JW
+    bool "W25Q128JW"
+    help
+        Select the Flash Type W25Q128JW
+
+config MODULE_FLASH_TYPE_GD25LE128
+    bool "GD25LE128"
+    help
+        Select the Flash Type GD25LE128
+
+config MODULE_FLASH_TYPE_F35UQB002G
+    bool "F35UQB002G"
+    help
+        Select the Flash Type F35UQB002G
+endchoice

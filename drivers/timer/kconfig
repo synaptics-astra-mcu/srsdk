@@ -1,0 +1,18 @@
+config MODULE_TIMER_ENABLED
+    bool "MODULE_TIMER_ENABLED"
+    default n
+    select SERVICE_TIMER_ENABLED
+    help
+        This config enables the Timers driver
+
+config MODULE_USE_SLOWCLK_TIMER_AS_SYSTICK
+    bool "MODULE_USE_SLOWCLK_TIMER_AS_SYSTICK"
+    default n
+    help
+        This config enables the Slowclock Timer module
+
+config MODULE_DEBUG_SLOWCLK_TIMER
+    bool "MODULE_DEBUG_SLOWCLK_TIMER"
+    default n
+    help
+        This config enables the Debug Slowclock Timer module

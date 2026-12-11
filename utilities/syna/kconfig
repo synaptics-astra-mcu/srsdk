@@ -1,0 +1,12 @@
+config SERVICE_SYNA_ENABLED
+    bool "SERVICE_SYNA_ENABLED"
+    default n
+    help
+        This config enables the syna fw services module
+
+config SYNA_APPLICATION_TASK_CREATE
+    bool "SYNA_APPLICATION_TASK_CREATE"
+    depends on SERVICE_SYNA_ENABLED
+    default n
+    help
+        This config create all application tasks

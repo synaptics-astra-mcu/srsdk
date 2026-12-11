@@ -1,0 +1,33 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_SAMPLE_DEMO_APP_ENABLED
+    bool "SAMPLE_DEMO_APP_ENABLED"
+    help
+        This option selects Sample_Demo_Application
+
+if APP_SAMPLE_DEMO_APP_ENABLED
+
+menu "Idle Task Demo Configuration"
+
+config APP_IDLE_TASK_DEMO1_DELAY_MS
+    int "IDLE_TASK_DEMO1_DELAY_MS"
+    default 500
+    help
+        Delay in milliseconds for Idle Task Demo1.
+
+config APP_IDLE_TASK_DEMO2_DELAY_MS
+    int "IDLE_TASK_DEMO2_DELAY_MS"
+    default 1000
+    help
+        Delay in milliseconds for Idle Task Demo2.
+
+endmenu
+
+endif
+
+endmenu # Application Configuration

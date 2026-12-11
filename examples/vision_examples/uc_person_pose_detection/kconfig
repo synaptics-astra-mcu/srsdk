@@ -1,0 +1,185 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_PERSON_POSE_DETECTION_ENABLED
+    bool "UC_PERSON_POSE_DETECTION_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Person Pose Detection usecase. The UC_PERSON_POSE_DETECTION
+        sample application is used for real-time human pose estimation within the camera's
+        field of view. This application detects persons in the frame and provides keypoints
+        corresponding to major joints of the human body. For each detected individual, it
+        outputs 17 keypoints that represent anatomical landmarks such as the head, shoulders,
+        elbows, wrists, hips, knees, and ankles. These keypoints can be connected to form a
+        skeletal representation, effectively capturing the pose of the person. In addition to
+        the keypoints, the application also provides the bounding box coordinates for each detected
+        person. The application supports pose detection for multiple persons simultaneously within
+        a single frame.
+
+if APP_UC_PERSON_POSE_DETECTION_ENABLED
+
+menu "Person Pose Detection Model Configurations"
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 480 if WQVGA_MODEL
+    default 640 if VGA_MODEL
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 256 if WQVGA_MODEL
+    default 480 if VGA_MODEL
+
+config APP_CAPTURE_FRAME_WIDTH
+    int "CAPTURE_FRAME_WIDTH"
+    default 648 if VGA_MODEL
+
+endmenu
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+menu "Timing and Queue Configuration"
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+    help
+        Timeout in milliseconds to wait for response ready.
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+config APP_USB_CONNECT_TIMEOUT
+    int "USB_CONNECT_TIMEOUT"
+    depends on APP_UC_AUTO_RUN
+    default 10000
+
+endmenu
+
+menu "Threshold Values"
+
+config APP_SIOU_THRESH
+    string "SIOU_THRESH"
+    default "0.3"
+    help
+        type double
+
+config APP_SCONF_THRESH
+    string "SCONF_THRESH"
+    default "0.25"
+    help
+        type double
+
+endmenu
+
+menu "USB and Camera Configuration"
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+endmenu
+
+menu "Bounding Box Configuration"
+
+config APP_BB_Y_SHIFT
+    int "BB_Y_SHIFT"
+    default 105
+    help
+        Vertical shift applied to bounding box coordinates.
+
+config APP_MAX_NUM_OF_BOXES
+    int "MAX_NUM_OF_BOXES"
+    default 215
+
+config APP_MAX_NUM_OF_DETECTIONS
+    int "MAX_NUM_OF_DETECTIONS"
+    default 200
+
+config APP_BBOX_MAX_DETECTIONS
+    int "BBOX_MAX_DETECTIONS"
+    default 60  if WQVGA_MODEL
+    default 128 if VGA_MODEL
+    help
+        Model-dependent maximum bounding box detections.
+
+endmenu
+
+menu "Metadata and Keypoints"
+
+config APP_META_DATA_LENGTH
+    int "META_DATA_LENGTH"
+    default 70
+
+config APP_MAX_NUM_OF_KEYPOINTS
+    int "MAX_NUM_OF_KEYPOINTS"
+    default 17
+
+endmenu
+
+menu "Image Processing Configuration"
+
+config APP_IMAGE_SENSE_ENABLED
+    bool "IMAGE_SENSE_ENABLED"
+    default y
+    depends on MODULE_LP_SENSE_ENABLED && !MODULE_M4_ACTIVATED
+    help
+        Enables low-power sensing instead of full image processing.
+
+config APP_HIGH_FPS_OV02C210_IMAGE_PROC
+    bool "HIGH_FPS_OV02C210_IMAGE_PROC"
+    default y
+    depends on !APP_IMAGE_SENSE_ENABLED
+    help
+        Enables high FPS image processing when LP Sense is disabled.
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    depends on APP_UC_PERSON_POSE_DETECTION_ENABLED
+    help
+        Automatically start the person pose detection usecase
+        during system boot.
+
+endif
+
+endmenu # Application Configuration

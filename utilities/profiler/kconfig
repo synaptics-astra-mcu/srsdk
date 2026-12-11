@@ -1,0 +1,14 @@
+config INFRA_PROFILER_ENABLED
+    bool "INFRA_PROFILER_ENABLED"
+    default n
+    help
+        This config enables the Profiler module
+
+#Profiler configuration
+
+config INFRA_PROFILER_SYNA_ADAPTATION
+    bool "INFRA_PROFILER_SYNA_ADAPTATION"
+    default y
+    depends on INFRA_PROFILER_ENABLED 
+    help
+        This config enables the Syna adaption profiler module

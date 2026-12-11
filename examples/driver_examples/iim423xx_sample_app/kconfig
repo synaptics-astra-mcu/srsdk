@@ -1,0 +1,417 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_I3C_SAMPLE_APP
+    bool "IIM423xx Sample App"
+    help
+        Enable IIM423xx I3C sample application.
+
+if APP_I3C_SAMPLE_APP
+
+menu "I3C Bus And Target Configuration"
+
+config APP_I3C_TARGET_COUNT
+    int "I3C target count"
+    default 1
+
+config APP_I3C_MAX_DEVICES
+    int "Max devices on bus"
+    default 8
+
+config APP_I3C_TARGET_DYNAMIC_ADDR
+    hex "Default target dynamic address"
+    default 0x08
+
+endmenu
+
+menu "I3C Test Selection"
+
+choice APP_I3C_TEST_CASE
+    prompt "Primary test case"
+    default APP_I3C_TEST_CASE_IIM_READ_ACCEL_DATA
+
+config APP_I3C_TEST_CASE_DAA
+    bool "DAA only"
+
+config APP_I3C_TEST_CASE_IIM_READ_ACCEL_DATA
+    bool "IIM4235 accelerometer data read"
+
+config APP_I3C_TEST_CASE_IIM_READ_FIFO
+    bool "IIM4235 FIFO burst read"
+
+config APP_I3C_TEST_CASE_IIM_TILT_DETECTION
+    bool "IIM4235 tilt detection"
+
+config APP_I3C_TEST_CASE_IIM_TAP_DETECTION
+    bool "IIM4235 tap detection"
+
+config APP_I3C_TEST_CASE_IIM_WAKE_ON_MOTION
+    bool "IIM4235 wake-on-motion"
+
+endchoice
+
+config APP_I3C_RUN_IIM_READ_ACCEL_DATA
+    bool
+    default y if APP_I3C_TEST_CASE_IIM_READ_ACCEL_DATA
+
+config APP_I3C_RUN_IIM_READ_FIFO
+    bool
+    default y if APP_I3C_TEST_CASE_IIM_READ_FIFO
+
+config APP_I3C_RUN_IIM_TILT_DETECTION
+    bool
+    default y if APP_I3C_TEST_CASE_IIM_TILT_DETECTION
+
+config APP_I3C_RUN_IIM_TAP_DETECTION
+    bool
+    default y if APP_I3C_TEST_CASE_IIM_TAP_DETECTION
+
+config APP_I3C_RUN_IIM_WAKE_ON_MOTION
+    bool
+    default y if APP_I3C_TEST_CASE_IIM_WAKE_ON_MOTION
+
+endmenu
+
+menu "I3C Timing And Runtime Parameters"
+
+config APP_I3C_TEST_TIMEOUT_MS
+    int "Transfer timeout (ms)"
+    default 10000
+
+config APP_I3C_TEST_BUS_IDLE_TIME_NS
+    int "Bus idle time (ns)"
+    default 1000000
+
+config APP_I3C_TEST_BUS_AVAILABLE_TIME_NS
+    int "Bus available time (ns)"
+    default 1000
+
+config APP_I3C_TIMING_BUS_FREE_TIME_MIXED_NS
+    int "Bus free time mixed bus (ns)"
+    default 1500
+
+config APP_I3C_TIMING_BUS_FREE_TIME_PURE_NS
+    int "Bus free time pure I3C (ns)"
+    default 39
+
+endmenu
+
+menu "IIM4235 Parameters"
+
+config APP_I3C_IIM4235_REG_FIFO_COUNTH
+    hex "FIFO count high register"
+    default 0x2E
+
+config APP_I3C_IIM4235_REG_FIFO_DATA
+    hex "FIFO data register"
+    default 0x30
+
+config APP_I3C_IIM4235_REG_BANK_SEL
+    hex "Bank select register"
+    default 0x76
+
+config APP_I3C_IIM4235_BANK0_VALUE
+    hex "Bank 0 value"
+    default 0x00
+
+config APP_I3C_IIM4235_BANK1_VALUE
+    hex "Bank 1 value"
+    default 0x01
+
+config APP_I3C_IIM4235_BANK4_VALUE
+    hex "Bank 4 value"
+    default 0x04
+
+config APP_I3C_IIM4235_REG_FIFO_CONFIG
+    hex "FIFO config register"
+    default 0x16
+
+config APP_I3C_IIM4235_VAL_FIFO_CONFIG
+    hex "FIFO config value"
+    default 0x40
+
+config APP_I3C_IIM4235_REG_FIFO_MODE
+    hex "FIFO mode register"
+    default 0x5F
+
+config APP_I3C_IIM4235_VAL_FIFO_MODE
+    hex "FIFO mode value"
+    default 0x65
+
+config APP_I3C_IIM4235_REG_FIFO_WM_LSB
+    hex "FIFO watermark LSB register"
+    default 0x60
+
+config APP_I3C_IIM4235_REG_FIFO_WM_MSB
+    hex "FIFO watermark MSB register"
+    default 0x61
+
+config APP_I3C_IIM4235_REG_FIFO_CLEAR
+    hex "FIFO clear register"
+    default 0x63
+
+config APP_I3C_IIM4235_VAL_FIFO_CLEAR
+    hex "FIFO clear value"
+    default 0x08
+
+config APP_I3C_IIM4235_REG_FIFO_THS_INT1
+    hex "FIFO threshold interrupt route register"
+    default 0x65
+
+config APP_I3C_IIM4235_INT_SOURCE0_VAL
+    hex "INT_SOURCE0 value"
+    default 0x00
+
+config APP_I3C_IIM4235_INT_SOURCE8_VAL
+    hex "INT_SOURCE8 value"
+    default 0x00
+
+config APP_I3C_IIM4235_REG_IBI_ROUTE
+    hex "IBI route register"
+    default 0x4F
+
+config APP_I3C_IIM4235_REG_I3C_IBI_ENABLE
+    hex "I3C IBI enable register"
+    default 0x7C
+
+config APP_I3C_IIM4235_VAL_I3C_IBI_ENABLE
+    hex "I3C IBI enable value"
+    default 0x1D
+
+config APP_I3C_IIM4235_INTF_CONFIG0
+    hex "INTF_CONFIG0 register"
+    default 0x4C
+
+config APP_I3C_IIM4235_ACCEL_CONFIG_DELAY_MS
+    int "Accel setup delay (ms)"
+    default 1
+
+config APP_I3C_IIM4235_ACCEL_READ_SAMPLE_COUNT
+    int "Accel sample count"
+    default 20
+
+config APP_I3C_IIM4235_ACCEL_READ_PERIOD_MS
+    int "Accel read period (ms)"
+    default 100
+
+config APP_I3C_IIM4235_FIFO_BURST_WM_BYTES
+    int "FIFO burst watermark (bytes)"
+    default 128
+
+config APP_I3C_IIM4235_FIFO_BURST_READ_BYTES
+    int "FIFO burst read size (bytes)"
+    default 256
+
+config APP_I3C_IIM4235_FIFO_BURST_SAFE_CHUNK_BYTES
+    int "FIFO safe chunk size (bytes)"
+    range 1 256
+    default 16
+
+config APP_I3C_IIM4235_FIFO_BURST_ITERATIONS
+    int "FIFO burst iterations"
+    default 8
+
+config APP_I3C_IIM4235_FIFO_FILL_TIMEOUT_MS
+    int "FIFO fill timeout (ms)"
+    default 2000
+
+config APP_I3C_IIM4235_FIFO_BURST_GAP_MS
+    int "FIFO burst gap (ms)"
+    default 20
+
+config APP_I3C_IIM4235_FIFO_POLL_PERIOD_MS
+    int "FIFO poll period (ms)"
+    default 10
+
+config APP_I3C_IIM4235_FIFO_WAIT_LOG_PERIOD_MS
+    int "FIFO wait log period (ms)"
+    default 200
+
+config APP_I3C_IIM4235_INT_STATUS3
+    hex "INT_STATUS3 register"
+    default 0x38
+
+config APP_I3C_IIM4235_INT_STATUS3_TAP_DET_INT_MASK
+    hex "INT_STATUS3 TAP detect mask"
+    default 0x01
+
+config APP_I3C_IIM4235_INT_STATUS3_TILT_DET_INT_MASK
+    hex "INT_STATUS3 TILT detect mask"
+    default 0x08
+
+config APP_I3C_IIM4235_TILT_WAIT_TIME_SEL
+    hex "Tilt wait time selector"
+    default 0x01
+
+config APP_I3C_IIM4235_TILT_ENABLE_DELAY_MS
+    int "Tilt enable delay (ms)"
+    default 50
+
+config APP_I3C_IIM4235_TILT_POLL_PERIOD_MS
+    int "Tilt poll period (ms)"
+    default 100
+
+config APP_I3C_IIM4235_TILT_WAIT_LOG_PERIOD_MS
+    int "Tilt wait log period (ms)"
+    default 1000
+
+config APP_I3C_IIM4235_TILT_TIMEOUT_MS
+    int "Tilt timeout (ms)"
+    default 20000
+
+config APP_I3C_IIM4235_APEX_DATA4
+    hex "APEX_DATA4 register"
+    default 0x35
+
+config APP_I3C_IIM4235_APEX_DATA5
+    hex "APEX_DATA5 register"
+    default 0x36
+
+config APP_I3C_IIM4235_APEX_DATA4_TAP_NUM_MASK
+    hex "APEX_DATA4 tap count mask"
+    default 0x18
+
+config APP_I3C_IIM4235_APEX_DATA4_TAP_NUM_SHIFT
+    int "APEX_DATA4 tap count shift"
+    default 3
+
+config APP_I3C_IIM4235_APEX_DATA4_TAP_AXIS_MASK
+    hex "APEX_DATA4 tap axis mask"
+    default 0x06
+
+config APP_I3C_IIM4235_APEX_DATA4_TAP_AXIS_SHIFT
+    int "APEX_DATA4 tap axis shift"
+    default 1
+
+config APP_I3C_IIM4235_APEX_DATA4_TAP_DIR_MASK
+    hex "APEX_DATA4 tap direction mask"
+    default 0x01
+
+config APP_I3C_IIM4235_TAP_TMAX
+    int "Tap TMAX"
+    default 2
+
+config APP_I3C_IIM4235_TAP_TAVG
+    int "Tap TAVG"
+    default 3
+
+config APP_I3C_IIM4235_TAP_TMIN
+    int "Tap TMIN"
+    default 3
+
+config APP_I3C_IIM4235_TAP_MIN_JERK_THR
+    int "Tap MIN_JERK threshold"
+    default 17
+
+config APP_I3C_IIM4235_TAP_MAX_PEAK_TOL
+    int "Tap MAX_PEAK tolerance"
+    default 2
+
+config APP_I3C_IIM4235_TAP_ENABLE_DELAY_MS
+    int "Tap enable delay (ms)"
+    default 50
+
+config APP_I3C_IIM4235_TAP_POLL_PERIOD_MS
+    int "Tap poll period (ms)"
+    default 100
+
+config APP_I3C_IIM4235_TAP_WAIT_LOG_PERIOD_MS
+    int "Tap wait log period (ms)"
+    default 1000
+
+config APP_I3C_IIM4235_TAP_TIMEOUT_MS
+    int "Tap timeout (ms)"
+    default 20000
+
+config APP_I3C_IIM4235_INT_STATUS2
+    hex "INT_STATUS2 register"
+    default 0x37
+
+config APP_I3C_IIM4235_INT_STATUS2_WOM_X_INT_MASK
+    hex "INT_STATUS2 WOM X mask"
+    default 0x01
+
+config APP_I3C_IIM4235_INT_STATUS2_WOM_Y_INT_MASK
+    hex "INT_STATUS2 WOM Y mask"
+    default 0x02
+
+config APP_I3C_IIM4235_INT_STATUS2_WOM_Z_INT_MASK
+    hex "INT_STATUS2 WOM Z mask"
+    default 0x04
+
+config APP_I3C_IIM4235_SMD_CONFIG_WOM_INT_MODE_MASK
+    hex "SMD WOM interrupt mode mask"
+    default 0x08
+
+config APP_I3C_IIM4235_SMD_CONFIG_WOM_MODE_MASK
+    hex "SMD WOM mode mask"
+    default 0x04
+
+config APP_I3C_IIM4235_SMD_CONFIG_WOM_MODE_VALUE
+    hex "SMD WOM mode value"
+    default 0x05
+
+config APP_I3C_IIM4235_WOM_TRIGGER_THRESHOLD_MG
+    int "WOM trigger threshold (mg)"
+    default 40
+
+config APP_I3C_IIM4235_WOM_CLASSIFY_WINDOW_MS
+    int "WOM runtime classification window (ms)"
+    default 400
+
+config APP_I3C_IIM4235_WOM_CLASSIFY_POLL_MS
+    int "WOM runtime classification poll period (ms)"
+    default 20
+
+config APP_I3C_IIM4235_WOM_FEATURE_ENABLE_DELAY_MS
+    int "WOM feature enable delay (ms)"
+    default 50
+
+config APP_I3C_IIM4235_WOM_POLL_PERIOD_MS
+    int "WOM poll period (ms)"
+    default 100
+
+config APP_I3C_IIM4235_WOM_WAIT_LOG_PERIOD_MS
+    int "WOM wait log period (ms)"
+    default 1000
+
+config APP_I3C_IIM4235_WOM_TIMEOUT_MS
+    int "WOM timeout (ms)"
+    default 20000
+
+config APP_I3C_IIM4235_WOM_THR_MG_PER_LSB
+    int "WOM threshold mg per LSB"
+    default 4
+
+config APP_I3C_IIM4235_WOM_SENSITIVE_MIN_MG
+    int "WOM sensitive class minimum (mg)"
+    default 30
+
+config APP_I3C_IIM4235_WOM_SENSITIVE_MAX_MG
+    int "WOM sensitive class maximum (mg)"
+    default 60
+
+config APP_I3C_IIM4235_WOM_NORMAL_MIN_MG
+    int "WOM normal class minimum (mg)"
+    default 61
+
+config APP_I3C_IIM4235_WOM_NORMAL_MAX_MG
+    int "WOM normal class maximum (mg)"
+    default 199
+
+config APP_I3C_IIM4235_WOM_STRONG_MIN_MG
+    int "WOM strong class minimum (mg)"
+    default 200
+
+config APP_I3C_IIM4235_WOM_STRONG_MAX_MG
+    int "WOM strong class maximum (mg)"
+    default 320
+
+endmenu
+
+endif
+
+endmenu

@@ -1,0 +1,13 @@
+config INFRA_DAP_ENABLED 
+    bool "DAP_ENABLED" 
+    default n
+
+config INFRA_LOG_ROUTING_ENABLED
+    bool "INFRA_LOG_ROUTING_ENABLED"
+    default n
+    depends on MODULE_UART_ENABLED
+
+config LOG_RECEIVER_UART_ID
+    int "LOG_RECEIVER_UART_ID"
+    default 1
+    depends on INFRA_LOG_ROUTING_ENABLED

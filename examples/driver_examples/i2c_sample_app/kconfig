@@ -1,0 +1,95 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_I2C_SAMPLE_APP
+    bool "I2C_SAMPLE_APP"
+    help
+        This option selects I2C_SAMPLE_APP
+
+if APP_I2C_SAMPLE_APP
+
+config APP_I2C_SLV_ADDR
+    hex "I2C_SLV_ADDR"
+    default 0x20
+    help
+        Primary I2C slave address.
+
+
+# I2C Test Mode Selection
+choice APP_I2C_TEST_MODE
+    prompt "I2C Test Mode"
+    default APP_I2C_SINGLE_BOARD_MODE
+
+config APP_I2C_SINGLE_BOARD_MODE
+    bool "I2C_SINGLE_BOARD_MODE"
+
+config APP_I2C_DOUBLE_BOARD_MODE
+    bool "I2C_DOUBLE_BOARD_MODE"
+
+endchoice
+
+# I2C Role Configuration (derived from test mode)
+config APP_I2C_CONTROLLER_MODE
+    bool "I2C_CONTROLLER_MODE"
+    default y if APP_I2C_SINGLE_BOARD_MODE
+    default n if APP_I2C_DOUBLE_BOARD_MODE
+    help
+        In single board mode: enabled.
+        In double board mode: controller side.
+
+config APP_I2C_TARGET_MODE
+    bool "I2C_TARGET_MODE"
+    default y if APP_I2C_SINGLE_BOARD_MODE
+    default y if APP_I2C_DOUBLE_BOARD_MODE
+    help
+        In single board mode: enabled.
+        In double board mode: target side.
+
+# Transfer Mode
+choice APP_I2C_TRANSFER_MODE
+    prompt "I2C Transfer Mode"
+    default APP_I2C_NON_BLOCKING_XFER
+
+config APP_I2C_NON_BLOCKING_XFER
+    bool "I2C_NON_BLOCKING_XFER"
+
+config APP_I2C_BLOCKING_XFER
+    bool "I2C_BLOCKING_XFER"
+
+endchoice
+
+# Transmission Direction
+choice APP_I2C_TRANSMIT_DIRECTION
+    prompt "Transmission Role"
+    default APP_I2C_CONTROLLER_TRANSMIT
+
+config APP_I2C_CONTROLLER_TRANSMIT
+    bool "I2C_CONTROLLER_TRANSMIT"
+
+config APP_I2C_TARGET_TRANSMIT
+    bool "I2C_TARGET_TRANSMIT"
+
+endchoice
+
+# I2C Target Address (depends on board mode)
+config APP_I2C_TARGET_ADDRESS
+    hex "I2C_TARGET_ADDRESS"
+    default 0x41 if APP_I2C_SINGLE_BOARD_MODE
+    default 0x34 if APP_I2C_DOUBLE_BOARD_MODE
+    depends on BOARD_SR110_RDK
+    help
+        Target address changes depending on board mode.
+
+
+# Synchronization
+config APP_SEMAPHORE_TIMEOUT
+    int "SEMAPHORE_TIMEOUT"
+    default 5000
+
+endif # APP_I2C_SAMPLE_APP
+
+endmenu # Application Configuration

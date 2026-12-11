@@ -1,0 +1,5 @@
+config MODULE_ADC_ENABLED
+    bool "MODULE_ADC_ENABLED"
+    default n
+    help
+        This config enables the SAR ADC driver

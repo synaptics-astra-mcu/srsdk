@@ -1,0 +1,5 @@
+config MODULE_INFER_JOB_ENABLED
+    bool "Enable Infer Job Module"
+    help
+      This option enables the Infer Job Module, which provides functionalities for managing and executing inference jobs using AI models. 
+      When enabled, users can create, monitor, and manage inference tasks through the provided interfaces.

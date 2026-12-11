@@ -1,0 +1,46 @@
+config MODULE_IO_EXPANDER_ENABLED
+    bool "MODULE_IO_EXPANDER_ENABLED"
+    depends on MODULE_I2C_ENABLED
+    default y
+    help
+        This config enables the IO Expander driver
+
+config MODULE_FXL6408_ENABLED
+    bool "MODULE_FXL6408_ENABLED"
+    depends on MODULE_IO_EXPANDER_ENABLED
+    default n
+    help
+        This config enables the FXL6408 8-bit I2C GPIO expander which supports configurable input/output direction and pull-up/pull-down resistors
+
+config MODULE_TCA9534_ENABLED
+    bool "MODULE_TCA9534_ENABLED"
+    depends on MODULE_IO_EXPANDER_ENABLED
+    default n
+    help
+        This config enables the TCA9534 8-bit I2C GPIO expander which supports configurable input/output direction
+
+config MODULE_PI4IOE5V6416_ENABLED
+    bool "MODULE_PI4IOE5V6416_ENABLED"
+    depends on MODULE_IO_EXPANDER_ENABLED
+    default n
+    help
+        This config enables the PI4IOE5V6416 16-bit I2C GPIO expander which supports configurable input/output direction and interrupt support
+
+config MODULE_TCA6416A_ENABLED
+    bool "MODULE_TCA6416A_ENABLED"
+    depends on MODULE_IO_EXPANDER_ENABLED
+    default n
+    help
+        This config enables the TCA6416A 16-bit I2C GPIO expander which supports configurable input/output direction and interrupt support
+
+config IO_EXPANDER_SLV_ADDR
+    hex "Default IO Expander I2C Slave Address"
+    depends on MODULE_IO_EXPANDER_ENABLED
+    default 0x20 if BOARD_SR110_RDK
+    default 0x27 if BOARD_SR110_EVB
+    default 0x20 if BOARD_SL2610_FPGA
+    default 0x43 if BOARD_SL2610_PEK
+    default 0x43 if BOARD_SL2610_RDK
+    default 0x20
+    help
+        Default I2C slave address for IO expander devices. This can be overridden at runtime in the configuration structure

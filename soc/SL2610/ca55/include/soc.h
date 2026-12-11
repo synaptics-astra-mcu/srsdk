@@ -1,0 +1,4402 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+#ifndef SOC_H_
+#define SOC_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Register SOC_SYSINTPOL0 */
+#define SOC_SYSINTPOL0_OFFSET                              0x00000000UL
+#define SOC_SYSINTPOL0_SIZE                                32
+#define SOC_SYSINTPOL0__INVERT_POS                         0
+#define SOC_SYSINTPOL0__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL0__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL0__INVERT_POS)
+#define SOC_SYSINTPOL0__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL0__INVERT_POS)
+#define SOC_SYSINTPOL0__INVERT_CLEAR                       (~SOC_SYSINTPOL0__INVERT_MASK)
+#define SOC_SYSINTPOL0__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL1 */
+#define SOC_SYSINTPOL1_OFFSET                              0x00000004UL
+#define SOC_SYSINTPOL1_SIZE                                32
+#define SOC_SYSINTPOL1__INVERT_POS                         0
+#define SOC_SYSINTPOL1__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL1__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL1__INVERT_POS)
+#define SOC_SYSINTPOL1__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL1__INVERT_POS)
+#define SOC_SYSINTPOL1__INVERT_CLEAR                       (~SOC_SYSINTPOL1__INVERT_MASK)
+#define SOC_SYSINTPOL1__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL2 */
+#define SOC_SYSINTPOL2_OFFSET                              0x00000008UL
+#define SOC_SYSINTPOL2_SIZE                                32
+#define SOC_SYSINTPOL2__INVERT_POS                         0
+#define SOC_SYSINTPOL2__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL2__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL2__INVERT_POS)
+#define SOC_SYSINTPOL2__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL2__INVERT_POS)
+#define SOC_SYSINTPOL2__INVERT_CLEAR                       (~SOC_SYSINTPOL2__INVERT_MASK)
+#define SOC_SYSINTPOL2__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL3 */
+#define SOC_SYSINTPOL3_OFFSET                              0x0000000CUL
+#define SOC_SYSINTPOL3_SIZE                                32
+#define SOC_SYSINTPOL3__INVERT_POS                         0
+#define SOC_SYSINTPOL3__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL3__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL3__INVERT_POS)
+#define SOC_SYSINTPOL3__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL3__INVERT_POS)
+#define SOC_SYSINTPOL3__INVERT_CLEAR                       (~SOC_SYSINTPOL3__INVERT_MASK)
+#define SOC_SYSINTPOL3__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL4 */
+#define SOC_SYSINTPOL4_OFFSET                              0x00000010UL
+#define SOC_SYSINTPOL4_SIZE                                32
+#define SOC_SYSINTPOL4__INVERT_POS                         0
+#define SOC_SYSINTPOL4__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL4__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL4__INVERT_POS)
+#define SOC_SYSINTPOL4__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL4__INVERT_POS)
+#define SOC_SYSINTPOL4__INVERT_CLEAR                       (~SOC_SYSINTPOL4__INVERT_MASK)
+#define SOC_SYSINTPOL4__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL5 */
+#define SOC_SYSINTPOL5_OFFSET                              0x00000014UL
+#define SOC_SYSINTPOL5_SIZE                                32
+#define SOC_SYSINTPOL5__INVERT_POS                         0
+#define SOC_SYSINTPOL5__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL5__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL5__INVERT_POS)
+#define SOC_SYSINTPOL5__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL5__INVERT_POS)
+#define SOC_SYSINTPOL5__INVERT_CLEAR                       (~SOC_SYSINTPOL5__INVERT_MASK)
+#define SOC_SYSINTPOL5__INVERT_RESET                       0x0
+
+
+/* Register SOC_SYSINTPOL6 */
+#define SOC_SYSINTPOL6_OFFSET                              0x00000018UL
+#define SOC_SYSINTPOL6_SIZE                                32
+#define SOC_SYSINTPOL6__INVERT_POS                         0
+#define SOC_SYSINTPOL6__INVERT_WIDTH                       32
+#define SOC_SYSINTPOL6__INVERT_MASK                        (0xFFFFFFFF << SOC_SYSINTPOL6__INVERT_POS)
+#define SOC_SYSINTPOL6__INVERT_SET(x)                      (((x) & 0xFFFFFFFF) << SOC_SYSINTPOL6__INVERT_POS)
+#define SOC_SYSINTPOL6__INVERT_CLEAR                       (~SOC_SYSINTPOL6__INVERT_MASK)
+#define SOC_SYSINTPOL6__INVERT_RESET                       0x0
+
+
+/* Register SOC_DUMMY_SW_INTR */
+#define SOC_DUMMY_SW_INTR_OFFSET                           0x0000001CUL
+#define SOC_DUMMY_SW_INTR_SIZE                             32
+#define SOC_DUMMY_SW_INTR__INTR0_POS                       0
+#define SOC_DUMMY_SW_INTR__INTR0_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR0_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR0_POS)
+#define SOC_DUMMY_SW_INTR__INTR0_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR0_POS)
+#define SOC_DUMMY_SW_INTR__INTR0_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR0_MASK)
+#define SOC_DUMMY_SW_INTR__INTR0_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR1_POS                       1
+#define SOC_DUMMY_SW_INTR__INTR1_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR1_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR1_POS)
+#define SOC_DUMMY_SW_INTR__INTR1_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR1_POS)
+#define SOC_DUMMY_SW_INTR__INTR1_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR1_MASK)
+#define SOC_DUMMY_SW_INTR__INTR1_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR2_POS                       2
+#define SOC_DUMMY_SW_INTR__INTR2_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR2_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR2_POS)
+#define SOC_DUMMY_SW_INTR__INTR2_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR2_POS)
+#define SOC_DUMMY_SW_INTR__INTR2_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR2_MASK)
+#define SOC_DUMMY_SW_INTR__INTR2_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR3_POS                       3
+#define SOC_DUMMY_SW_INTR__INTR3_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR3_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR3_POS)
+#define SOC_DUMMY_SW_INTR__INTR3_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR3_POS)
+#define SOC_DUMMY_SW_INTR__INTR3_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR3_MASK)
+#define SOC_DUMMY_SW_INTR__INTR3_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR4_POS                       4
+#define SOC_DUMMY_SW_INTR__INTR4_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR4_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR4_POS)
+#define SOC_DUMMY_SW_INTR__INTR4_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR4_POS)
+#define SOC_DUMMY_SW_INTR__INTR4_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR4_MASK)
+#define SOC_DUMMY_SW_INTR__INTR4_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR5_POS                       5
+#define SOC_DUMMY_SW_INTR__INTR5_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR5_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR5_POS)
+#define SOC_DUMMY_SW_INTR__INTR5_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR5_POS)
+#define SOC_DUMMY_SW_INTR__INTR5_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR5_MASK)
+#define SOC_DUMMY_SW_INTR__INTR5_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR6_POS                       6
+#define SOC_DUMMY_SW_INTR__INTR6_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR6_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR6_POS)
+#define SOC_DUMMY_SW_INTR__INTR6_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR6_POS)
+#define SOC_DUMMY_SW_INTR__INTR6_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR6_MASK)
+#define SOC_DUMMY_SW_INTR__INTR6_RESET                     0x0
+
+#define SOC_DUMMY_SW_INTR__INTR7_POS                       7
+#define SOC_DUMMY_SW_INTR__INTR7_WIDTH                     1
+#define SOC_DUMMY_SW_INTR__INTR7_MASK                      (0x1 << SOC_DUMMY_SW_INTR__INTR7_POS)
+#define SOC_DUMMY_SW_INTR__INTR7_SET(x)                    (((x) & 0x1) << SOC_DUMMY_SW_INTR__INTR7_POS)
+#define SOC_DUMMY_SW_INTR__INTR7_CLEAR                     (~SOC_DUMMY_SW_INTR__INTR7_MASK)
+#define SOC_DUMMY_SW_INTR__INTR7_RESET                     0x0
+
+
+/* Register SOC_AHB_RESP_CTRL */
+#define SOC_AHB_RESP_CTRL_OFFSET                           0x00000100UL
+#define SOC_AHB_RESP_CTRL_SIZE                             32
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_POS                0
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_WIDTH              1
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_MASK               (0x1 << SOC_AHB_RESP_CTRL__MASKHRESPDEF_POS)
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_SET(x)             (((x) & 0x1) << SOC_AHB_RESP_CTRL__MASKHRESPDEF_POS)
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_CLEAR              (~SOC_AHB_RESP_CTRL__MASKHRESPDEF_MASK)
+#define SOC_AHB_RESP_CTRL__MASKHRESPDEF_RESET              0x0
+
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_POS                 1
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_WIDTH               1
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_MASK                (0x1 << SOC_AHB_RESP_CTRL__MASKHRESPSE_POS)
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_SET(x)              (((x) & 0x1) << SOC_AHB_RESP_CTRL__MASKHRESPSE_POS)
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_CLEAR               (~SOC_AHB_RESP_CTRL__MASKHRESPSE_MASK)
+#define SOC_AHB_RESP_CTRL__MASKHRESPSE_RESET               0x0
+
+
+/* Register SOC_AXI_BRESP_CTRL */
+#define SOC_AXI_BRESP_CTRL_OFFSET                          0x00000104UL
+#define SOC_AXI_BRESP_CTRL_SIZE                            32
+#define SOC_AXI_BRESP_CTRL__CPU_POS                        0
+#define SOC_AXI_BRESP_CTRL__CPU_WIDTH                      1
+#define SOC_AXI_BRESP_CTRL__CPU_MASK                       (0x1 << SOC_AXI_BRESP_CTRL__CPU_POS)
+#define SOC_AXI_BRESP_CTRL__CPU_SET(x)                     (((x) & 0x1) << SOC_AXI_BRESP_CTRL__CPU_POS)
+#define SOC_AXI_BRESP_CTRL__CPU_CLEAR                      (~SOC_AXI_BRESP_CTRL__CPU_MASK)
+#define SOC_AXI_BRESP_CTRL__CPU_RESET                      0x0
+
+#define SOC_AXI_BRESP_CTRL__AVIO_POS                       1
+#define SOC_AXI_BRESP_CTRL__AVIO_WIDTH                     1
+#define SOC_AXI_BRESP_CTRL__AVIO_MASK                      (0x1 << SOC_AXI_BRESP_CTRL__AVIO_POS)
+#define SOC_AXI_BRESP_CTRL__AVIO_SET(x)                    (((x) & 0x1) << SOC_AXI_BRESP_CTRL__AVIO_POS)
+#define SOC_AXI_BRESP_CTRL__AVIO_CLEAR                     (~SOC_AXI_BRESP_CTRL__AVIO_MASK)
+#define SOC_AXI_BRESP_CTRL__AVIO_RESET                     0x0
+
+#define SOC_AXI_BRESP_CTRL__GFX_POS                        2
+#define SOC_AXI_BRESP_CTRL__GFX_WIDTH                      1
+#define SOC_AXI_BRESP_CTRL__GFX_MASK                       (0x1 << SOC_AXI_BRESP_CTRL__GFX_POS)
+#define SOC_AXI_BRESP_CTRL__GFX_SET(x)                     (((x) & 0x1) << SOC_AXI_BRESP_CTRL__GFX_POS)
+#define SOC_AXI_BRESP_CTRL__GFX_CLEAR                      (~SOC_AXI_BRESP_CTRL__GFX_MASK)
+#define SOC_AXI_BRESP_CTRL__GFX_RESET                      0x0
+
+#define SOC_AXI_BRESP_CTRL__IMTEST_POS                     3
+#define SOC_AXI_BRESP_CTRL__IMTEST_WIDTH                   1
+#define SOC_AXI_BRESP_CTRL__IMTEST_MASK                    (0x1 << SOC_AXI_BRESP_CTRL__IMTEST_POS)
+#define SOC_AXI_BRESP_CTRL__IMTEST_SET(x)                  (((x) & 0x1) << SOC_AXI_BRESP_CTRL__IMTEST_POS)
+#define SOC_AXI_BRESP_CTRL__IMTEST_CLEAR                   (~SOC_AXI_BRESP_CTRL__IMTEST_MASK)
+#define SOC_AXI_BRESP_CTRL__IMTEST_RESET                   0x0
+
+#define SOC_AXI_BRESP_CTRL__SYSMGR_POS                     4
+#define SOC_AXI_BRESP_CTRL__SYSMGR_WIDTH                   1
+#define SOC_AXI_BRESP_CTRL__SYSMGR_MASK                    (0x1 << SOC_AXI_BRESP_CTRL__SYSMGR_POS)
+#define SOC_AXI_BRESP_CTRL__SYSMGR_SET(x)                  (((x) & 0x1) << SOC_AXI_BRESP_CTRL__SYSMGR_POS)
+#define SOC_AXI_BRESP_CTRL__SYSMGR_CLEAR                   (~SOC_AXI_BRESP_CTRL__SYSMGR_MASK)
+#define SOC_AXI_BRESP_CTRL__SYSMGR_RESET                   0x0
+
+#define SOC_AXI_BRESP_CTRL__NPU_POS                        5
+#define SOC_AXI_BRESP_CTRL__NPU_WIDTH                      1
+#define SOC_AXI_BRESP_CTRL__NPU_MASK                       (0x1 << SOC_AXI_BRESP_CTRL__NPU_POS)
+#define SOC_AXI_BRESP_CTRL__NPU_SET(x)                     (((x) & 0x1) << SOC_AXI_BRESP_CTRL__NPU_POS)
+#define SOC_AXI_BRESP_CTRL__NPU_CLEAR                      (~SOC_AXI_BRESP_CTRL__NPU_MASK)
+#define SOC_AXI_BRESP_CTRL__NPU_RESET                      0x0
+
+#define SOC_AXI_BRESP_CTRL__GE0_POS                        6
+#define SOC_AXI_BRESP_CTRL__GE0_WIDTH                      1
+#define SOC_AXI_BRESP_CTRL__GE0_MASK                       (0x1 << SOC_AXI_BRESP_CTRL__GE0_POS)
+#define SOC_AXI_BRESP_CTRL__GE0_SET(x)                     (((x) & 0x1) << SOC_AXI_BRESP_CTRL__GE0_POS)
+#define SOC_AXI_BRESP_CTRL__GE0_CLEAR                      (~SOC_AXI_BRESP_CTRL__GE0_MASK)
+#define SOC_AXI_BRESP_CTRL__GE0_RESET                      0x0
+
+#define SOC_AXI_BRESP_CTRL__GE1_POS                        7
+#define SOC_AXI_BRESP_CTRL__GE1_WIDTH                      1
+#define SOC_AXI_BRESP_CTRL__GE1_MASK                       (0x1 << SOC_AXI_BRESP_CTRL__GE1_POS)
+#define SOC_AXI_BRESP_CTRL__GE1_SET(x)                     (((x) & 0x1) << SOC_AXI_BRESP_CTRL__GE1_POS)
+#define SOC_AXI_BRESP_CTRL__GE1_CLEAR                      (~SOC_AXI_BRESP_CTRL__GE1_MASK)
+#define SOC_AXI_BRESP_CTRL__GE1_RESET                      0x0
+
+#define SOC_AXI_BRESP_CTRL__EMMC_POS                       8
+#define SOC_AXI_BRESP_CTRL__EMMC_WIDTH                     1
+#define SOC_AXI_BRESP_CTRL__EMMC_MASK                      (0x1 << SOC_AXI_BRESP_CTRL__EMMC_POS)
+#define SOC_AXI_BRESP_CTRL__EMMC_SET(x)                    (((x) & 0x1) << SOC_AXI_BRESP_CTRL__EMMC_POS)
+#define SOC_AXI_BRESP_CTRL__EMMC_CLEAR                     (~SOC_AXI_BRESP_CTRL__EMMC_MASK)
+#define SOC_AXI_BRESP_CTRL__EMMC_RESET                     0x0
+
+#define SOC_AXI_BRESP_CTRL__SDIO0_POS                      9
+#define SOC_AXI_BRESP_CTRL__SDIO0_WIDTH                    1
+#define SOC_AXI_BRESP_CTRL__SDIO0_MASK                     (0x1 << SOC_AXI_BRESP_CTRL__SDIO0_POS)
+#define SOC_AXI_BRESP_CTRL__SDIO0_SET(x)                   (((x) & 0x1) << SOC_AXI_BRESP_CTRL__SDIO0_POS)
+#define SOC_AXI_BRESP_CTRL__SDIO0_CLEAR                    (~SOC_AXI_BRESP_CTRL__SDIO0_MASK)
+#define SOC_AXI_BRESP_CTRL__SDIO0_RESET                    0x0
+
+#define SOC_AXI_BRESP_CTRL__SDIO1_POS                      10
+#define SOC_AXI_BRESP_CTRL__SDIO1_WIDTH                    1
+#define SOC_AXI_BRESP_CTRL__SDIO1_MASK                     (0x1 << SOC_AXI_BRESP_CTRL__SDIO1_POS)
+#define SOC_AXI_BRESP_CTRL__SDIO1_SET(x)                   (((x) & 0x1) << SOC_AXI_BRESP_CTRL__SDIO1_POS)
+#define SOC_AXI_BRESP_CTRL__SDIO1_CLEAR                    (~SOC_AXI_BRESP_CTRL__SDIO1_MASK)
+#define SOC_AXI_BRESP_CTRL__SDIO1_RESET                    0x0
+
+#define SOC_AXI_BRESP_CTRL__USB0_POS                       11
+#define SOC_AXI_BRESP_CTRL__USB0_WIDTH                     1
+#define SOC_AXI_BRESP_CTRL__USB0_MASK                      (0x1 << SOC_AXI_BRESP_CTRL__USB0_POS)
+#define SOC_AXI_BRESP_CTRL__USB0_SET(x)                    (((x) & 0x1) << SOC_AXI_BRESP_CTRL__USB0_POS)
+#define SOC_AXI_BRESP_CTRL__USB0_CLEAR                     (~SOC_AXI_BRESP_CTRL__USB0_MASK)
+#define SOC_AXI_BRESP_CTRL__USB0_RESET                     0x0
+
+#define SOC_AXI_BRESP_CTRL__USB1_POS                       12
+#define SOC_AXI_BRESP_CTRL__USB1_WIDTH                     1
+#define SOC_AXI_BRESP_CTRL__USB1_MASK                      (0x1 << SOC_AXI_BRESP_CTRL__USB1_POS)
+#define SOC_AXI_BRESP_CTRL__USB1_SET(x)                    (((x) & 0x1) << SOC_AXI_BRESP_CTRL__USB1_POS)
+#define SOC_AXI_BRESP_CTRL__USB1_CLEAR                     (~SOC_AXI_BRESP_CTRL__USB1_MASK)
+#define SOC_AXI_BRESP_CTRL__USB1_RESET                     0x0
+
+#define SOC_AXI_BRESP_CTRL__PDMA_POS                       13
+#define SOC_AXI_BRESP_CTRL__PDMA_WIDTH                     1
+#define SOC_AXI_BRESP_CTRL__PDMA_MASK                      (0x1 << SOC_AXI_BRESP_CTRL__PDMA_POS)
+#define SOC_AXI_BRESP_CTRL__PDMA_SET(x)                    (((x) & 0x1) << SOC_AXI_BRESP_CTRL__PDMA_POS)
+#define SOC_AXI_BRESP_CTRL__PDMA_CLEAR                     (~SOC_AXI_BRESP_CTRL__PDMA_MASK)
+#define SOC_AXI_BRESP_CTRL__PDMA_RESET                     0x0
+
+
+/* Register SOC_AXI_RRESP_CTRL */
+#define SOC_AXI_RRESP_CTRL_OFFSET                          0x00000108UL
+#define SOC_AXI_RRESP_CTRL_SIZE                            32
+#define SOC_AXI_RRESP_CTRL__CPU_POS                        0
+#define SOC_AXI_RRESP_CTRL__CPU_WIDTH                      1
+#define SOC_AXI_RRESP_CTRL__CPU_MASK                       (0x1 << SOC_AXI_RRESP_CTRL__CPU_POS)
+#define SOC_AXI_RRESP_CTRL__CPU_SET(x)                     (((x) & 0x1) << SOC_AXI_RRESP_CTRL__CPU_POS)
+#define SOC_AXI_RRESP_CTRL__CPU_CLEAR                      (~SOC_AXI_RRESP_CTRL__CPU_MASK)
+#define SOC_AXI_RRESP_CTRL__CPU_RESET                      0x0
+
+#define SOC_AXI_RRESP_CTRL__AVIO_POS                       1
+#define SOC_AXI_RRESP_CTRL__AVIO_WIDTH                     1
+#define SOC_AXI_RRESP_CTRL__AVIO_MASK                      (0x1 << SOC_AXI_RRESP_CTRL__AVIO_POS)
+#define SOC_AXI_RRESP_CTRL__AVIO_SET(x)                    (((x) & 0x1) << SOC_AXI_RRESP_CTRL__AVIO_POS)
+#define SOC_AXI_RRESP_CTRL__AVIO_CLEAR                     (~SOC_AXI_RRESP_CTRL__AVIO_MASK)
+#define SOC_AXI_RRESP_CTRL__AVIO_RESET                     0x0
+
+#define SOC_AXI_RRESP_CTRL__GFX_POS                        2
+#define SOC_AXI_RRESP_CTRL__GFX_WIDTH                      1
+#define SOC_AXI_RRESP_CTRL__GFX_MASK                       (0x1 << SOC_AXI_RRESP_CTRL__GFX_POS)
+#define SOC_AXI_RRESP_CTRL__GFX_SET(x)                     (((x) & 0x1) << SOC_AXI_RRESP_CTRL__GFX_POS)
+#define SOC_AXI_RRESP_CTRL__GFX_CLEAR                      (~SOC_AXI_RRESP_CTRL__GFX_MASK)
+#define SOC_AXI_RRESP_CTRL__GFX_RESET                      0x0
+
+#define SOC_AXI_RRESP_CTRL__IMTEST_POS                     3
+#define SOC_AXI_RRESP_CTRL__IMTEST_WIDTH                   1
+#define SOC_AXI_RRESP_CTRL__IMTEST_MASK                    (0x1 << SOC_AXI_RRESP_CTRL__IMTEST_POS)
+#define SOC_AXI_RRESP_CTRL__IMTEST_SET(x)                  (((x) & 0x1) << SOC_AXI_RRESP_CTRL__IMTEST_POS)
+#define SOC_AXI_RRESP_CTRL__IMTEST_CLEAR                   (~SOC_AXI_RRESP_CTRL__IMTEST_MASK)
+#define SOC_AXI_RRESP_CTRL__IMTEST_RESET                   0x0
+
+#define SOC_AXI_RRESP_CTRL__SYSMGR_POS                     4
+#define SOC_AXI_RRESP_CTRL__SYSMGR_WIDTH                   1
+#define SOC_AXI_RRESP_CTRL__SYSMGR_MASK                    (0x1 << SOC_AXI_RRESP_CTRL__SYSMGR_POS)
+#define SOC_AXI_RRESP_CTRL__SYSMGR_SET(x)                  (((x) & 0x1) << SOC_AXI_RRESP_CTRL__SYSMGR_POS)
+#define SOC_AXI_RRESP_CTRL__SYSMGR_CLEAR                   (~SOC_AXI_RRESP_CTRL__SYSMGR_MASK)
+#define SOC_AXI_RRESP_CTRL__SYSMGR_RESET                   0x0
+
+#define SOC_AXI_RRESP_CTRL__NPU_POS                        5
+#define SOC_AXI_RRESP_CTRL__NPU_WIDTH                      1
+#define SOC_AXI_RRESP_CTRL__NPU_MASK                       (0x1 << SOC_AXI_RRESP_CTRL__NPU_POS)
+#define SOC_AXI_RRESP_CTRL__NPU_SET(x)                     (((x) & 0x1) << SOC_AXI_RRESP_CTRL__NPU_POS)
+#define SOC_AXI_RRESP_CTRL__NPU_CLEAR                      (~SOC_AXI_RRESP_CTRL__NPU_MASK)
+#define SOC_AXI_RRESP_CTRL__NPU_RESET                      0x0
+
+#define SOC_AXI_RRESP_CTRL__GE0_POS                        6
+#define SOC_AXI_RRESP_CTRL__GE0_WIDTH                      1
+#define SOC_AXI_RRESP_CTRL__GE0_MASK                       (0x1 << SOC_AXI_RRESP_CTRL__GE0_POS)
+#define SOC_AXI_RRESP_CTRL__GE0_SET(x)                     (((x) & 0x1) << SOC_AXI_RRESP_CTRL__GE0_POS)
+#define SOC_AXI_RRESP_CTRL__GE0_CLEAR                      (~SOC_AXI_RRESP_CTRL__GE0_MASK)
+#define SOC_AXI_RRESP_CTRL__GE0_RESET                      0x0
+
+#define SOC_AXI_RRESP_CTRL__GE1_POS                        7
+#define SOC_AXI_RRESP_CTRL__GE1_WIDTH                      1
+#define SOC_AXI_RRESP_CTRL__GE1_MASK                       (0x1 << SOC_AXI_RRESP_CTRL__GE1_POS)
+#define SOC_AXI_RRESP_CTRL__GE1_SET(x)                     (((x) & 0x1) << SOC_AXI_RRESP_CTRL__GE1_POS)
+#define SOC_AXI_RRESP_CTRL__GE1_CLEAR                      (~SOC_AXI_RRESP_CTRL__GE1_MASK)
+#define SOC_AXI_RRESP_CTRL__GE1_RESET                      0x0
+
+#define SOC_AXI_RRESP_CTRL__EMMC_POS                       8
+#define SOC_AXI_RRESP_CTRL__EMMC_WIDTH                     1
+#define SOC_AXI_RRESP_CTRL__EMMC_MASK                      (0x1 << SOC_AXI_RRESP_CTRL__EMMC_POS)
+#define SOC_AXI_RRESP_CTRL__EMMC_SET(x)                    (((x) & 0x1) << SOC_AXI_RRESP_CTRL__EMMC_POS)
+#define SOC_AXI_RRESP_CTRL__EMMC_CLEAR                     (~SOC_AXI_RRESP_CTRL__EMMC_MASK)
+#define SOC_AXI_RRESP_CTRL__EMMC_RESET                     0x0
+
+#define SOC_AXI_RRESP_CTRL__SDIO0_POS                      9
+#define SOC_AXI_RRESP_CTRL__SDIO0_WIDTH                    1
+#define SOC_AXI_RRESP_CTRL__SDIO0_MASK                     (0x1 << SOC_AXI_RRESP_CTRL__SDIO0_POS)
+#define SOC_AXI_RRESP_CTRL__SDIO0_SET(x)                   (((x) & 0x1) << SOC_AXI_RRESP_CTRL__SDIO0_POS)
+#define SOC_AXI_RRESP_CTRL__SDIO0_CLEAR                    (~SOC_AXI_RRESP_CTRL__SDIO0_MASK)
+#define SOC_AXI_RRESP_CTRL__SDIO0_RESET                    0x0
+
+#define SOC_AXI_RRESP_CTRL__SDIO1_POS                      10
+#define SOC_AXI_RRESP_CTRL__SDIO1_WIDTH                    1
+#define SOC_AXI_RRESP_CTRL__SDIO1_MASK                     (0x1 << SOC_AXI_RRESP_CTRL__SDIO1_POS)
+#define SOC_AXI_RRESP_CTRL__SDIO1_SET(x)                   (((x) & 0x1) << SOC_AXI_RRESP_CTRL__SDIO1_POS)
+#define SOC_AXI_RRESP_CTRL__SDIO1_CLEAR                    (~SOC_AXI_RRESP_CTRL__SDIO1_MASK)
+#define SOC_AXI_RRESP_CTRL__SDIO1_RESET                    0x0
+
+#define SOC_AXI_RRESP_CTRL__USB0_POS                       11
+#define SOC_AXI_RRESP_CTRL__USB0_WIDTH                     1
+#define SOC_AXI_RRESP_CTRL__USB0_MASK                      (0x1 << SOC_AXI_RRESP_CTRL__USB0_POS)
+#define SOC_AXI_RRESP_CTRL__USB0_SET(x)                    (((x) & 0x1) << SOC_AXI_RRESP_CTRL__USB0_POS)
+#define SOC_AXI_RRESP_CTRL__USB0_CLEAR                     (~SOC_AXI_RRESP_CTRL__USB0_MASK)
+#define SOC_AXI_RRESP_CTRL__USB0_RESET                     0x0
+
+#define SOC_AXI_RRESP_CTRL__USB1_POS                       12
+#define SOC_AXI_RRESP_CTRL__USB1_WIDTH                     1
+#define SOC_AXI_RRESP_CTRL__USB1_MASK                      (0x1 << SOC_AXI_RRESP_CTRL__USB1_POS)
+#define SOC_AXI_RRESP_CTRL__USB1_SET(x)                    (((x) & 0x1) << SOC_AXI_RRESP_CTRL__USB1_POS)
+#define SOC_AXI_RRESP_CTRL__USB1_CLEAR                     (~SOC_AXI_RRESP_CTRL__USB1_MASK)
+#define SOC_AXI_RRESP_CTRL__USB1_RESET                     0x0
+
+#define SOC_AXI_RRESP_CTRL__PDMA_POS                       13
+#define SOC_AXI_RRESP_CTRL__PDMA_WIDTH                     1
+#define SOC_AXI_RRESP_CTRL__PDMA_MASK                      (0x1 << SOC_AXI_RRESP_CTRL__PDMA_POS)
+#define SOC_AXI_RRESP_CTRL__PDMA_SET(x)                    (((x) & 0x1) << SOC_AXI_RRESP_CTRL__PDMA_POS)
+#define SOC_AXI_RRESP_CTRL__PDMA_CLEAR                     (~SOC_AXI_RRESP_CTRL__PDMA_MASK)
+#define SOC_AXI_RRESP_CTRL__PDMA_RESET                     0x0
+
+
+/* Register SOC_CACHEOR_CACHEACPU_CACHEAXI */
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI_OFFSET              0x0000010CUL
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI_SIZE                32
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_POS 0
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_WIDTH 4
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_MASK (0xF << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_SET(x) (((x) & 0xF) << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_CLEAR (~SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_MASK)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDEW_RESET 0x0
+
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_POS      4
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_WIDTH    4
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_MASK     (0xF << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_SET(x)   (((x) & 0xF) << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_CLEAR    (~SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_MASK)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALW_RESET    0x0
+
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_POS 8
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_WIDTH 4
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_MASK (0xF << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_SET(x) (((x) & 0xF) << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_CLEAR (~SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_MASK)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEOVERRIDER_RESET 0x0
+
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_POS      12
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_WIDTH    4
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_MASK     (0xF << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_SET(x)   (((x) & 0xF) << SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_POS)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_CLEAR    (~SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_MASK)
+#define SOC_CACHEOR_CACHEACPU_CACHEAXI__CACHEVALR_RESET    0x0
+
+
+/* Register SOC_CACHEOR_CACHEGFX3D_CACHEAXI */
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI_OFFSET             0x00000110UL
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI_SIZE               32
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_POS 0
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_WIDTH 4
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_MASK (0xF << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_SET(x) (((x) & 0xF) << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_CLEAR (~SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_MASK)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDEW_RESET 0x0
+
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_POS     4
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_WIDTH   4
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_MASK    (0xF << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_SET(x)  (((x) & 0xF) << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_CLEAR   (~SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_MASK)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALW_RESET   0x0
+
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_POS 8
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_WIDTH 4
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_MASK (0xF << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_SET(x) (((x) & 0xF) << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_CLEAR (~SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_MASK)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEOVERRIDER_RESET 0x0
+
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_POS     12
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_WIDTH   4
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_MASK    (0xF << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_SET(x)  (((x) & 0xF) << SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_POS)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_CLEAR   (~SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_MASK)
+#define SOC_CACHEOR_CACHEGFX3D_CACHEAXI__CACHEVALR_RESET   0x0
+
+
+/* Register SOC_GFX_QOS_CTRL */
+#define SOC_GFX_QOS_CTRL_OFFSET                            0x00000114UL
+#define SOC_GFX_QOS_CTRL_SIZE                              32
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_POS                   0
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_WIDTH                 4
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_MASK                  (0xF << SOC_GFX_QOS_CTRL__WQOS_VALUE_POS)
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_SET(x)                (((x) & 0xF) << SOC_GFX_QOS_CTRL__WQOS_VALUE_POS)
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_CLEAR                 (~SOC_GFX_QOS_CTRL__WQOS_VALUE_MASK)
+#define SOC_GFX_QOS_CTRL__WQOS_VALUE_RESET                 0x0
+
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_POS                   4
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_WIDTH                 4
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_MASK                  (0xF << SOC_GFX_QOS_CTRL__RQOS_VALUE_POS)
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_SET(x)                (((x) & 0xF) << SOC_GFX_QOS_CTRL__RQOS_VALUE_POS)
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_CLEAR                 (~SOC_GFX_QOS_CTRL__RQOS_VALUE_MASK)
+#define SOC_GFX_QOS_CTRL__RQOS_VALUE_RESET                 0x0
+
+
+/* Register SOC_NPU_QOS_CTRL */
+#define SOC_NPU_QOS_CTRL_OFFSET                            0x00000118UL
+#define SOC_NPU_QOS_CTRL_SIZE                              32
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_POS                   0
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_WIDTH                 4
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_MASK                  (0xF << SOC_NPU_QOS_CTRL__WQOS_VALUE_POS)
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_SET(x)                (((x) & 0xF) << SOC_NPU_QOS_CTRL__WQOS_VALUE_POS)
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_CLEAR                 (~SOC_NPU_QOS_CTRL__WQOS_VALUE_MASK)
+#define SOC_NPU_QOS_CTRL__WQOS_VALUE_RESET                 0x0
+
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_POS                   4
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_WIDTH                 4
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_MASK                  (0xF << SOC_NPU_QOS_CTRL__RQOS_VALUE_POS)
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_SET(x)                (((x) & 0xF) << SOC_NPU_QOS_CTRL__RQOS_VALUE_POS)
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_CLEAR                 (~SOC_NPU_QOS_CTRL__RQOS_VALUE_MASK)
+#define SOC_NPU_QOS_CTRL__RQOS_VALUE_RESET                 0x0
+
+
+/* Register SOC_GFX_OS_CTRL */
+#define SOC_GFX_OS_CTRL_OFFSET                             0x0000011CUL
+#define SOC_GFX_OS_CTRL_SIZE                               32
+#define SOC_GFX_OS_CTRL__OSRTHRHD_POS                      0
+#define SOC_GFX_OS_CTRL__OSRTHRHD_WIDTH                    7
+#define SOC_GFX_OS_CTRL__OSRTHRHD_MASK                     (0x7F << SOC_GFX_OS_CTRL__OSRTHRHD_POS)
+#define SOC_GFX_OS_CTRL__OSRTHRHD_SET(x)                   (((x) & 0x7F) << SOC_GFX_OS_CTRL__OSRTHRHD_POS)
+#define SOC_GFX_OS_CTRL__OSRTHRHD_CLEAR                    (~SOC_GFX_OS_CTRL__OSRTHRHD_MASK)
+#define SOC_GFX_OS_CTRL__OSRTHRHD_RESET                    0x0
+
+#define SOC_GFX_OS_CTRL__OSWTHRHD_POS                      7
+#define SOC_GFX_OS_CTRL__OSWTHRHD_WIDTH                    5
+#define SOC_GFX_OS_CTRL__OSWTHRHD_MASK                     (0x1F << SOC_GFX_OS_CTRL__OSWTHRHD_POS)
+#define SOC_GFX_OS_CTRL__OSWTHRHD_SET(x)                   (((x) & 0x1F) << SOC_GFX_OS_CTRL__OSWTHRHD_POS)
+#define SOC_GFX_OS_CTRL__OSWTHRHD_CLEAR                    (~SOC_GFX_OS_CTRL__OSWTHRHD_MASK)
+#define SOC_GFX_OS_CTRL__OSWTHRHD_RESET                    0x0
+
+
+/* Register SOC_GFX_SUPPORT */
+#define SOC_GFX_SUPPORT_OFFSET                             0x00000120UL
+#define SOC_GFX_SUPPORT_SIZE                               32
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_POS                  0
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_WIDTH                32
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_MASK                 (0xFFFFFFFF << SOC_GFX_SUPPORT__TEXFMTENABLE_POS)
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_SET(x)               (((x) & 0xFFFFFFFF) << SOC_GFX_SUPPORT__TEXFMTENABLE_POS)
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_CLEAR                (~SOC_GFX_SUPPORT__TEXFMTENABLE_MASK)
+#define SOC_GFX_SUPPORT__TEXFMTENABLE_RESET                0x0
+
+
+/* Register SOC_GFX_DEBUG_CTRL */
+#define SOC_GFX_DEBUG_CTRL_OFFSET                          0x00000124UL
+#define SOC_GFX_DEBUG_CTRL_SIZE                            32
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_POS          0
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_WIDTH        1
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_MASK         (0x1 << SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_POS)
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_SET(x)       (((x) & 0x1) << SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_POS)
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_CLEAR        (~SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_MASK)
+#define SOC_GFX_DEBUG_CTRL__COHERENCYFEATURES_RESET        0x0
+
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_POS           1
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_WIDTH         3
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_MASK          (0x7 << SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_POS)
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_SET(x)        (((x) & 0x7) << SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_POS)
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_CLEAR         (~SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_MASK)
+#define SOC_GFX_DEBUG_CTRL__STRIPING_GRANULE_RESET         0x0
+
+#define SOC_GFX_DEBUG_CTRL__DBGEN_POS                      4
+#define SOC_GFX_DEBUG_CTRL__DBGEN_WIDTH                    1
+#define SOC_GFX_DEBUG_CTRL__DBGEN_MASK                     (0x1 << SOC_GFX_DEBUG_CTRL__DBGEN_POS)
+#define SOC_GFX_DEBUG_CTRL__DBGEN_SET(x)                   (((x) & 0x1) << SOC_GFX_DEBUG_CTRL__DBGEN_POS)
+#define SOC_GFX_DEBUG_CTRL__DBGEN_CLEAR                    (~SOC_GFX_DEBUG_CTRL__DBGEN_MASK)
+#define SOC_GFX_DEBUG_CTRL__DBGEN_RESET                    0x0
+
+#define SOC_GFX_DEBUG_CTRL__NIDEN_POS                      5
+#define SOC_GFX_DEBUG_CTRL__NIDEN_WIDTH                    1
+#define SOC_GFX_DEBUG_CTRL__NIDEN_MASK                     (0x1 << SOC_GFX_DEBUG_CTRL__NIDEN_POS)
+#define SOC_GFX_DEBUG_CTRL__NIDEN_SET(x)                   (((x) & 0x1) << SOC_GFX_DEBUG_CTRL__NIDEN_POS)
+#define SOC_GFX_DEBUG_CTRL__NIDEN_CLEAR                    (~SOC_GFX_DEBUG_CTRL__NIDEN_MASK)
+#define SOC_GFX_DEBUG_CTRL__NIDEN_RESET                    0x0
+
+
+/* Register SOC_SPI_HANDLER_OVERRIDE */
+#define SOC_SPI_HANDLER_OVERRIDE_OFFSET                    0x00000128UL
+#define SOC_SPI_HANDLER_OVERRIDE_SIZE                      32
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_POS 0
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_WIDTH 1
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_MASK (0x1 << SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_POS)
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_SET(x) (((x) & 0x1) << SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_POS)
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_CLEAR (~SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_MASK)
+#define SOC_SPI_HANDLER_OVERRIDE__HNONSEC_OVERRIDE_VAL_RESET 0x1
+
+
+/* Register SOC_SYSMGR_INTF_REGION0_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID_OFFSET        0x0000012CUL
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION0_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION0_REGION_START */
+#define SOC_SYSMGR_INTF_REGION0_REGION_START_OFFSET        0x00000130UL
+#define SOC_SYSMGR_INTF_REGION0_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION0_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION0_REGION_END */
+#define SOC_SYSMGR_INTF_REGION0_REGION_END_OFFSET          0x00000134UL
+#define SOC_SYSMGR_INTF_REGION0_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION0_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION0_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET_OFFSET       0x00000138UL
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION0_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION1_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID_OFFSET        0x0000013CUL
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION1_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION1_REGION_START */
+#define SOC_SYSMGR_INTF_REGION1_REGION_START_OFFSET        0x00000140UL
+#define SOC_SYSMGR_INTF_REGION1_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION1_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION1_REGION_END */
+#define SOC_SYSMGR_INTF_REGION1_REGION_END_OFFSET          0x00000144UL
+#define SOC_SYSMGR_INTF_REGION1_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION1_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION1_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET_OFFSET       0x00000148UL
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION1_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION2_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID_OFFSET        0x0000014CUL
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION2_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION2_REGION_START */
+#define SOC_SYSMGR_INTF_REGION2_REGION_START_OFFSET        0x00000150UL
+#define SOC_SYSMGR_INTF_REGION2_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION2_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION2_REGION_END */
+#define SOC_SYSMGR_INTF_REGION2_REGION_END_OFFSET          0x00000154UL
+#define SOC_SYSMGR_INTF_REGION2_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION2_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION2_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET_OFFSET       0x00000158UL
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION2_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION3_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID_OFFSET        0x0000015CUL
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION3_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION3_REGION_START */
+#define SOC_SYSMGR_INTF_REGION3_REGION_START_OFFSET        0x00000160UL
+#define SOC_SYSMGR_INTF_REGION3_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION3_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION3_REGION_END */
+#define SOC_SYSMGR_INTF_REGION3_REGION_END_OFFSET          0x00000164UL
+#define SOC_SYSMGR_INTF_REGION3_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION3_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION3_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET_OFFSET       0x00000168UL
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION3_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION4_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID_OFFSET        0x0000016CUL
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION4_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION4_REGION_START */
+#define SOC_SYSMGR_INTF_REGION4_REGION_START_OFFSET        0x00000170UL
+#define SOC_SYSMGR_INTF_REGION4_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION4_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION4_REGION_END */
+#define SOC_SYSMGR_INTF_REGION4_REGION_END_OFFSET          0x00000174UL
+#define SOC_SYSMGR_INTF_REGION4_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION4_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION4_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET_OFFSET       0x00000178UL
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION4_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION5_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID_OFFSET        0x0000017CUL
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION5_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION5_REGION_START */
+#define SOC_SYSMGR_INTF_REGION5_REGION_START_OFFSET        0x00000180UL
+#define SOC_SYSMGR_INTF_REGION5_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION5_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION5_REGION_END */
+#define SOC_SYSMGR_INTF_REGION5_REGION_END_OFFSET          0x00000184UL
+#define SOC_SYSMGR_INTF_REGION5_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION5_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION5_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET_OFFSET       0x00000188UL
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION5_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION6_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID_OFFSET        0x0000018CUL
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION6_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION6_REGION_START */
+#define SOC_SYSMGR_INTF_REGION6_REGION_START_OFFSET        0x00000190UL
+#define SOC_SYSMGR_INTF_REGION6_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION6_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION6_REGION_END */
+#define SOC_SYSMGR_INTF_REGION6_REGION_END_OFFSET          0x00000194UL
+#define SOC_SYSMGR_INTF_REGION6_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION6_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION6_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET_OFFSET       0x00000198UL
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION6_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION7_REGION_VALID */
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID_OFFSET        0x0000019CUL
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID_SIZE          32
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_POS      0
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_WIDTH    1
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_MASK     (0x1 << SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_SET(x)   (((x) & 0x1) << SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_CLEAR    (~SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_MASK)
+#define SOC_SYSMGR_INTF_REGION7_REGION_VALID__VAL_RESET    0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION7_REGION_START */
+#define SOC_SYSMGR_INTF_REGION7_REGION_START_OFFSET        0x000001A0UL
+#define SOC_SYSMGR_INTF_REGION7_REGION_START_SIZE          32
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION7_REGION_START__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION7_REGION_END */
+#define SOC_SYSMGR_INTF_REGION7_REGION_END_OFFSET          0x000001A4UL
+#define SOC_SYSMGR_INTF_REGION7_REGION_END_SIZE            32
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION7_REGION_END__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_SYSMGR_INTF_REGION7_REGION_OFFSET */
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET_OFFSET       0x000001A8UL
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET_SIZE         32
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_POS 0
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_WIDTH 12
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_MASK (0xFFF << SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_SET(x) (((x) & 0xFFF) << SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_POS)
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_CLEAR (~SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_MASK)
+#define SOC_SYSMGR_INTF_REGION7_REGION_OFFSET__ADDR_31_20_RESET 0x0
+
+
+/* Register SOC_MSTGROUP_MASTER_ACPU */
+#define SOC_MSTGROUP_MASTER_ACPU_OFFSET                    0x00001000UL
+#define SOC_MSTGROUP_MASTER_ACPU_SIZE                      32
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_POS             0
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_WIDTH           3
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_MASK            (0x7 << SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_SET(x)          (((x) & 0x7) << SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_CLEAR           (~SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_ACPU__GROUPNUM_RESET           0x0
+
+
+/* Register SOC_MSTGROUP_MASTER_SM_SPROT */
+#define SOC_MSTGROUP_MASTER_SM_SPROT_OFFSET                0x00001004UL
+#define SOC_MSTGROUP_MASTER_SM_SPROT_SIZE                  32
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_POS         0
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_WIDTH       3
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_MASK        (0x7 << SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_SET(x)      (((x) & 0x7) << SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_CLEAR       (~SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_SM_SPROT__GROUPNUM_RESET       0x1
+
+
+/* Register SOC_MSTGROUP_MASTER_SM_ACRYP */
+#define SOC_MSTGROUP_MASTER_SM_ACRYP_OFFSET                0x00001008UL
+#define SOC_MSTGROUP_MASTER_SM_ACRYP_SIZE                  32
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_POS         0
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_WIDTH       3
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_MASK        (0x7 << SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_SET(x)      (((x) & 0x7) << SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_CLEAR       (~SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_SM_ACRYP__GROUPNUM_RESET       0x2
+
+
+/* Register SOC_MSTGROUP_MASTER_SM_OTHER */
+#define SOC_MSTGROUP_MASTER_SM_OTHER_OFFSET                0x0000100CUL
+#define SOC_MSTGROUP_MASTER_SM_OTHER_SIZE                  32
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_POS         0
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_WIDTH       3
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_MASK        (0x7 << SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_SET(x)      (((x) & 0x7) << SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_CLEAR       (~SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_SM_OTHER__GROUPNUM_RESET       0x6
+
+
+/* Register SOC_MSTGROUP_MASTER_GE0 */
+#define SOC_MSTGROUP_MASTER_GE0_OFFSET                     0x00001010UL
+#define SOC_MSTGROUP_MASTER_GE0_SIZE                       32
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_POS              0
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_WIDTH            3
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_MASK             (0x7 << SOC_MSTGROUP_MASTER_GE0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_SET(x)           (((x) & 0x7) << SOC_MSTGROUP_MASTER_GE0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_CLEAR            (~SOC_MSTGROUP_MASTER_GE0__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_GE0__GROUPNUM_RESET            0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_GE1 */
+#define SOC_MSTGROUP_MASTER_GE1_OFFSET                     0x00001014UL
+#define SOC_MSTGROUP_MASTER_GE1_SIZE                       32
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_POS              0
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_WIDTH            3
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_MASK             (0x7 << SOC_MSTGROUP_MASTER_GE1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_SET(x)           (((x) & 0x7) << SOC_MSTGROUP_MASTER_GE1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_CLEAR            (~SOC_MSTGROUP_MASTER_GE1__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_GE1__GROUPNUM_RESET            0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_EMMC */
+#define SOC_MSTGROUP_MASTER_EMMC_OFFSET                    0x00001018UL
+#define SOC_MSTGROUP_MASTER_EMMC_SIZE                      32
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_POS             0
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_WIDTH           3
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_MASK            (0x7 << SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_SET(x)          (((x) & 0x7) << SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_CLEAR           (~SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_EMMC__GROUPNUM_RESET           0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_SDIO0 */
+#define SOC_MSTGROUP_MASTER_SDIO0_OFFSET                   0x0000101CUL
+#define SOC_MSTGROUP_MASTER_SDIO0_SIZE                     32
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_POS            0
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_WIDTH          3
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_MASK           (0x7 << SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_SET(x)         (((x) & 0x7) << SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_CLEAR          (~SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_SDIO0__GROUPNUM_RESET          0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_SDIO1 */
+#define SOC_MSTGROUP_MASTER_SDIO1_OFFSET                   0x00001020UL
+#define SOC_MSTGROUP_MASTER_SDIO1_SIZE                     32
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_POS            0
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_WIDTH          3
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_MASK           (0x7 << SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_SET(x)         (((x) & 0x7) << SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_CLEAR          (~SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_SDIO1__GROUPNUM_RESET          0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_USB0 */
+#define SOC_MSTGROUP_MASTER_USB0_OFFSET                    0x00001024UL
+#define SOC_MSTGROUP_MASTER_USB0_SIZE                      32
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_POS             0
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_WIDTH           3
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_MASK            (0x7 << SOC_MSTGROUP_MASTER_USB0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_SET(x)          (((x) & 0x7) << SOC_MSTGROUP_MASTER_USB0__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_CLEAR           (~SOC_MSTGROUP_MASTER_USB0__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_USB0__GROUPNUM_RESET           0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_USB1 */
+#define SOC_MSTGROUP_MASTER_USB1_OFFSET                    0x00001028UL
+#define SOC_MSTGROUP_MASTER_USB1_SIZE                      32
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_POS             0
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_WIDTH           3
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_MASK            (0x7 << SOC_MSTGROUP_MASTER_USB1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_SET(x)          (((x) & 0x7) << SOC_MSTGROUP_MASTER_USB1__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_CLEAR           (~SOC_MSTGROUP_MASTER_USB1__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_USB1__GROUPNUM_RESET           0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_MTEST */
+#define SOC_MSTGROUP_MASTER_MTEST_OFFSET                   0x0000102CUL
+#define SOC_MSTGROUP_MASTER_MTEST_SIZE                     32
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_POS            0
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_WIDTH          3
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_MASK           (0x7 << SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_SET(x)         (((x) & 0x7) << SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_CLEAR          (~SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_MTEST__GROUPNUM_RESET          0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_JTAG2AHB */
+#define SOC_MSTGROUP_MASTER_JTAG2AHB_OFFSET                0x00001030UL
+#define SOC_MSTGROUP_MASTER_JTAG2AHB_SIZE                  32
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_POS         0
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_WIDTH       3
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_MASK        (0x7 << SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_SET(x)      (((x) & 0x7) << SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_CLEAR       (~SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_JTAG2AHB__GROUPNUM_RESET       0x4
+
+
+/* Register SOC_MSTGROUP_MASTER_CORESIGHT */
+#define SOC_MSTGROUP_MASTER_CORESIGHT_OFFSET               0x00001034UL
+#define SOC_MSTGROUP_MASTER_CORESIGHT_SIZE                 32
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_POS        0
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_WIDTH      3
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_MASK       (0x7 << SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_SET(x)     (((x) & 0x7) << SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_CLEAR      (~SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_CORESIGHT__GROUPNUM_RESET      0x5
+
+
+/* Register SOC_MSTGROUP_MASTER_PDMA */
+#define SOC_MSTGROUP_MASTER_PDMA_OFFSET                    0x00001038UL
+#define SOC_MSTGROUP_MASTER_PDMA_SIZE                      32
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_POS             0
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_WIDTH           3
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_MASK            (0x7 << SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_SET(x)          (((x) & 0x7) << SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_CLEAR           (~SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_PDMA__GROUPNUM_RESET           0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_VIO */
+#define SOC_MSTGROUP_MASTER_VIO_OFFSET                     0x0000103CUL
+#define SOC_MSTGROUP_MASTER_VIO_SIZE                       32
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_POS              0
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_WIDTH            3
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_MASK             (0x7 << SOC_MSTGROUP_MASTER_VIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_SET(x)           (((x) & 0x7) << SOC_MSTGROUP_MASTER_VIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_CLEAR            (~SOC_MSTGROUP_MASTER_VIO__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_VIO__GROUPNUM_RESET            0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_AIO */
+#define SOC_MSTGROUP_MASTER_AIO_OFFSET                     0x00001040UL
+#define SOC_MSTGROUP_MASTER_AIO_SIZE                       32
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_POS              0
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_WIDTH            3
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_MASK             (0x7 << SOC_MSTGROUP_MASTER_AIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_SET(x)           (((x) & 0x7) << SOC_MSTGROUP_MASTER_AIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_CLEAR            (~SOC_MSTGROUP_MASTER_AIO__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_AIO__GROUPNUM_RESET            0x3
+
+
+/* Register SOC_MSTGROUP_MASTER_CIO */
+#define SOC_MSTGROUP_MASTER_CIO_OFFSET                     0x00001044UL
+#define SOC_MSTGROUP_MASTER_CIO_SIZE                       32
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_POS              0
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_WIDTH            3
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_MASK             (0x7 << SOC_MSTGROUP_MASTER_CIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_SET(x)           (((x) & 0x7) << SOC_MSTGROUP_MASTER_CIO__GROUPNUM_POS)
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_CLEAR            (~SOC_MSTGROUP_MASTER_CIO__GROUPNUM_MASK)
+#define SOC_MSTGROUP_MASTER_CIO__GROUPNUM_RESET            0x3
+
+
+/* Register SOC_PROTOR_SECURECPU_SEAXI */
+#define SOC_PROTOR_SECURECPU_SEAXI_OFFSET                  0x00001200UL
+#define SOC_PROTOR_SECURECPU_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECURECPU_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREAIO_SEAXI */
+#define SOC_PROTOR_SECUREAIO_SEAXI_OFFSET                  0x00001204UL
+#define SOC_PROTOR_SECUREAIO_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREAIO_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREVIO_SEAXI */
+#define SOC_PROTOR_SECUREVIO_SEAXI_OFFSET                  0x00001208UL
+#define SOC_PROTOR_SECUREVIO_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREVIO_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECURECIO_SEAXI */
+#define SOC_PROTOR_SECURECIO_SEAXI_OFFSET                  0x0000120CUL
+#define SOC_PROTOR_SECURECIO_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECURECIO_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREGPU_SEAXI */
+#define SOC_PROTOR_SECUREGPU_SEAXI_OFFSET                  0x00001210UL
+#define SOC_PROTOR_SECUREGPU_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREGPU_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECURENPU_SEAXI */
+#define SOC_PROTOR_SECURENPU_SEAXI_OFFSET                  0x00001214UL
+#define SOC_PROTOR_SECURENPU_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECURENPU_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREMTEST_SEAXI */
+#define SOC_PROTOR_SECUREMTEST_SEAXI_OFFSET                0x00001218UL
+#define SOC_PROTOR_SECUREMTEST_SEAXI_SIZE                  32
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_POS    0
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_WIDTH  1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_MASK   (0x1 << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_SET(x) (((x) & 0x1) << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_CLEAR  (~SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDEW_RESET  0x0
+
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_POS         1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_WIDTH       1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_MASK        (0x1 << SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_CLEAR       (~SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALW_RESET       0x0
+
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_POS    2
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_WIDTH  1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_MASK   (0x1 << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_SET(x) (((x) & 0x1) << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_CLEAR  (~SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVERRIDER_RESET  0x0
+
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_POS         3
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_WIDTH       1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_MASK        (0x1 << SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_CLEAR       (~SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTVALR_RESET       0x0
+
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_POS       4
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_WIDTH     1
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_MASK      (0x1 << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_SET(x)    (((x) & 0x1) << SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_CLEAR     (~SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREMTEST_SEAXI__PROTOVLOCK_RESET     0x0
+
+
+/* Register SOC_PROTOR_SECUREGE0_SEAXI */
+#define SOC_PROTOR_SECUREGE0_SEAXI_OFFSET                  0x0000121CUL
+#define SOC_PROTOR_SECUREGE0_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREGE0_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREGE1_SEAXI */
+#define SOC_PROTOR_SECUREGE1_SEAXI_OFFSET                  0x00001220UL
+#define SOC_PROTOR_SECUREGE1_SEAXI_SIZE                    32
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_POS      0
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_WIDTH    1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_MASK     (0x1 << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_CLEAR    (~SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDEW_RESET    0x0
+
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_POS           1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_WIDTH         1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_MASK          (0x1 << SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_CLEAR         (~SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALW_RESET         0x0
+
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_POS      2
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_WIDTH    1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_MASK     (0x1 << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_SET(x)   (((x) & 0x1) << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_CLEAR    (~SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVERRIDER_RESET    0x0
+
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_POS           3
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_WIDTH         1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_MASK          (0x1 << SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_SET(x)        (((x) & 0x1) << SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_CLEAR         (~SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTVALR_RESET         0x0
+
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_POS         4
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_WIDTH       1
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_MASK        (0x1 << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_CLEAR       (~SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREGE1_SEAXI__PROTOVLOCK_RESET       0x0
+
+
+/* Register SOC_PROTOR_SECUREEMMC_SEAXI */
+#define SOC_PROTOR_SECUREEMMC_SEAXI_OFFSET                 0x00001224UL
+#define SOC_PROTOR_SECUREEMMC_SEAXI_SIZE                   32
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_POS     0
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_WIDTH   1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_MASK    (0x1 << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_CLEAR   (~SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDEW_RESET   0x0
+
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_POS          1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_WIDTH        1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_MASK         (0x1 << SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_CLEAR        (~SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALW_RESET        0x0
+
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_POS     2
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_WIDTH   1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_MASK    (0x1 << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_CLEAR   (~SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVERRIDER_RESET   0x0
+
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_POS          3
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_WIDTH        1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_MASK         (0x1 << SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_CLEAR        (~SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTVALR_RESET        0x0
+
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_POS        4
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_WIDTH      1
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_MASK       (0x1 << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_SET(x)     (((x) & 0x1) << SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_CLEAR      (~SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREEMMC_SEAXI__PROTOVLOCK_RESET      0x0
+
+
+/* Register SOC_PROTOR_SECURESDIO0_SEAXI */
+#define SOC_PROTOR_SECURESDIO0_SEAXI_OFFSET                0x00001228UL
+#define SOC_PROTOR_SECURESDIO0_SEAXI_SIZE                  32
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_POS    0
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_WIDTH  1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_MASK   (0x1 << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_SET(x) (((x) & 0x1) << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_CLEAR  (~SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDEW_RESET  0x0
+
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_POS         1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_WIDTH       1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_MASK        (0x1 << SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_CLEAR       (~SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALW_RESET       0x0
+
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_POS    2
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_WIDTH  1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_MASK   (0x1 << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_SET(x) (((x) & 0x1) << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_CLEAR  (~SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVERRIDER_RESET  0x0
+
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_POS         3
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_WIDTH       1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_MASK        (0x1 << SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_CLEAR       (~SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTVALR_RESET       0x0
+
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_POS       4
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_WIDTH     1
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_MASK      (0x1 << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_SET(x)    (((x) & 0x1) << SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_CLEAR     (~SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECURESDIO0_SEAXI__PROTOVLOCK_RESET     0x0
+
+
+/* Register SOC_PROTOR_SECURESDIO1_SEAXI */
+#define SOC_PROTOR_SECURESDIO1_SEAXI_OFFSET                0x0000122CUL
+#define SOC_PROTOR_SECURESDIO1_SEAXI_SIZE                  32
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_POS    0
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_WIDTH  1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_MASK   (0x1 << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_SET(x) (((x) & 0x1) << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_CLEAR  (~SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDEW_RESET  0x0
+
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_POS         1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_WIDTH       1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_MASK        (0x1 << SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_CLEAR       (~SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALW_RESET       0x0
+
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_POS    2
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_WIDTH  1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_MASK   (0x1 << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_SET(x) (((x) & 0x1) << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_CLEAR  (~SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVERRIDER_RESET  0x0
+
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_POS         3
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_WIDTH       1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_MASK        (0x1 << SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_SET(x)      (((x) & 0x1) << SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_CLEAR       (~SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTVALR_RESET       0x0
+
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_POS       4
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_WIDTH     1
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_MASK      (0x1 << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_SET(x)    (((x) & 0x1) << SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_CLEAR     (~SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECURESDIO1_SEAXI__PROTOVLOCK_RESET     0x0
+
+
+/* Register SOC_PROTOR_SECUREUSB0_SEAXI */
+#define SOC_PROTOR_SECUREUSB0_SEAXI_OFFSET                 0x00001230UL
+#define SOC_PROTOR_SECUREUSB0_SEAXI_SIZE                   32
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_POS     0
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_WIDTH   1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_MASK    (0x1 << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_CLEAR   (~SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDEW_RESET   0x0
+
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_POS          1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_WIDTH        1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_MASK         (0x1 << SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_CLEAR        (~SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALW_RESET        0x0
+
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_POS     2
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_WIDTH   1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_MASK    (0x1 << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_CLEAR   (~SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVERRIDER_RESET   0x0
+
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_POS          3
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_WIDTH        1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_MASK         (0x1 << SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_CLEAR        (~SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTVALR_RESET        0x0
+
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_POS        4
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_WIDTH      1
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_MASK       (0x1 << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_SET(x)     (((x) & 0x1) << SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_CLEAR      (~SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREUSB0_SEAXI__PROTOVLOCK_RESET      0x0
+
+
+/* Register SOC_PROTOR_SECUREUSB1_SEAXI */
+#define SOC_PROTOR_SECUREUSB1_SEAXI_OFFSET                 0x00001234UL
+#define SOC_PROTOR_SECUREUSB1_SEAXI_SIZE                   32
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_POS     0
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_WIDTH   1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_MASK    (0x1 << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_CLEAR   (~SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDEW_RESET   0x0
+
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_POS          1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_WIDTH        1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_MASK         (0x1 << SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_CLEAR        (~SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALW_RESET        0x0
+
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_POS     2
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_WIDTH   1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_MASK    (0x1 << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_CLEAR   (~SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVERRIDER_RESET   0x0
+
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_POS          3
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_WIDTH        1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_MASK         (0x1 << SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_CLEAR        (~SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTVALR_RESET        0x0
+
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_POS        4
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_WIDTH      1
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_MASK       (0x1 << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_SET(x)     (((x) & 0x1) << SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_CLEAR      (~SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREUSB1_SEAXI__PROTOVLOCK_RESET      0x0
+
+
+/* Register SOC_PROTOR_SECUREPDMA_SEAXI */
+#define SOC_PROTOR_SECUREPDMA_SEAXI_OFFSET                 0x00001238UL
+#define SOC_PROTOR_SECUREPDMA_SEAXI_SIZE                   32
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_POS     0
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_WIDTH   1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_MASK    (0x1 << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_CLEAR   (~SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_MASK)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDEW_RESET   0x0
+
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_POS          1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_WIDTH        1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_MASK         (0x1 << SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_CLEAR        (~SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_MASK)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALW_RESET        0x0
+
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_POS     2
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_WIDTH   1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_MASK    (0x1 << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_SET(x)  (((x) & 0x1) << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_CLEAR   (~SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_MASK)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVERRIDER_RESET   0x0
+
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_POS          3
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_WIDTH        1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_MASK         (0x1 << SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_SET(x)       (((x) & 0x1) << SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_CLEAR        (~SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_MASK)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTVALR_RESET        0x0
+
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_POS        4
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_WIDTH      1
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_MASK       (0x1 << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_SET(x)     (((x) & 0x1) << SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_POS)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_CLEAR      (~SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_MASK)
+#define SOC_PROTOR_SECUREPDMA_SEAXI__PROTOVLOCK_RESET      0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL_OFFSET     0x00001300UL
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG_OFFSET  0x00001304UL
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1_OFFSET 0x00001308UL
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR_OFFSET    0x0000130CUL
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR_OFFSET    0x00001310UL
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL0_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL_OFFSET     0x00001314UL
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG_OFFSET  0x00001318UL
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1_OFFSET 0x0000131CUL
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR_OFFSET    0x00001320UL
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR_OFFSET    0x00001324UL
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL1_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL_OFFSET     0x00001328UL
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG_OFFSET  0x0000132CUL
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1_OFFSET 0x00001330UL
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR_OFFSET    0x00001334UL
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR_OFFSET    0x00001338UL
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL2_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL_OFFSET     0x0000133CUL
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG_OFFSET  0x00001340UL
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1_OFFSET 0x00001344UL
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR_OFFSET    0x00001348UL
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR_OFFSET    0x0000134CUL
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL3_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL_OFFSET     0x00001350UL
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG_OFFSET  0x00001354UL
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1_OFFSET 0x00001358UL
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR_OFFSET    0x0000135CUL
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR_OFFSET    0x00001360UL
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL4_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL_OFFSET     0x00001364UL
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG_OFFSET  0x00001368UL
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1_OFFSET 0x0000136CUL
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR_OFFSET    0x00001370UL
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR_OFFSET    0x00001374UL
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL5_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL_OFFSET     0x00001378UL
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG_OFFSET  0x0000137CUL
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1_OFFSET 0x00001380UL
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR_OFFSET    0x00001384UL
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR_OFFSET    0x00001388UL
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL6_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL_OFFSET     0x0000138CUL
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG_OFFSET  0x00001390UL
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1_OFFSET 0x00001394UL
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR_OFFSET    0x00001398UL
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR_OFFSET    0x0000139CUL
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL0_CTRL7_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL_OFFSET     0x00001400UL
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG_OFFSET  0x00001404UL
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1_OFFSET 0x00001408UL
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR_OFFSET    0x0000140CUL
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR_OFFSET    0x00001410UL
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL0_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL_OFFSET     0x00001414UL
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG_OFFSET  0x00001418UL
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1_OFFSET 0x0000141CUL
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR_OFFSET    0x00001420UL
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR_OFFSET    0x00001424UL
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL1_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL_OFFSET     0x00001428UL
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG_OFFSET  0x0000142CUL
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1_OFFSET 0x00001430UL
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR_OFFSET    0x00001434UL
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR_OFFSET    0x00001438UL
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL2_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL_OFFSET     0x0000143CUL
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG_OFFSET  0x00001440UL
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1_OFFSET 0x00001444UL
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR_OFFSET    0x00001448UL
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR_OFFSET    0x0000144CUL
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL3_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL_OFFSET     0x00001450UL
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG_OFFSET  0x00001454UL
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1_OFFSET 0x00001458UL
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR_OFFSET    0x0000145CUL
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR_OFFSET    0x00001460UL
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL4_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL_OFFSET     0x00001464UL
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG_OFFSET  0x00001468UL
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1_OFFSET 0x0000146CUL
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR_OFFSET    0x00001470UL
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR_OFFSET    0x00001474UL
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL5_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL_OFFSET     0x00001478UL
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG_OFFSET  0x0000147CUL
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1_OFFSET 0x00001480UL
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR_OFFSET    0x00001484UL
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR_OFFSET    0x00001488UL
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL6_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL_OFFSET     0x0000148CUL
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG_OFFSET  0x00001490UL
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1_OFFSET 0x00001494UL
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR_OFFSET    0x00001498UL
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR_OFFSET    0x0000149CUL
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL1_CTRL7_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL_OFFSET     0x00001500UL
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG_OFFSET  0x00001504UL
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1_OFFSET 0x00001508UL
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR_OFFSET    0x0000150CUL
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR_OFFSET    0x00001510UL
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL0_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL_OFFSET     0x00001514UL
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG_OFFSET  0x00001518UL
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1_OFFSET 0x0000151CUL
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR_OFFSET    0x00001520UL
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR_OFFSET    0x00001524UL
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL1_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL_OFFSET     0x00001528UL
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG_OFFSET  0x0000152CUL
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1_OFFSET 0x00001530UL
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR_OFFSET    0x00001534UL
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR_OFFSET    0x00001538UL
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL2_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL_OFFSET     0x0000153CUL
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG_OFFSET  0x00001540UL
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1_OFFSET 0x00001544UL
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR_OFFSET    0x00001548UL
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR_OFFSET    0x0000154CUL
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL3_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL_OFFSET     0x00001550UL
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG_OFFSET  0x00001554UL
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1_OFFSET 0x00001558UL
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR_OFFSET    0x0000155CUL
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR_OFFSET    0x00001560UL
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL4_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL_OFFSET     0x00001564UL
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG_OFFSET  0x00001568UL
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1_OFFSET 0x0000156CUL
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR_OFFSET    0x00001570UL
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR_OFFSET    0x00001574UL
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL5_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL_OFFSET     0x00001578UL
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG_OFFSET  0x0000157CUL
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1_OFFSET 0x00001580UL
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR_OFFSET    0x00001584UL
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR_OFFSET    0x00001588UL
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL6_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL_OFFSET     0x0000158CUL
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG_OFFSET  0x00001590UL
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1_OFFSET 0x00001594UL
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR_OFFSET    0x00001598UL
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR_OFFSET    0x0000159CUL
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL2_CTRL7_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL_OFFSET     0x00001600UL
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG_OFFSET  0x00001604UL
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1_OFFSET 0x00001608UL
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR_OFFSET    0x0000160CUL
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR_OFFSET    0x00001610UL
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL0_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL_OFFSET     0x00001614UL
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG_OFFSET  0x00001618UL
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1_OFFSET 0x0000161CUL
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR_OFFSET    0x00001620UL
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR_OFFSET    0x00001624UL
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL1_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL_OFFSET     0x00001628UL
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG_OFFSET  0x0000162CUL
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1_OFFSET 0x00001630UL
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR_OFFSET    0x00001634UL
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR_OFFSET    0x00001638UL
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL2_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL_OFFSET     0x0000163CUL
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG_OFFSET  0x00001640UL
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1_OFFSET 0x00001644UL
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR_OFFSET    0x00001648UL
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR_OFFSET    0x0000164CUL
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL3_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL_OFFSET     0x00001650UL
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG_OFFSET  0x00001654UL
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1_OFFSET 0x00001658UL
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR_OFFSET    0x0000165CUL
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR_OFFSET    0x00001660UL
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL4_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL_OFFSET     0x00001664UL
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG_OFFSET  0x00001668UL
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1_OFFSET 0x0000166CUL
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR_OFFSET    0x00001670UL
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR_OFFSET    0x00001674UL
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL5_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL_OFFSET     0x00001678UL
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG_OFFSET  0x0000167CUL
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1_OFFSET 0x00001680UL
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR_OFFSET    0x00001684UL
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR_OFFSET    0x00001688UL
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL6_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL */
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL_OFFSET     0x0000168CUL
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL_SIZE       32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__ENABLE_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_POS  1
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_WIDTH 1
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_MASK (0x1 << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__LOCK_RESET 0x0
+
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_POS    2
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_WIDTH  1
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_MASK   (0x1 << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_SET(x) (((x) & 0x1) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_CLEAR  (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_CTRL__NS_RESET  0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG */
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG_OFFSET  0x00001690UL
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG_SIZE    32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG__S_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1 */
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1_OFFSET 0x00001694UL
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1_SIZE   32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_READ_EN_RESET 0xFFFF
+
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_WIDTH 16
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK (0xFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_SET(x) (((x) & 0xFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_MST_CFG1__NS_WRITE_EN_RESET 0xFFFF
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR_OFFSET    0x00001698UL
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_SADDR__START_ADDR_RESET 0x0
+
+
+/* Register SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR */
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR_OFFSET    0x0000169CUL
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR_SIZE      32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_POS 0
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_WIDTH 32
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_MASK (0xFFFFFFFF << SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_SET(x) (((x) & 0xFFFFFFFF) << SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_POS)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_CLEAR (~SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_MASK)
+#define SOC_SECUREREGIONCTRL3_CTRL7_REGION_EADDR__END_ADDR_RESET 0x0
+
+
+/* Register SOC_PERIF_PPC0_CTRL0 */
+#define SOC_PERIF_PPC0_CTRL0_OFFSET                        0x00001700UL
+#define SOC_PERIF_PPC0_CTRL0_SIZE                          32
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_POS             0
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_WIDTH           1
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_MASK            (0x1 << SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_POS)
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_SET(x)          (((x) & 0x1) << SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_POS)
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_CLEAR           (~SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_MASK)
+#define SOC_PERIF_PPC0_CTRL0__CFG_SEC_RESP_RESET           0x0
+
+
+/* Register SOC_PERIF_PPC0_CTRL1 */
+#define SOC_PERIF_PPC0_CTRL1_OFFSET                        0x00001704UL
+#define SOC_PERIF_PPC0_CTRL1_SIZE                          32
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_POS                   0
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_WIDTH                 16
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_MASK                  (0xFFFF << SOC_PERIF_PPC0_CTRL1__CFG_AP_POS)
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_SET(x)                (((x) & 0xFFFF) << SOC_PERIF_PPC0_CTRL1__CFG_AP_POS)
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_CLEAR                 (~SOC_PERIF_PPC0_CTRL1__CFG_AP_MASK)
+#define SOC_PERIF_PPC0_CTRL1__CFG_AP_RESET                 0xFFFF
+
+
+/* Register SOC_PERIF_PPC0_CTRL2 */
+#define SOC_PERIF_PPC0_CTRL2_OFFSET                        0x00001708UL
+#define SOC_PERIF_PPC0_CTRL2_SIZE                          32
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_POS               0
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_WIDTH             16
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_MASK              (0xFFFF << SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_POS)
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_SET(x)            (((x) & 0xFFFF) << SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_POS)
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_CLEAR             (~SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_MASK)
+#define SOC_PERIF_PPC0_CTRL2__CFG_NONSEC_RESET             0xFFFF
+
+
+/* Register SOC_PERIF_PPC0_CTRL3 */
+#define SOC_PERIF_PPC0_CTRL3_OFFSET                        0x0000170CUL
+#define SOC_PERIF_PPC0_CTRL3_SIZE                          32
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_POS               0
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_WIDTH             1
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_MASK              (0x1 << SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_POS)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_SET(x)            (((x) & 0x1) << SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_POS)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_CLEAR             (~SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_MASK)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_ENABLE_RESET             0x0
+
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_POS                1
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_WIDTH              1
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_MASK               (0x1 << SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_POS)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_SET(x)             (((x) & 0x1) << SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_POS)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_CLEAR              (~SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_MASK)
+#define SOC_PERIF_PPC0_CTRL3__IRQ_CLEAR_RESET              0x0
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif     /* SOC_H */

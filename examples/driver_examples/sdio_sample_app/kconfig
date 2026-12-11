@@ -1,0 +1,97 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_SDIO_DEMO_APP
+    bool "SDIO_DEMO_APP"
+    help
+        This option selects SDIO_Demo_Application
+
+if APP_SDIO_DEMO_APP
+
+config APP_SDIO_TEST_INSTANCE
+    int "SDIO_TEST_INSTANCE"
+    default 1
+    help
+        SDIO instance number to be used for testing.
+
+# ================================================================
+# Data Transfer Parameters
+# ================================================================
+
+config APP_SDIO_DATA_ADDRESS
+    hex "SDIO_DATA_ADDRESS"
+    default 0x0
+    help
+        Address to write/read data on the card or eMMC.
+        type ul
+
+config APP_SDIO_DATA_NO_BLOCKS
+    int "SDIO_DATA_NO_BLOCKS"
+    default 1
+    help
+        Number of blocks to write/read.
+        Default is single block transfer.
+        type ul
+
+config APP_SDIO_DATA_TIMEOUT
+    int "SDIO_DATA_TIMEOUT"
+    default 12
+    help
+        Timeout value for SDIO data transfer.
+        type ul
+
+
+# ================================================================
+# Auto Command Selection
+# ================================================================
+
+choice
+    prompt "SDIO Auto Command Selection"
+    default APP_SDIO_AUTO_CMD_NONE
+
+config APP_SDIO_AUTO_CMD_NONE
+    bool "SDIO_AUTO_CMD_NONE"
+
+config APP_SDIO_AUTO_CMD_12
+    bool "SDIO_AUTO_CMD_12"
+
+config APP_SDIO_AUTO_CMD_23
+    bool "SDIO_AUTO_CMD_23"
+
+config APP_SDIO_AUTO_CMD_AUTO
+    bool "SDIO_AUTO_CMD_AUTO"
+
+endchoice
+
+
+# Hidden integer mapping (actual enum value)
+config APP_SDIO_DATA_AUTO_CMD
+    int
+    default 0 if APP_SDIO_AUTO_CMD_NONE
+    default 1 if APP_SDIO_AUTO_CMD_12
+    default 2 if APP_SDIO_AUTO_CMD_23
+    default 3 if APP_SDIO_AUTO_CMD_AUTO
+
+# ================================================================
+# Optional Features
+# ================================================================
+
+config APP_SDIO_DATA_EN_RELIABLE_DATA
+    int "SDIO_DATA_EN_RELIABLE_DATA"
+    default 0
+    help
+        Enables reliable write mode for eMMC devices.
+
+config APP_SDIO_DATA_EN_DMA
+    int "SDIO_DATA_EN_DMA"
+    default 0
+    help
+        Enables DMA mode for SDIO transfers.
+
+endif
+
+endmenu # Application Configuration

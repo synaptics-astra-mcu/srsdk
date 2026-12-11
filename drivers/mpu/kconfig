@@ -1,0 +1,5 @@
+config MODULE_MPU_ENABLED
+    bool "MODULE_MPU_ENABLED"
+    default n
+    help
+        This config enables the MPU driver

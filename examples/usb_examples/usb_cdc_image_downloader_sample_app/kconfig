@@ -1,0 +1,29 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED
+    bool "USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED"
+    help
+        This config enables the USB_CDC_IMAGE_DOWNLOADER sample application
+
+if APP_USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED
+
+menu "INPUT IMAGE CONFIGURATION"
+
+config APP_INPUT_IMAGE_WIDTH
+    int "INPUT_IMAGE_WIDTH"
+    default 320
+
+config APP_INPUT_IMAGE_HEIGHT
+    int "INPUT_IMAGE_HEIGHT"
+    default 320
+
+endmenu # INPUT IMAGE CONFIGURATION
+
+endif # APP_USB_CDC_IMAGE_DOWNLOADER_SAMPLE_APP_ENABLED
+
+endmenu

@@ -1,0 +1,4 @@
+config APP_HOOK_REF_CODE
+    bool "APP_HOOK_REF_CODE"
+    default n
+    depends on BUILD_TYPE = "bootloader"

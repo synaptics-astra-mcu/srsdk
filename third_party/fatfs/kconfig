@@ -1,0 +1,5 @@
+config FATFS_ENABLED
+    bool "FATFS_ENABLED"
+    depends on MODULE_SDIO_ENABLED
+    help
+        Enable FATFS module

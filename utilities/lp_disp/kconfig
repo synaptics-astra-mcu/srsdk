@@ -1,0 +1,17 @@
+config MODULE_LP_DISP_ENABLED
+    bool "MODULE_LP_DISP_ENABLED"
+    default n
+    depends on MODULE_SYS_MNG_ENABLED
+    select MODULE_DISP_RPMSG_ENABLED
+    select MODULE_LCDC_ENABLED
+    help
+        This config enables the Display driver (LCDC + PLL).
+
+config MODULE_DISP_RPMSG_ENABLED
+    bool "MODULE_DISP_RPMSG_ENABLED"
+    default y
+    depends on MODULE_LP_DISP_ENABLED && MODULE_SYS_MNG_ENABLED
+    help
+        This config enables the Display RPMsg handler.
+        Receives panel Timing Generator configuration from Linux via RPMsg endpoint 31.
+        Independent from ping-pong test RPMsg (endpoint 30).

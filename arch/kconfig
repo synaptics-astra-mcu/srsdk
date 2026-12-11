@@ -1,0 +1,83 @@
+config SYNA_FPU
+    string
+    default 'NO_FPU' if !SYNA_CPU_HAS_FPU
+    default 'SP_FPU' if SYNA_CPU_HAS_SP_FPU
+    default 'DP_FPU' if SYNA_CPU_HAS_DP_FPU
+
+config SYNA_DSP
+    string
+    default 'NO_DSP' if !SYNA_CPU_HAS_DSP
+    default 'DSP'    if SYNA_CPU_HAS_DSP
+
+config SYNA_MVE
+    string
+    default 'INT_MVE'   if SYNA_MVE_INT_MVE
+    default 'FP_MVE'    if SYNA_MVE_FP_MVE
+
+# Architecture definition
+config SYNA_CPU_ARCH_ARM
+    bool "SYNA_CPU_ARCH_ARM"
+
+config SYNA_CPU_ARCH_DSP
+    bool
+
+# CPU features
+config SYNA_CPU_HAS_FPU
+    bool
+
+config SYNA_CPU_HAS_SP_FPU
+    bool
+    select SYNA_CPU_HAS_FPU
+    help
+      Single-precision FPU
+
+config SYNA_CPU_HAS_DP_FPU
+    bool
+    select SYNA_CPU_HAS_FPU
+    help
+      Double-precision FPU
+
+config SYNA_CPU_HAS_DSP
+    bool
+    help
+      ARM DSP extension
+
+config SYNA_MVE_FP_MVE
+    bool
+    help
+        ARM MVE
+
+config SYNA_ARM_CMSE_ENABLED
+    bool
+    help
+        ENABLE ARM CMSE LIB
+
+# ---- Byte Order ----
+
+config BYTE_ORDER_LITTLE
+    bool
+
+config BYTE_ORDER_BIG
+    bool
+
+config BYTE_ORDER
+    string
+    default "Little-endian" if BYTE_ORDER_LITTLE
+    default "Big-endian" if BYTE_ORDER_BIG
+
+menu "Architecture Config"
+
+config ENABLE_ARCH_ARM
+    bool "Enable ARM cores"
+    default n
+    help
+        Enabled ARM cores
+rsource "./arm/Kconfig"
+
+config SYNA_ARCH
+    string "SYNA_ARCH"
+    default "arm" if ENABLE_ARCH_ARM
+
+endmenu
+
+

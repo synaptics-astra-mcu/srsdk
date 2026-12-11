@@ -1,0 +1,5 @@
+config MODULE_ETHOSU_CORE_DRIVER_ENABLED
+    bool "MODULE_ETHOSU_CORE_DRIVER_ENABLED"
+    select MODULE_ETHOSU_ENABLED
+    help
+        This option enables the Ethos-U NPU core driver.

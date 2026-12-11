@@ -1,0 +1,165 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_PERSON_DETECTION_ENABLED
+    bool "UC_PERSON_DETECTION_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This config enables the Detection usecase. The UC_PERSON_DETECTION sample application
+        is used for real-time object detection within the camera's field of view. This
+        application identifies whether a person is present in the frame and provides the bounding
+        box coordinates for each detected individual. Along with the coordinates, it also outputs
+        a confidence score indicating the likelihood that the detected object is a person.
+        The application supports detection of multiple persons simultaneously within a single frame.
+
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+menu "Usecase Configuration"
+    depends on APP_UC_PERSON_DETECTION_ENABLED
+
+config APP_MAX_NUM_OF_BOXES
+    int "MAX_NUM_OF_BOXES"
+    default 215
+
+config APP_BBOX_MAX_DETECTIONS
+    int "BBOX_MAX_DETECTIONS"
+    default 60  if WQVGA_MODEL
+    default 128 if VGA_MODEL
+
+config APP_BB_Y_SHIFT
+    int "BB_Y_SHIFT"
+    default 105
+
+config APP_META_DATA_LENGTH
+    int "META_DATA_LENGTH"
+    default 70
+
+endmenu
+
+menu "Timing and Timeout Configuration"
+    depends on APP_UC_PERSON_DETECTION_ENABLED
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+config APP_USB_CONNECT_TIMEOUT
+    int "USB_CONNECT_TIMEOUT"
+    depends on APP_UC_AUTO_RUN
+    default 10000
+
+endmenu
+
+menu "Threshold Values"
+
+config APP_SIOU_THRESH
+    string "SIOU_THRESH"
+    default "0.3"
+    help
+        type double
+
+config APP_SCONF_THRESH
+    string "SCONF_THRESH"
+    default "0.25"
+    help
+        type double
+
+endmenu
+
+menu "USB and Communication"
+    depends on APP_UC_PERSON_DETECTION_ENABLED
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+endmenu
+
+menu "Image Processing"
+    depends on APP_UC_PERSON_DETECTION_ENABLED
+
+config APP_IMAGE_SENSE_ENABLED
+    bool "IMAGE_SENSE_ENABLED"
+    default y if MODULE_LP_SENSE_ENABLED && !MODULE_M4_ACTIVATED
+
+config APP_HIGH_FPS_OV02C210_IMAGE_PROC
+    bool "HIGH_FPS_OV02C210_IMAGE_PROC"
+    default y if !APP_IMAGE_SENSE_ENABLED
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    depends on APP_UC_PERSON_DETECTION_ENABLED
+    bool "UC_AUTO_RUN"
+
+config APP_MODEL_INPUT_WIDTH
+    int
+    default 480 if WQVGA_MODEL
+    default 640 if VGA_MODEL
+    help
+        Neural network model input width in pixels
+
+config APP_MODEL_INPUT_HEIGHT
+    int
+    default 256 if WQVGA_MODEL
+    default 480 if VGA_MODEL
+    help
+        Neural network model input height in pixels
+
+config APP_CAPTURE_FRAME_WIDTH
+    int
+    default 648 if VGA_MODEL
+    default 648 if SENSOR_TYPE_PARALLEL
+    help
+        Camera capture frame width in pixels
+
+config APP_CAPTURE_FRAME_HEIGHT
+    int
+    default 480 if VGA_MODEL
+    default 368 if SENSOR_TYPE_PARALLEL
+    help
+        Camera capture frame height in pixels
+
+endmenu # Application Configuration

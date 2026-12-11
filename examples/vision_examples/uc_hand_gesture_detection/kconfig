@@ -1,0 +1,254 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_UC_HAND_GESTURE_DETECTION_ENABLED
+    bool "UC_HAND_GESTURE_DETECTION_ENABLED"
+    select MODULE_NPU_ENABLED
+    select INFRA_IMAGE_PROCESSING_ENABLED
+    help
+        This config enables the Hand Gesture Detection usecase. The UC_HAND_GESTURE_DETECTION
+        sample application is used for real-time identification and classification of various
+        hand gestures within the camera's field of view. This application identifies 10 distinct
+        gestures (One, Two, Three, Four, Palm, Pinch, Fist, Thumbs Up, Thumbs Down, Others) for
+        hands captured in the frame, providing their bounding box coordinates and a confidence score.
+
+if APP_UC_HAND_GESTURE_DETECTION_ENABLED
+
+#FLASH CONFIGURATION
+
+config APP_INFER_FLASH_HEADER_SIZE
+hex 
+default 0x280
+
+config APP_INFER_FLASH_MODEL_A_OFFSET
+hex
+default 0x1C
+
+config APP_INFER_NVM_A_OFFSET_IN_FLASH
+hex
+default 0x94
+
+config APP_INFER_FLASH_MODEL_B_OFFSET
+hex
+default 0x20
+
+config APP_INFER_NVM_B_OFFSET_IN_FLASH
+hex
+default 0x98
+
+#INFERENCE CONFIGURATION
+config APP_INFER_INPUT_INDEX
+int
+default 0
+
+config APP_MAX_TENSORS
+int
+default 10
+
+menu "model configurations"
+depends on HD_MODEL
+
+config APP_MODEL_INPUT_WIDTH
+    int "MODEL_INPUT_WIDTH"
+    default 1280
+
+config APP_MODEL_INPUT_HEIGHT
+    int "MODEL_INPUT_HEIGHT"
+    default 704
+
+config APP_CAPTURE_FRAME_WIDTH
+    int "CAPTURE_FRAME_WIDTH"
+    default "1296"
+
+config APP_SECOND_MODEL_INPUT_WIDTH
+    int "SECOND_MODEL_INPUT_WIDTH"
+    default 320
+
+config APP_SECOND_MODEL_INPUT_HEIGHT
+    int "SECOND_MODEL_INPUT_HEIGHT"
+    default 320
+
+endmenu
+
+menu "Timing and Queue Configuration"
+
+config APP_RESPONSE_READY_TIMEOUT
+    int "RESPONSE_READY_TIMEOUT"
+    default 100
+    help
+        Timeout in milliseconds to wait for response ready.
+
+config APP_MAX_QUEUE_MESSAGES
+    int "MAX_QUEUE_MESSAGES"
+    default 4
+
+endmenu
+
+menu "USB and Camera Configuration"
+
+config APP_USB_CDC_PORT
+    int "USB_CDC_PORT"
+    default 1
+
+config APP_MIPI_CSI_TIMEOUT
+    int "MIPI_CSI_TIMEOUT"
+    default 2000
+
+endmenu
+
+menu "Threshold values"
+
+config APP_IOU_THRESHOLD
+    string "IOU_THRESHOLD"
+    default "0.5"
+    help
+        type double
+
+config APP_CONFIDENCE_THRESHOLD
+    string "CONFIDENCE_THRESHOLD"
+    default "0.25"
+    help
+        type double
+
+config APP_MOVE_FACTOR
+    string "MOVE_FACTOR"
+    default "3.0"
+    help
+        type double
+
+endmenu
+
+menu "Bounding Box and Tracking Configuration"
+
+config APP_BB_Y_SHIFT
+    int "BB_Y_SHIFT"
+    default 105
+
+config APP_MAX_NUM_OF_BOXES
+    int "MAX_NUM_OF_BOXES"
+    default 160
+
+config APP_MAX_MISSING_FRAMES
+    int "MAX_MISSING_FRAMES"
+    default 5
+    help
+        Number of consecutive frames an object can be missing
+        before it is dropped from tracking.
+
+endmenu
+
+menu "Classification and Metadata"
+
+config APP_META_DATA_LENGTH
+    int "META_DATA_LENGTH"
+    default 160
+
+config APP_MAX_CLASSES
+    int "MAX_CLASSES"
+    default 10
+
+config APP_MAX_CLASS_NAME_LENGTH
+    int "MAX_CLASS_NAME_LENGTH"
+    default 50
+
+config APP_IMAGE_ZERO_POINT
+    int "IMAGE_ZERO_POINT"
+    default 128
+
+endmenu
+
+menu "Frame IDs and Operating Modes"
+
+config APP_FRAME_ID_SMART_TV_CONTROL_MODE
+    int "FRAME_ID_SMART_TV_CONTROL_MODE"
+    default -1
+
+config APP_FRAME_ID_TEXT_ONLY_MODE
+    int "FRAME_ID_TEXT_ONLY_MODE"
+    default -2
+
+config APP_FRAME_ID_320_MODE
+    int "FRAME_ID_320_MODE"
+    default -3
+
+config APP_INTER_BITS
+    int "INTER_BITS"
+    default 10
+
+endmenu
+
+menu "Visualization Modes"
+
+config APP_SMART_TV_MODE
+    int "SMART_TV_MODE"
+    default 0
+
+config APP_HIGH_RESOLUTION_MODE
+    int "HIGH_RESOLUTION_MODE"
+    default 1
+
+config APP_LOW_RESOLUTION_MODE
+    int "LOW_RESOLUTION_MODE"
+    default 2
+
+config APP_TEXT_MODE
+    int "TEXT_MODE"
+    default 4
+
+endmenu
+
+menu "Buffer and Memory Configuration"
+
+config APP_BLANK_IMAGE_SIZE
+    int "BLANK_IMAGE_SIZE"
+    default 4
+
+config APP_TRACKED_SIZE
+    int "TRACKED_SIZE"
+    default 320
+
+config APP_MAX_WIDTH
+    int "MAX_WIDTH"
+    default 102400
+    help
+        Input buffer size for second model (320 x 320).
+
+endmenu
+
+menu "Flash Configuration"
+
+config APP_START_ADDRESS
+    hex "START_ADDRESS"
+    default 0x737000
+
+config APP_END_ADDRESS
+    hex "END_ADDRESS"
+    default 0x830000
+
+endmenu
+
+menu "Bounding Configuration"
+
+config APP_BBOX_MAX_DETECTIONS
+    int "BBOX_MAX_DETECTIONS"
+    depends on HD_MODEL
+    default 40
+    help
+        Maximum bounding box detections for HD model.
+
+endmenu
+
+config APP_UC_AUTO_RUN
+    bool "UC_AUTO_RUN"
+    depends on APP_UC_HAND_GESTURE_DETECTION_ENABLED
+    help
+        Automatically start the hand gesture detection usecase
+        during system boot.
+
+endif
+
+endmenu # Application Configuration

@@ -1,0 +1,22 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_XSPI_SAMPLE_APP
+    bool "XSPI_SAMPLE_APP"
+    help
+        Enable the XSPI application and its related configurations.
+
+if APP_XSPI_SAMPLE_APP
+
+config APP_FLASH_TEST_BUFFER_SIZE
+    hex "FLASH_TEST_BUFFER_SIZE"
+    default 0x1000
+    help
+        set the XSPI FLASH_TEST_BUFFER_SIZE by default it is 0x200
+
+endif
+
+endmenu

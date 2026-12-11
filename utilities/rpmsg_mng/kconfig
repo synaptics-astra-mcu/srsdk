@@ -1,0 +1,6 @@
+config MODULE_RPMSG_MNG_ENABLED
+    bool "MODULE_RPMSG_MNG_ENABLED"
+    default n
+    depends on MODULE_SYS_MNG_ENABLED
+    help
+        This config enables the System Event module

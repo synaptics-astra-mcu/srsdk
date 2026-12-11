@@ -1,0 +1,22 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_FATFS_DEMO_APP_ENABLED
+    bool "FATFS_DEMO_APP_ENABLED"
+    help
+        Enable the FATFS Sample application and its related configurations.
+
+if APP_FATFS_DEMO_APP_ENABLED
+
+config APP_CLEAR_SD_FS_ON_START
+bool "CLEAR_SD_FS_ON_START"
+    default y
+    help
+        Set the CLEAR_SD_FS_ON_START by default it is 0. Set to 1 to erase the filesystem before initialization
+
+endif
+
+endmenu

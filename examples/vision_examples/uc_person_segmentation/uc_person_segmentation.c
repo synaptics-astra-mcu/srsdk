@@ -1,0 +1,1710 @@
+/**
+* SPDX-License-Identifier: Apache-2.0
+*
+* Copyright 2025 Synaptics Incorporated
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+
+/**
+ * \file uc_person_segmentation.c
+ *
+ * \brief This file contains all use-case Segmentation tasks (FE, NN, PP)
+ */
+
+/* ****************************** Include files ********************************* */
+#include "aon.h"
+#include "service_uc_manager.h"
+#include "service_uc_manager_interface.h"
+#include "infer.hpp"
+#include "imgproc_wrapper.h"
+#include "input_image.h"
+#include "pinmux.h"
+#include "io_expander.h"
+#include "cache.h"
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+#include "img_sensor_common.h"
+#endif
+#include <semphr.h>
+#include "usb_cdc.h"
+#include "usb.h"
+#include "syna_version.h"
+#if CONFIG_MODULE_PWR_MNG_ENABLED
+#include "pwr_mng.h"
+#endif
+#if CONFIG_MODULE_LP_SENSE_ENABLED
+#include "programmer_sense.h"
+#endif
+#include "demosaic.h"
+#include "pre_process.h"
+#include "nms.h"
+#include "dev_common.h"
+#include <math.h>
+#include "uc_person_segmentation.h"
+
+/* **************************** Macro definitions ******************************* */
+
+#define DEFAULT_TASK_PRIORITY							(tskIDLE_PRIORITY + 1)
+#define UC_MANAGER_TASK_PRIORITY						(tskIDLE_PRIORITY + 2)
+#define DEFAULT_STACK_DEPTH							    (8 * configMINIMAL_STACK_SIZE)
+
+/* UC flow Task Commands */
+#define UC_PERSON_SEGMENTATION_COMMAND_KILL				        0
+#define UC_PERSON_SEGMENTATION_COMMAND_RUN				        1
+
+/* Control Task Commands */
+#define UC_PERSON_SEGMENTATION_COMMAND_KILL					            0
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CONFIDENCE_THRESHOLD		1
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_IOU_THRESHOLD			    2
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_EXPOSURE			3
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_GAIN			    4
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_AUTO_GAIN_EXP		5
+#define UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_FLIP			    6
+
+/* *************************** Variable Definitions ***************************** */
+
+extern uint8_t tensor_arena[];	
+
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+#include "memory_if_sense.h"
+#include "sense_data_flow.h"
+uint8_t *image_frame = (uint8_t *) (LPS_MEM_BASE_ADDRESS + 0x1000);
+#else
+#if defined(__ARMCC_VERSION)
+static uint8_t image_frame[IMAGE_FRAME_SIZE] __attribute__((section(".bss.NoInit.imgproc_frame_dest"))); /* Raw image */
+#else
+static uint8_t image_frame[IMAGE_FRAME_SIZE] SRAM_DATA_ATTRIBUTE_16; /* Raw image */
+#endif
+#endif
+#endif	/* CONFIG_MODULE_IMAGE_SENSOR_ENABLED */
+
+static int8_t *rgb = NULL;	
+static StackType_t  xStackFE[DEFAULT_STACK_DEPTH];
+static StackType_t  xStackNN[DEFAULT_STACK_DEPTH];
+static StackType_t  xStackPP[DEFAULT_STACK_DEPTH];
+static StackType_t  xStackControl[DEFAULT_STACK_DEPTH];
+static StaticTask_t xTaskBufferFE;
+static StaticTask_t xTaskBufferNN;
+static StaticTask_t xTaskBufferPP;
+static StaticTask_t xTaskBufferControl;
+static TaskHandle_t fe_handle;
+static TaskHandle_t nn_handle;
+static TaskHandle_t pp_handle;
+static TaskHandle_t control_handle;
+static QueueHandle_t fe_message_queue = NULL;
+static QueueHandle_t nn_message_queue = NULL;
+static QueueHandle_t pp_message_queue = NULL;
+static QueueHandle_t control_message_queue = NULL;
+
+/**
+ * \brief Pointer to the array containing all tensor parameters used in post-processing.
+ */
+extern tens_params_t* g_all_tens_params;
+
+/**
+ * \brief Pointer to the structure holding NMS configuration and matrices.
+ */
+extern nms_params_t* g_nms_params;
+
+/**
+ * \brief Matrix to hold intermediate values during NMS processing.
+ *
+ * Used internally to store bounding box data before filtering.
+ */
+static matrix_t g_processing_matrix;
+
+/**
+ * \brief Matrix to hold filtered detections after confidence thresholding.
+ *
+ * Stores bounding boxes that meet the confidence threshold before applying NMS.
+ */
+static matrix_t g_filtered_matrix;
+
+/**
+ * \brief Matrix to store final bounding boxes after Non-Maximum Suppression.
+ *
+ * Used to output the final results after NMS filtering is applied.
+ */
+static matrix_t g_output_matrix;
+
+/**
+ * \brief Processing matrix storage for intermediate NMS computation results.
+ *
+ * Stored in non-initialized memory section to retain contents across resets or reduce boot time.
+ */
+#if defined(__ARMCC_VERSION)
+static float g_processing_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] __attribute__((section(".bss.NoInit.imgproc_frame_dest"))); 
+#else
+static float g_processing_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] NO_INIT_ATTRIBUTE; 
+#endif
+
+/**
+ * \brief Filtered matrix to hold boxes passing the confidence threshold before NMS.
+ *
+ * Stored in non-initialized memory section.
+ */
+#if defined(__ARMCC_VERSION)
+static float g_filtered_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] __attribute__((section(".bss.NoInit.imgproc_frame_dest")));
+#else
+static float g_filtered_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] NO_INIT_ATTRIBUTE;
+#endif
+
+/**
+ * \brief Output matrix to store final bounding boxes after NMS processing.
+ *
+ * Stored in non-initialized memory section.
+ */
+#if defined(__ARMCC_VERSION)
+static float g_output_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] __attribute__((section(".bss.NoInit.imgproc_frame_dest")));
+#else
+static float g_output_array[CONFIG_APP_BBOX_MAX_DETECTIONS * NMS_COLOMNS] NO_INIT_ATTRIBUTE;
+#endif
+
+
+/**
+ * \brief Character buffer to store the segment metadata string for USB output.
+ */
+#if defined(__ARMCC_VERSION)
+char segment_metadata[CONFIG_APP_SEGMENT_METADATA_SIZE] __attribute__((section(".bss.NoInit.imgproc_frame_dest")));
+#else
+char segment_metadata[CONFIG_APP_SEGMENT_METADATA_SIZE] NO_INIT_ATTRIBUTE;
+#endif
+
+/**
+ * \brief Segmentation mask output buffer.
+ *
+ * Stores the binary segmentation mask after post-processing. Each element represents
+ * a pixel in the scaled-down segmentation output (e.g., 1 for foreground/person, 0 for background).
+ * 
+ * This buffer is stored in a non-initialized memory section to preserve data across resets
+ * or to avoid zero-initialization at startup, depending on the compiler.
+ */
+#if defined(__ARMCC_VERSION)
+static int8_t seg_all_mask_out[CONFIG_APP_SCALE_SEG_HEIGHT][CONFIG_APP_SCALE_SEG_WIDTH] __attribute__((section(".bss.NoInit.imgproc_frame_dest")));
+#else
+static int8_t seg_all_mask_out[CONFIG_APP_SCALE_SEG_HEIGHT][CONFIG_APP_SCALE_SEG_WIDTH] NO_INIT_ATTRIBUTE;
+#endif
+
+/**
+ * \brief Pointer to the top-left bounding box tensor parameters.
+ *
+ * Holds tensor data for the top-left (x1, y1) coordinates of the bounding boxes.
+ */
+tens_params_t* g_box1_params;
+
+/**
+ * \brief Pointer to the bottom-right bounding box tensor parameters.
+ *
+ * Holds tensor data for the bottom-right (x2, y2) coordinates of the bounding boxes.
+ */
+tens_params_t* g_box2_params;
+
+/**
+ * \brief Pointer to the box confidence tensor parameters.
+ *
+ * Contains confidence scores for person segmentation associated with each bounding box.
+ */
+tens_params_t* g_cls_params;
+
+/**
+ * \brief Pointer to the prototype tensor parameters.
+ *
+ * Holds tensor data related to prototype mask generation in the segmentation use case.
+ */
+tens_params_t* g_proto_params;
+
+/**
+ * \brief Pointer to the segmentation tensor parameters.
+ *
+ * Holds tensor data used for generating the segmentation mask output.
+ */
+tens_params_t* g_seg_params;
+
+/**
+ * \brief Structure representing a bounding box with coordinates and metadata.
+ */
+typedef struct {
+    float x1;   /* Top-left x-coordinate of the bounding box. */
+    float y1;   /* Top-left y-coordinate of the bounding box. */
+    float x2;   /* Bottom-right x-coordinate of the bounding box. */
+    float y2;   /* Bottom-right y-coordinate of the bounding box. */
+    float cls;  /* Confidence score of the detection. */
+    bool keep;  /* Flag indicating if the bounding box is kept after NMS. */
+    unsigned short idx; /* Index of the bounding box, used for reference. */
+} bounding_box_t;
+
+/**
+ * \brief Array of bounding boxes to store detection results.
+ *
+ * Stores up to CONFIG_APP_MAX_NUM_OF_BOXES bounding boxes used during detection post-processing.
+ */
+bounding_box_t bbox[CONFIG_APP_MAX_NUM_OF_BOXES];
+
+
+/**
+ * \brief Structure to hold bounding box threshold configurations.
+ */
+typedef struct cmd_config_params {
+    uint8_t	thresh_small_bb;
+    uint8_t	thresh_mid_bb;
+    uint8_t	thresh_large_bb;
+} cmd_config_params;
+
+float siou_thresh = CONFIG_APP_SIOU_THRESH; /* intersection over union threshold */
+float sconf_thresh = CONFIG_APP_SCONF_THRESH; /* confidence threshold */
+int bayer_patern_type;
+static int usecase_id = 3;
+static SemaphoreHandle_t g_irq_mutex;
+static StaticSemaphore_t g_irq_mutex_buf;
+#if CONFIG_APP_UC_AUTO_RUN
+static SemaphoreHandle_t g_cdc_1_irq_mutex;
+static StaticSemaphore_t g_cdc_1_irq_mutex_buf;
+#endif
+static uint8_t handle_rx;
+static int frame_id;
+#if UC_PROFILING_INFO
+static TickType_t capture_time;
+#endif
+int resolution_check_flag;
+
+/* **************************** Function definitions **************************** */
+
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+
+static void eof_interrupt_cb(uint32_t status);
+static uint32_t g_cb_handler_lps_status = 0;	/* lp sense status */
+static uint32_t g_cb_handler_dma_status = 0; /*  dma status */
+static uint32_t g_cb_handler_fvf_status1 = 0; /*  fvf status */
+
+/**
+ * \brief Callback handler for LP Sense data flow
+ *
+ * Updates global status variables and triggers EOF interrupt callback.
+ *
+ * \param status         LP Sense status
+ * \param lps_dma_status LP Sense DMA status (currently unused)
+ * \param dma_status     General DMA status
+ * \param fvf_status1    Frame validation status
+ * 
+ * \return None
+ */
+static void lp_sense_df_cb_handler(uint32_t status, uint32_t lps_dma_status, uint32_t dma_status, uint32_t fvf_status1)
+{
+
+    g_cb_handler_lps_status |= status;
+    g_cb_handler_dma_status |= dma_status;
+    g_cb_handler_fvf_status1 |= fvf_status1;
+    eof_interrupt_cb(status);
+}
+
+/**
+ * \brief Initialize and configure LP Sense data flow from CSI Host RX
+ *
+ * This function sets up the LP Sense data flow using CSI Host RX, including memory layout,
+ * CSI parameters, and sense configurations. It handles wake-up causes and optionally initializes
+ * CDM thresholds on cold boot.
+ *
+ * \param ready_cb Callback function for frame ready event
+ * 
+ * \return 0 on success, -1 on failure
+ */
+static int32_t lp_sense_hostrx_to_sense_df(frame_ready_cb_f ready_cb)
+{
+    uint32_t wake_cause;
+    uint32_t programmer_size;
+
+    /* Read wake cause */
+    aon_main_sm_get_wake_cause(&wake_cause);
+
+
+    /* Initialize Data flow */
+    en_lp_sense_df_clock_mode mode = LP_SENSE_CLOCK_MD_G2_3_MODE2;
+    if( hal_sense_df_init(mode) != HAL_STATUS_OK) {
+        return -1;
+    }
+
+    /* Get Programmer size; */
+    programmer_size = lp_sense_programmer_size() * 8;
+    LOG_DEBUG(LOG_MOD_GENERIC, "lp_sense_hostrx_to_sense_df() Programmer size=0x%x\n",programmer_size);
+
+    LOG_DEBUG(LOG_MOD_LP_SENSE, "CSI HOST RX to LP Sense start FMIN<0x%x> FMINEND<<0x%x>>\n",
+              LPS_MEM_BASE_ADDRESS,
+              (LPS_MEM_BASE_ADDRESS+IMAGE_FRAME_SIZE) );
+
+
+    /* Configure Data flow, one shot */
+    st_lp_sense_df_csihost_mem df_csi_sense;
+    df_csi_sense.frame_width  = IMAGE_WIDTH; 
+    df_csi_sense.frame_height  = IMAGE_HEIGHT;
+    df_csi_sense.is_single_shot = LP_SENSE_ENABLE; 
+
+    /* FMIN1 */
+    df_csi_sense.num_of_fmin_sub_buff = 1; 		
+    df_csi_sense.fmin1_b0_offset_in_bytes = 0x1000;	/* Start from after the programmer */
+    df_csi_sense.fmin1_b1_offset_in_bytes = 0;  	/* not used in this scenario */
+    df_csi_sense.fmin1_b2_offset_in_bytes = 0;  	/* not used in this scenario */
+
+    /* LP_SENSE_MIF_FMIN1_SUB_BUF_INDEX_ADR */
+    df_csi_sense.fmin1_sub_buf_offset_adr = (IMAGE_FRAME_SIZE * 2);
+    df_csi_sense.sense_callback = lp_sense_df_cb_handler;
+
+    /* DMA */
+    df_csi_sense.use_dma = false; 			
+    df_csi_sense.use_programmer = false;
+
+    /* CSI HOST  */
+    df_csi_sense.csi_host_config.csi_id	 = LP_SENSE_CSI_RX1 ;					
+    df_csi_sense.csi_host_config.timing = 0;
+    df_csi_sense.csi_host_config.interface = 1;
+
+    df_csi_sense.csi_host_config.virt_ch = 0;
+    df_csi_sense.csi_host_config.auto_flush = 1;
+    df_csi_sense.csi_host_config.lanes = 1;
+    df_csi_sense.csi_host_config.dphy_freq = 160000;
+    df_csi_sense.csi_host_config.code =  0; /* COLOR_FMT_BAYER8; */
+    
+
+    if(wake_cause == 0) { /* Power up, not from HBM */
+        /* initialize with defaults */
+        uint8_t *p_cdm_threshold;
+        uint32_t i;
+
+        p_cdm_threshold= (uint8_t*)(LPS_MEM_BLOCK_3_ADDRESS);
+
+        for(i=0; i < (df_csi_sense.frame_width * df_csi_sense.frame_height); i++) {
+            /* low threshold */
+            *p_cdm_threshold = 0xA;
+            p_cdm_threshold++;
+
+            /* high threshold */
+            *p_cdm_threshold = 0XF5;
+            p_cdm_threshold++;
+        }
+        LOG_DEBUG(LOG_MOD_GENERIC, "lp_sense_hostrx_to_sense_df() Power up, not from HBM %d\n", wake_cause);
+    }
+
+    if(hal_sense_csihost_sense_dfconfig(&df_csi_sense) != HAL_STATUS_OK) {
+        return -1;
+    }
+
+    return 0;
+}
+#else
+/**
+ * \brief Configure and start image capture from CSI to memory.
+ *
+ * Initializes image processing parameters and triggers frame capture
+ * using the specified image sensor and callback handler.
+ *
+ * \param handle_rx Pointer to handle used for image processing path.
+ * \param ready_cb Callback function triggered when the frame is ready.
+ *
+ * \return 0 on success, -1 on failure.
+ */
+static uint32_t image_process_config_start_receive(uint8_t *handle_rx, frame_ready_cb_f ready_cb)
+{
+    image_proc_configure_t config_rx;
+    int image_frame_size = IMAGE_WIDTH * IMAGE_HEIGHT;
+
+    memset(&config_rx, 0, sizeof(config_rx));
+
+    /* ----- IMGP SET PARAM ----- */
+    config_rx.image_prop.timing = 0;        /* 0: camera timing, 1: controller timing */
+    config_rx.image_prop.interface = 0;     /* 0: 48-bit interface, 1: 16-bit interface */
+    config_rx.image_prop.virt_ch = 0;       /* virtual channel - 3 */
+    config_rx.image_prop.auto_flush = 1;    /* auto flush */
+
+#if CONFIG_SENSOR_OV5647
+    /* IMGP SETINFO OV05647_Sensor_480x270 */
+    config_rx.image_prop.fmt = COLOR_FMT_BAYER10;
+    config_rx.image_prop.width = IMAGE_WIDTH;
+    config_rx.image_prop.height = IMAGE_HEIGHT;
+    config_rx.image_prop.lanes = 2;
+    config_rx.image_prop.dphy_freq = 280000;
+#elif CONFIG_SENSOR_OV02C
+    #if CONFIG_APP_HIGH_FPS_OV02C210_IMAGE_PROC
+        /* IMGP SETINFO OV02C_Sensor_480x270 */
+        config_rx.image_prop.fmt = COLOR_FMT_BAYER10;
+        config_rx.image_prop.width = IMAGE_WIDTH;
+        config_rx.image_prop.height = IMAGE_HEIGHT;
+        config_rx.image_prop.lanes = 1;
+        config_rx.image_prop.dphy_freq = 1500000;
+    #else /* LOW_FPS_OV02C2_IMAGE_PROC */
+        /* IMGP SETINFO OV02C_Sensor_480x270 */
+        config_rx.image_prop.fmt = COLOR_FMT_BAYER8;
+        config_rx.image_prop.width = IMAGE_WIDTH;
+        config_rx.image_prop.height = IMAGE_HEIGHT;
+        config_rx.image_prop.lanes = 1;
+        config_rx.image_prop.dphy_freq = 160000;
+    #endif /* CONFIG_APP_HIGH_FPS_OV02C210_IMAGE_PROC */
+#endif /* CONFIG_SENSOR_OV02C */
+
+    /* Configure Capture frame: [skip_frame] [capture_mode] [capture_interval] */
+    config_rx.capture_behave.skip_frame_num = 0;
+    config_rx.capture_behave.capture_frame_mode = SINGLE_CAPTURE_HW; /* 0: continuous, 1: single_hw, 2: single_sw, 3: Nth_hw, 4: Nth_sw */
+    config_rx.capture_behave.capture_frame_interval = 0;
+    config_rx.capture_behave.hblank =  0;
+    /* -------------------------- */
+
+    /* clear destination buffer */
+    memset((void *)image_frame, 0x0, IMAGE_FRAME_SIZE);
+    LOG_INFO(LOG_MOD_GENERIC,"size of image %d\n",IMAGE_FRAME_SIZE);
+
+    /* HOST0 to DHUB */
+    /* IMGP SETUP_PL 0 1 -- source=0   sink=1 */
+    if (image_proc_datapath_select(handle_rx, IMG_PROC_PATH_CSI2HOST0_TO_DH, (uint32_t)image_frame, image_frame_size, &config_rx ) != IMAGE_PROC_RC_OK) {
+        return -1;
+    }
+
+    /* IMGP START */
+    if(image_proc_start_capture(*handle_rx, ready_cb) != IMAGE_PROC_RC_OK) {
+        return -1;
+    }
+
+    return 0;
+}
+#endif /* CONFIG_APP_IMAGE_SENSE_ENABLED */
+#endif
+
+#if CONFIG_APP_UC_AUTO_RUN
+static void usb_cdc_1_event_callback(void* arg, sys_event_base_t event_base, int32_t event_id,
+                                    void* event_data)
+{
+    if(event_base == USB_CDC_1_EVENTS) {
+        usb_cdc_event_data_t * data = (usb_cdc_event_data_t*)event_data;
+
+        switch (event_id) {
+            case USB_CDC_CONNECTED_EVENT:
+			    LOG_INFO(LOG_MOD_USB, "UC PERSON SEGMENTATION: CDC CONNECTED\n");
+			    xSemaphoreGive(g_cdc_1_irq_mutex);
+			    break;
+            case USB_CDC_DISCONNECTED_EVENT:
+			    LOG_INFO(LOG_MOD_USB, "UC PERSON SEGMENTATION:CDC DISCONNECTED\n");
+			    break;
+            case USB_CDC_LINE_STATE_EVENT:
+			    LOG_INFO(LOG_MOD_USB, "UC PERSON SEGMENTATION: CDC LINE STATE: dtr: %u, rts: %u\n",\
+                        data->line_state.dtr, data->line_state.rts);
+                break;
+            case USB_CDC_LINE_CODING_EVENT:
+                LOG_INFO(LOG_MOD_USB, "UC PERSON SEGMENTATION: CDC LINE CODING: bit_rate: %u,    \
+                        data_bits: %u, stop_bits: %u, parity: %u\n", data->line_coding.bit_rate, \
+                        data->line_coding.data_bits, data->line_coding.stop_bits,
+                        data->line_coding.parity);
+                break;
+            default:
+                break;
+        }
+    }
+}
+#endif
+
+/**
+ * \brief End-of-frame interrupt callback.
+ *
+ * Releases the IRQ semaphore depending on context (ISR or task) and
+ * optionally logs capture time if profiling is enabled.
+ *
+ * \param status Status code of the interrupt.
+ *
+ * \return None.
+ */
+static void eof_interrupt_cb(uint32_t status)
+{
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    if(xPortIsInsideInterrupt()) {
+        xSemaphoreGiveFromISR(g_irq_mutex, &xHigherPriorityTaskWoken);
+    } else {
+        xSemaphoreGive(g_irq_mutex);
+    }
+#if UC_PROFILING_INFO
+    capture_time = xTaskGetTickCount() - capture_time;
+#endif
+}
+
+/**
+ * \brief Sends grayscale image data over USB CDC.
+ *
+ * Sends a fixed magic header, image dimensions, and pixel data to the USB CDC device.
+ * Handles alignment requirements if image sensing is enabled.
+ *
+ * \param p_cdc_dev Pointer to the USB CDC device instance.
+ * \param image     Pointer to the image buffer (grayscale, uint8_t).
+ *
+ * \return None.
+ */
+static void usb_send_image(usb_cdc * p_cdc_dev, uint8_t image[])
+{
+    uint32_t image_w, image_h, frame_size, sizes;
+    size_t sent;
+
+    image_w = CONFIG_APP_MODEL_INPUT_WIDTH;
+    image_h = CONFIG_APP_MODEL_INPUT_HEIGHT;
+    frame_size = image_w * image_h;
+
+    usb_cdc_write_string(p_cdc_dev, "[$MAGIC~IMAGE~INT8!$]");
+    sizes = (uint32_t)image_w | ((uint32_t)image_h) << 16;
+    sent = usb_cdc_write_uint32_be(p_cdc_dev, sizes);
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+    {
+        /**
+        * Read from LP Sense must be aligned to 64 bit
+        */
+        uint8_t sense_temp[8]; /* 64 bit for a line */
+        sent = 0;
+        for(int inx = 0; inx < (image_w * image_h); inx += 8) {
+            memcpy((void *)sense_temp, (void *)&(image[inx]), 8);
+             sent += usb_cdc_write_bytes(p_cdc_dev, sense_temp, 8);
+        }
+    }
+#else
+    sent = usb_cdc_write_bytes(p_cdc_dev, image, image_w * image_h);
+#endif
+
+    if (sent != frame_size) {
+        LOG_ERROR(LOG_MOD_GENERIC, "Send size mismatch %ul bytes instead of %ul\n", sent, frame_size);
+    }
+}
+
+/**
+ * \brief Initializes the parameters required for Non-Maximum Suppression (NMS).
+ *
+ * This function sets the default values for NMS parameters such as confidence threshold,
+ * IoU threshold, and maximum detections.
+ *
+ * \param  None
+ * 
+ * \return Always returns 0.
+ */
+static int32_t initialize_nms_params()
+{
+    if (!g_nms_params) {
+        LOG_ERROR(LOG_MOD_GENERIC, "initialize_nms_params: g_nms_params is NULL.\n");
+        return -1;
+    }
+
+    if (!g_cls_params || g_cls_params->scale == 0.0f) {
+        LOG_ERROR(LOG_MOD_GENERIC, "initialize_nms_params: g_cls_params is NULL or scale is zero.\n");
+        return -1;
+    }
+
+    /* Initialize NMS parameters */
+    g_nms_params->conf_thresh     = sconf_thresh;
+    g_nms_params->iou_thresh      = siou_thresh;
+    g_nms_params->max_detections  = CONFIG_APP_BBOX_MAX_DETECTIONS;
+    g_nms_params->allocate_mem    = false;
+    g_nms_params->num_of_classes  = 1;
+    g_nms_params->kpts_number     = 0;
+    g_nms_params->agnostic        = false;
+    g_nms_params->multi_label     = false;
+    g_nms_params->scale           = 1.0f;
+    g_nms_params->shift           = 0;
+    g_nms_params->smoothing_factor = 1.0f;
+
+    /* Set up static matrices */
+    g_processing_matrix.p_array   = g_processing_array;
+    g_processing_matrix.rows      = 0;
+    g_processing_matrix.cols      = NMS_COLOMNS;
+
+    g_filtered_matrix.p_array     = g_filtered_array;
+    g_filtered_matrix.rows        = 0;
+    g_filtered_matrix.cols        = NMS_COLOMNS;
+
+    g_output_matrix.p_array       = g_output_array;
+    g_output_matrix.rows          = 0;
+    g_output_matrix.cols          = NMS_COLOMNS;
+
+    g_nms_params->p_processing_matrix = &g_processing_matrix;
+    g_nms_params->p_filtered_matrix   = &g_filtered_matrix;
+
+    /* Convert float confidence threshold to int8_t safely */
+    g_nms_params->conf_thresh_int8 =
+        (int8_t)((g_nms_params->conf_thresh / g_cls_params->scale) + g_cls_params->offset);
+
+    return 0;
+}
+
+/**
+ * \brief Computes the sigmoid activation function.
+ *
+ * This function calculates the sigmoid of the input value, which is defined as:
+ * \f$ \sigma(x) = \frac{1}{1 + e^{-x}} \f$
+ * It is commonly used in neural networks and probability-based applications
+ * to map input values into the range (0, 1).
+ *
+ * \param x Input value to the sigmoid function.
+ *
+ * \return The sigmoid of the input, a float in the range (0, 1).
+ */
+static float sigmoid(float x) {
+    return 1.0 / (1.0 + exp(-x));
+}
+
+/**
+ * \brief Retrieves and dequantizes the box coordinates from the model output.
+ *
+ * This function reads the quantized x and y values at the given index from the output buffer,
+ * dequantizes them using the offset and scale from the provided parameters, and stores
+ * the resulting floating-point coordinates in x and y.
+ *
+ * \param params Pointer to the structure containing output data, offset, and scale.
+ * \param index Index in the output buffer to read the quantized box coordinates.
+ * \param x Pointer to a float where the dequantized x-coordinate will be stored.
+ * \param y Pointer to a float where the dequantized y-coordinate will be stored.
+ *
+ * \return Always returns 0.
+ */
+static int32_t get_box_coords(tens_params_t *params, int index, float *x, float *y)
+{
+    if (!params || !params->output || !x || !y) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_box_coords(): Null pointer argument.\n");
+        return -1;
+    }
+
+    if (params->dim_len < 2 || index < 0 || index >= params->dim[1]) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_box_coords(): Index %d out of bounds or invalid dimensions.\n", index);
+        return -1;
+    }
+
+    int8_t *data = params->output;
+    *x = ((float)data[index * 2 + 0] - params->offset) * params->scale;
+    *y = ((float)data[index * 2 + 1] - params->offset) * params->scale;
+
+    return 0;
+}
+
+/**
+ * \brief Retrieves and dequantizes the class score from the model output.
+ *
+ * This function reads the quantized value at the given index from the output buffer,
+ * dequantizes it using the offset and scale from the provided parameters, and stores
+ * the resulting floating-point value in cls.
+ *
+ * \param params Pointer to the structure containing output data, offset, and scale.
+ * \param index Index in the output buffer to read the quantized class value.
+ * \param cls Pointer to a float where the dequantized class score will be stored.
+ *
+ * \return Always returns 0.
+ */
+static int32_t get_cls(tens_params_t *params, int index, float *cls)
+{
+    if (!params || !cls || !params->output) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_cls(): Null pointer received.\n");
+        return -1;
+    }
+
+    if (index < 0 || index >= params->dim[1]) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_cls(): Index %d out of bounds (max %d).\n", index, params->dim[1] - 1);
+        return -1;
+    }
+
+    int8_t *data = params->output;
+    *cls = ((float)data[index] - params->offset) * params->scale;
+    return 0;
+}
+
+/**
+ * \brief Retrieves and dequantizes a segmentation vector element from the model output.
+ *
+ * This function accesses the quantized segmentation data at a specified detection index
+ * and vector index, then dequantizes the value using the provided parameters.
+ *
+ * \param params Pointer to the structure containing output buffer, offset, and scale.
+ * \param det Index of the detection (row) in the segmentation output.
+ * \param idx Index within the segmentation vector for the given detection.
+ * \param seg Pointer to a float where the dequantized segmentation value will be stored.
+ *
+ * \return Always returns 0.
+ */
+static int32_t get_seg(tens_params_t *params, int det, int idx, float *seg)
+{
+    if (!params || !seg || !params->output) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_seg(): Null pointer received.\n");
+        return -1;
+    }
+    int8_t *data = params->output;
+    *seg = ((float)data[det * 32 + idx] - params->offset) * params->scale;
+    return 0;
+}
+
+/**
+ * \brief Retrieves and dequantizes a prototype vector value from the model output.
+ *
+ * This function accesses the quantized prototype data for a specific (x, y) location
+ * and vector index in the prototype output buffer. It then dequantizes the value
+ * using the provided parameters.
+ *
+ * \param params Pointer to the structure containing output buffer, offset, and scale.
+ * \param x Row index of the prototype map.
+ * \param y Column index of the prototype map.
+ * \param idx Index within the prototype vector at the given (x, y) location.
+ * \param proto Pointer to a float where the dequantized prototype value will be stored.
+ *
+ * \return Always returns 0.
+ */
+static int32_t get_proto(tens_params_t *params, int x, int y, int idx, float *proto)
+{
+    if (!params || !proto || !params->output) {
+        LOG_ERROR(LOG_MOD_GENERIC, "get_proto(): Null pointer received.\n");
+        return -1;
+    }
+    int8_t *data = params->output;
+    *proto = ((float)data[x*32*CONFIG_APP_SCALE_SEG_WIDTH + y*32 + idx] - params->offset) * params->scale;
+    return 0;
+}
+
+/**
+ * \brief Post-processes the output tensors to generate bounding boxes and segmentation masks.
+ *
+ * \param None
+ * \return int Number of valid detections after NMS.
+ */
+static int32_t person_segmentation_post_process() 
+{
+    /* Variable declarations */
+    int num_boxes;
+    static bool is_initialized = false;
+    int valid_detections = 0;
+    int box, pos;
+    float x1, y1, x2, y2, cls;
+    int num_nms_bbox;
+    int i;
+    int jj;
+    int scale_height_start, scale_height_end;
+    int scale_width_start, scale_width_end;
+    int x, y, dim;
+    int k = 0;
+    float scale_height;
+    float scale_width;
+    float outmask;
+    float coeff;
+    float proto;
+
+    if (!g_all_tens_params) {
+        LOG_ERROR(LOG_MOD_GENERIC, "person_segmentation_post_process(): g_all_tens_params is NULL.\n");
+        return -1;
+    }
+
+    /* Initialize pointers to input tensors */
+    g_box1_params = &g_all_tens_params[1];
+    g_box2_params = &g_all_tens_params[3];
+    g_cls_params = &g_all_tens_params[4];
+    g_proto_params = &g_all_tens_params[0];
+    g_seg_params   = &g_all_tens_params[2];
+
+#if UC_PROFILING_INFO
+    LOG_INFO(LOG_MOD_INFERENCE, "Tensor 0  Shape: [%d, %d, %d %d]\n", 
+        g_all_tens_params[0].dim[0], g_all_tens_params[0].dim[1], g_all_tens_params[0].dim[2], g_all_tens_params[0].dim[3]);
+
+    LOG_INFO(LOG_MOD_INFERENCE, "Tensor 1  Shape: [%d, %d, %d, %d]\n", 
+        g_all_tens_params[1].dim[0], g_all_tens_params[1].dim[1], g_all_tens_params[1].dim[2],g_all_tens_params[1].dim[3]);
+
+    LOG_INFO(LOG_MOD_INFERENCE, "Tensor 2  Shape: [%d, %d, %d, %d]\n", 
+        g_all_tens_params[2].dim[0], g_all_tens_params[2].dim[1], g_all_tens_params[2].dim[2],g_all_tens_params[2].dim[3]);
+    
+    LOG_INFO(LOG_MOD_INFERENCE, "Tensor 3 Shape: [%d, %d, %d, %d]\n", 
+        g_all_tens_params[3].dim[0], g_all_tens_params[3].dim[1], g_all_tens_params[3].dim[2],g_all_tens_params[3].dim[3]);
+#endif
+
+    num_boxes = g_box1_params->dim[1];
+
+    if (!is_initialized) {
+        initialize_nms_params();
+        is_initialized = true;
+    }
+
+    g_nms_params->p_filtered_matrix->rows = 0;
+    g_nms_params->p_processing_matrix->rows = 0;
+    g_output_matrix.rows = 0;
+
+    for (box = 0; box < num_boxes; box++) {
+        get_cls(g_cls_params, box, &cls);
+        if (cls > g_nms_params->conf_thresh) {
+            get_box_coords(g_box1_params, box, &x2, &y2);
+            get_box_coords(g_box2_params, box, &x1, &y1);
+            
+            pos = valid_detections * NMS_COLOMNS;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_X_TOP] = x1;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_Y_TOP] = y1;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_X_BOTTOM] = x2;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_Y_BOTTOM] = y2;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_CONF] = cls;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_CLS_IDX] = 0;
+            g_nms_params->p_filtered_matrix->p_array[pos + NMS_ORG_IDX] = box;        
+            valid_detections++;
+            
+            if (valid_detections >= g_nms_params->max_detections) {
+                break;
+            }
+        }
+    }
+
+    g_nms_params->p_filtered_matrix->rows = valid_detections;
+    g_nms_params->p_filtered_matrix->cols = NMS_COLOMNS;
+
+    if (valid_detections == 0) {
+        return 0;
+    }
+
+    nms(&g_output_matrix);
+    num_nms_bbox = g_output_matrix.rows;
+
+    for (i = 0; i < num_nms_bbox; i++) {
+        pos = i * NMS_COLOMNS;
+        bbox[i].x1 = g_output_matrix.p_array[pos + NMS_X_TOP];
+        bbox[i].y1 = g_output_matrix.p_array[pos + NMS_Y_TOP];
+        bbox[i].x2 = g_output_matrix.p_array[pos + NMS_X_BOTTOM];
+        bbox[i].y2 = g_output_matrix.p_array[pos + NMS_Y_BOTTOM];
+        bbox[i].cls = g_output_matrix.p_array[pos + NMS_CONF];
+        bbox[i].idx = g_output_matrix.p_array[pos + NMS_ORG_IDX];
+        bbox[i].keep = true;
+    }
+
+    memset(seg_all_mask_out, 0, sizeof(seg_all_mask_out));
+    scale_height = (float)IMAGE_HEIGHT / (float)CONFIG_APP_SCALE_SEG_HEIGHT;
+    scale_width = (float)IMAGE_WIDTH / (float)CONFIG_APP_SCALE_SEG_WIDTH;
+
+    for (jj = 0; jj < num_nms_bbox; jj++) {
+        scale_height_start = MAX(0, (int)(bbox[jj].y1 / scale_height));
+        scale_height_end = MIN(CONFIG_APP_SCALE_SEG_HEIGHT - 1, (int)(bbox[jj].y2 / scale_height));
+        scale_width_start = MAX(0, (int)(bbox[jj].x1 / scale_width));
+        scale_width_end = MIN(CONFIG_APP_SCALE_SEG_WIDTH - 1, (int)(bbox[jj].x2 / scale_width));
+
+        for (x = scale_height_start; x <= scale_height_end; x++) {
+            for (y = scale_width_start; y <= scale_width_end; y++) {
+                if (x >= CONFIG_APP_SCALE_SEG_HEIGHT || y >= CONFIG_APP_SCALE_SEG_WIDTH) {
+                    continue;
+                }
+                if (seg_all_mask_out[x][y] == 1) {
+                    continue;
+                } 
+
+                outmask = 0;
+                for (dim = 0; dim < 32; dim++) {
+                    get_seg(g_seg_params, bbox[jj].idx, dim, &coeff);
+                    get_proto(g_proto_params, x, y, dim, &proto);
+                    outmask += coeff * proto;
+                }
+                if (sigmoid(outmask) > 0.6) {
+                    seg_all_mask_out[x][y] = 1;
+                } 
+            }
+        }
+    }
+
+    return num_nms_bbox;
+}
+/**
+ * \brief Sends person segmentation result metadata over USB CDC.
+ *
+ * \param num_of_detections
+ *
+ * \return None.
+ */
+static void application_post_process(int num_of_detections)
+{
+#if CONFIG_VGA_MODEL
+    resolution_check_flag = 0;
+#elif CONFIG_WQVGA_MODEL
+    resolution_check_flag = 1;
+#endif
+    int lmd_len = 0;
+    char void_metadata[] = "BoundingBox 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0 END";
+    char metadata[CONFIG_APP_META_DATA_LENGTH] = {0};       /* CONFIG_APP_META_DATA_LENGTH must be defined large enough */
+    usb_cdc *p_cdc_dev = usb_cdc_get_device(CONFIG_APP_USB_CDC_PORT);
+    if (num_of_detections == 0) {
+        usb_cdc_write_string(p_cdc_dev, (const char *)void_metadata);
+        return;
+    }
+    usb_cdc_write_string(p_cdc_dev, "BoundingBox ");
+    for (int j = 0; j < num_of_detections; j++) {
+        LOG_DEBUG(LOG_MOD_GENERIC,
+            "UC Person segmentation - [Frame %d] Detection number %d: "
+            "Class [%d], Box [%3.3f, %3.3f, %3.3f, %3.3f], Score [%3.3f] \n",
+            frame_id, j + 1, 0,
+            bbox[j].x1, bbox[j].y1, bbox[j].x2, bbox[j].y2, bbox[j].cls);
+
+        snprintf(metadata, CONFIG_APP_META_DATA_LENGTH,
+            "[%d, %3.3f, %3.3f, %3.3f, %3.3f, %3.3f, %d, %d] ",
+            frame_id,
+            bbox[j].x1, bbox[j].y1,
+            bbox[j].x2, bbox[j].y2,
+            bbox[j].cls,
+            resolution_check_flag, usecase_id);
+
+        usb_cdc_write_string(p_cdc_dev, (const char *)metadata);
+    }
+    usb_cdc_write_string(p_cdc_dev, "Segments [");
+    for (int x = 0; x < CONFIG_APP_SCALE_SEG_HEIGHT; x++) {
+        for (int y = 0; y < CONFIG_APP_SCALE_SEG_WIDTH;) {
+            uint8_t hex = 0;
+
+            for (int k = 8; k >= 1; k /= 2) {
+                hex += k * seg_all_mask_out[x][y++];
+            }
+
+            if (hex >= 10) {
+                segment_metadata[lmd_len++] = 'A' + hex - 10;
+            } else {
+                segment_metadata[lmd_len++] = '0' + hex;
+            }
+
+            segment_metadata[lmd_len] = 0;  /* null-terminate after each addition */
+        }
+    }
+    usb_cdc_write_string(p_cdc_dev, (const char *)segment_metadata);
+    usb_cdc_write_string(p_cdc_dev, "] END");
+}
+
+
+/**
+ * \brief  Executes feature extraction to create the model's input
+ *
+ * \param None
+ * 
+ * \return None
+ */
+static void fe_task()
+{
+    int first_frame = 1;
+    uc_message_t message;
+    /* uint8_t* image = image_frame; */
+    usb_cdc *p_cdc_dev = usb_cdc_get_device(CONFIG_APP_USB_CDC_PORT);
+    #if CONFIG_WQVGA_MODEL
+    in_out_sizes_t crop_size = {.input_width = IMAGE_WIDTH, .input_height = IMAGE_HEIGHT,
+        .output_width = CONFIG_APP_MODEL_INPUT_WIDTH , .output_height = CONFIG_APP_MODEL_INPUT_HEIGHT};
+    #elif CONFIG_VGA_MODEL
+    in_out_sizes_t crop_size = {.input_width = CONFIG_APP_CAPTURE_FRAME_WIDTH, .input_height = IMAGE_HEIGHT,
+        .output_width = CONFIG_APP_MODEL_INPUT_WIDTH , .output_height = CONFIG_APP_MODEL_INPUT_HEIGHT};
+    #endif
+
+
+#if UC_PROFILING_INFO
+    TickType_t  fe_time, demosaic_time, image_send_time, crop_time, uc_flow_time;
+#endif
+
+    while (1) {
+        if (xQueueReceive(fe_message_queue, &message, portMAX_DELAY) == pdPASS)							/* Wait for a new frame */
+        {
+            switch (message.command) {
+                case UC_PERSON_SEGMENTATION_COMMAND_KILL:
+                    LOG_INFO(LOG_MOD_GENERIC, "Kill UC Person segmentation - FE task\n");
+                    /* DELETE ALL DYNAMIC MEMORY ALLOCATIONS */
+                    fe_handle = NULL;
+                    vTaskDelete(0);
+                    return;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_RUN:
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+                    if (first_frame) {
+                        cache_clean_addr((void *)&image_frame, sizeof(image_frame));
+                        /* Capture first camera frame */
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+                        hal_sense_df_start();					/* LP Sense start */
+#else
+                        image_proc_trigger_capture(handle_rx); /* Image PROC */
+#endif
+                        first_frame = 0;
+                    }
+
+                    if (xSemaphoreTake(g_irq_mutex, CONFIG_APP_MIPI_CSI_TIMEOUT / portTICK_PERIOD_MS) != pdPASS) { /* Wait until camera frame is ready */
+                        LOG_ERROR(LOG_MOD_GENERIC, "EOF IS STUCK\r\n");									                   /* MIPI CSI error, reset the EVB to recover */
+                        continue;
+                    }
+
+#if UC_PROFILING_INFO                 
+                    uc_flow_time = xTaskGetTickCount() - uc_flow_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Total use case flow time: %u msec\n", uc_flow_time);
+                    uc_flow_time = xTaskGetTickCount();
+                    LOG_INFO(LOG_MOD_GENERIC, "Profiling information:\n");
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Frame capture time: %u msec\n", capture_time);
+                    crop_time = xTaskGetTickCount();
+                    fe_time = xTaskGetTickCount();
+#endif
+                    cache_clean_addr((void *)&image_frame, sizeof(image_frame));
+                    cache_invalidate_addr(CACHE_TYPE_DATA, (void *)&image_frame, sizeof(image_frame));
+                    image_crop(crop_size, image_frame);
+#if UC_PROFILING_INFO
+                    crop_time = xTaskGetTickCount() - crop_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Crop time: %d msec\n", crop_time);
+                    image_send_time = xTaskGetTickCount();
+#endif
+                    if (usb_cdc_is_online(p_cdc_dev)) {
+			usb_send_image(p_cdc_dev, image_frame);	/* image frame should be sent to host before padding */
+                    }
+#if UC_PROFILING_INFO
+                    image_send_time = xTaskGetTickCount() - image_send_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- USB Image send time: %d msec\n", image_send_time);
+#endif
+
+                    int rgb_size = 0;
+                    rgb = infer_init(&rgb_size);
+                    LOG_INFO(LOG_MOD_GENERIC,"Address for rgb_data:%p\n",(void *)rgb);
+#if UC_PROFILING_INFO
+                    demosaic_time = xTaskGetTickCount();
+#endif 
+                    demosaic(image_frame, rgb, FAST_DEMOSAIC);
+                    cache_clean_addr((void *)&rgb, (CONFIG_APP_MODEL_INPUT_WIDTH*CONFIG_APP_MODEL_INPUT_HEIGHT*3));
+
+#if UC_PROFILING_INFO
+                    demosaic_time = xTaskGetTickCount() -demosaic_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Demosaic time: %d msec\n", demosaic_time);
+#endif
+
+#if UC_PROFILING_INFO
+                    fe_time = xTaskGetTickCount() - fe_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Total Pre process time: %d msec\n", fe_time);
+#endif /* UC_PROFILING_INFO */
+
+#if UC_PROFILING_INFO
+                    capture_time = xTaskGetTickCount();
+#endif
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+                    hal_sense_one_shot_retrigger();
+#else
+                    image_proc_trigger_capture(handle_rx); /* Image PROC */
+#endif
+
+#elif !CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+                    if (usb_cdc_is_online(p_cdc_dev)) {
+                        usb_send_image(p_cdc_dev, static_image);
+                    }
+                    int rgb_size = 0;
+                    rgb = infer_init(&rgb_size);
+                    LOG_INFO(LOG_MOD_GENERIC,"Address for rgb_data:%p\n",(void *)rgb);
+                    demosaic(static_image, rgb, FAST_DEMOSAIC);
+#endif
+                    message.command = UC_PERSON_SEGMENTATION_COMMAND_RUN;
+                    if (xQueueSend(nn_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {		/* Run Neural Network task */
+                        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - FE: xQueueSend() failed, reached timeout.\n");
+                        return;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+/**
+ * \brief  Executes neural network to create the model's output for post processing
+ *
+ * \param None
+ * 
+ * \return None
+ */
+static void nn_task()
+{
+    uc_message_t message;
+
+#if UC_PROFILING_INFO
+    TickType_t nn_time;
+#endif
+
+    /*  Create infer task and all other required infrastructure + uNPU initialization */
+    if(infer_setup() != INFER_SUCCESS) {
+        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - infer_setup failed\n");
+        return;
+    }
+
+    while (1) {
+        if (xQueueReceive(nn_message_queue, &message, portMAX_DELAY) == pdPASS)	{ /* Wait for a new model input */
+            switch (message.command) {
+                case UC_PERSON_SEGMENTATION_COMMAND_KILL:
+                    LOG_INFO(LOG_MOD_GENERIC, "Kill UC Person segmentation - NN task\n");
+                    /* DELETE ALL DYNAMIC MEMORY ALLOCATIONS */
+                    nn_handle = NULL;
+                    vTaskDelete(0);
+                    return;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_RUN:
+#if UC_PROFILING_INFO
+                    nn_time = xTaskGetTickCount();
+#endif  /* UC_PROFILING_INFO 	 */
+                    if(infer_run(rgb, NULL) != INFER_SUCCESS) {
+                        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - infer_run failed\n");
+                        return;
+                    }  			
+#if UC_PROFILING_INFO
+                    nn_time = xTaskGetTickCount() - nn_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Total Inference time: %d msec\n", nn_time);
+#endif
+
+                    message.command = UC_PERSON_SEGMENTATION_COMMAND_RUN;
+                    if (xQueueSend(pp_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {		/* Run Post Process task */
+                        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - NN: xQueueSend() failed, reached timeout.\n");
+                        return;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+/**
+ * \brief  Executes post processing to determine if there is detection
+ *
+ * \param None
+ * 
+ * \return None
+ */
+static void pp_task()
+{
+    uc_message_t message;
+    int num_of_detections;
+#if UC_PROFILING_INFO
+    TickType_t pp_time;
+#endif
+
+    while (1) {
+        if (xQueueReceive(pp_message_queue, &message, portMAX_DELAY) == pdPASS) { /* Wait for a new model output */
+            switch (message.command) {
+                case UC_PERSON_SEGMENTATION_COMMAND_KILL:
+                    LOG_INFO(LOG_MOD_GENERIC, "Kill UC Person segmentation - PP task\n");
+                    /* DELETE ALL DYNAMIC MEMORY ALLOCATIONS */
+                    pp_handle = NULL;
+                    vTaskDelete(0);
+                    return;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_RUN:
+#if UC_PROFILING_INFO
+                    pp_time = xTaskGetTickCount();
+#endif
+                    num_of_detections = person_segmentation_post_process();
+                    application_post_process(num_of_detections);
+                    ++frame_id;
+#if UC_PROFILING_INFO
+                    pp_time = xTaskGetTickCount() - pp_time;
+                    LOG_DEBUG(LOG_MOD_GENERIC, "----- Post process time: %d msec\n", pp_time);
+#endif
+#if !CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+                break;
+#endif
+
+                    message.command = UC_PERSON_SEGMENTATION_COMMAND_RUN;
+                    if (xQueueSend(fe_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {		/* Run Feature Extraction task */
+                        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - NN: xQueueSend() failed, reached timeout.\n");
+                        return;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+/**
+ * \brief  Controls use case configurations by runtime command from host
+ *
+ * \param None
+ * 
+ * \return None
+ */
+static void control_task()
+{
+    uc_message_t message;
+    uint8_t enable_disable;
+    cmd_config_params params;
+    int error_detected = 0;
+    int flip_value = 0, flipped = 0;
+
+    while (1) {
+        if (xQueueReceive(control_message_queue, &message, portMAX_DELAY) == pdPASS) { /* Wait for a runtime user command */
+            switch (message.command) {
+                case UC_PERSON_SEGMENTATION_COMMAND_KILL:
+                    LOG_INFO(LOG_MOD_GENERIC, "Kill UC Person segmentation - Control task\n");
+                    /* DELETE ALL DYNAMIC MEMORY ALLOCATIONS */
+                    control_handle = NULL;
+                    vTaskDelete(0);
+                    return;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CONFIDENCE_THRESHOLD:									/* Change confidence threshold */
+                    memcpy(&params, message.data, sizeof(cmd_config_params));
+                    if (params.thresh_small_bb) {
+                        sconf_thresh = ((float)params.thresh_small_bb / 100);
+                    }
+                    LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - New confidence threshold was configured.\n");
+        	    LOG_INFO(LOG_MOD_GENERIC, "Threshold value is: [%1.2f] .\n",sconf_thresh);
+                    break;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_IOU_THRESHOLD:									       /* Change IOU threshold */
+                    memcpy(&params, message.data, sizeof(cmd_config_params));
+                    if (params.thresh_small_bb) {
+                        siou_thresh = ((float)params.thresh_small_bb / 100);
+                    }
+                    LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - New IOU threshold was configured.\n");
+                    LOG_INFO(LOG_MOD_GENERIC, "Threshold value is: [%1.2f] .\n", siou_thresh);
+                    break;
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_EXPOSURE:										/* Change camera exposure */
+                    if (message.data[0] == OV5647_RESTORE_DEFAULT_VALUE) {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_EXPOSURE, OV5647_DEFAULT_VALUE_CAMERA_EXPOSURE) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Default camera exposure was restored.\n");
+                        }
+                    } else {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_EXPOSURE, message.data[0]) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Camera exposure was set to %d.\n", message.data[0]);                       
+                        }  
+                    }
+                    break;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_GAIN:											/* Change camera gain */
+                    if (message.data[0] == OV5647_RESTORE_DEFAULT_VALUE) {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_GAIN_LSB, OV5647_DEFAULT_VALUE_CAMERA_GAIN) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Default camera gain was restored.\n");
+                        }
+                    } else {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_GAIN_MSB, ((OV5647_CAMERA_GAIN_MSB_MASK & message.data[0]) >> OV5647_CAMERA_GAIN_MSB_SHIFT)) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Camera gain MSb was set to %d.\n", ((OV5647_CAMERA_GAIN_MSB_MASK & message.data[0]) >> OV5647_CAMERA_GAIN_MSB_SHIFT));
+                        }
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_GAIN_LSB, ((OV5647_CAMERA_GAIN_LSB_MASK & message.data[0]) << OV5647_CAMERA_GAIN_LSB_SHIFT)) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Camera gain LSb was set to %d.\n", ((OV5647_CAMERA_GAIN_LSB_MASK & message.data[0]) << OV5647_CAMERA_GAIN_LSB_SHIFT));
+                        }
+                    }
+                    break;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_AUTO_GAIN_EXP:									/* Enable / Disable auto camera gain & exposure */
+                    memcpy(&enable_disable, message.data, sizeof(uint8_t));
+                    error_detected = 0;
+                    if (enable_disable == 0) {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_AUTO_GAIN_EXPOSURE, OV5647_DISABLE_AUTO_GAIN_EXPOSURE) != SENSOR_SUCCESS) {
+                            error_detected = 1;
+                        }
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_MSB_GAIN, OV5647_CAMERA_BASE_VALUE_GAIN) != SENSOR_SUCCESS) {
+                            error_detected = 1;
+                        }
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_MSB_EXPOSURE, OV5647_CAMERA_BASE_VALUE_EXPOSURE) != SENSOR_SUCCESS) {
+                            error_detected = 1;
+                        }
+                        if (error_detected) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Disable auto camera gain & exposure.\n");
+                        }
+                    } else {
+                        if(sensor_set_reg_value(OV5647_REGISTER_CAMERA_AUTO_GAIN_EXPOSURE, OV5647_ENABLE_AUTO_GAIN_EXPOSURE) != SENSOR_SUCCESS) {
+                            LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation - Camera configuration failed.\n");
+                        } else {
+                            LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Enable auto camera gain & exposure.\n");
+                        }
+                    }
+                    break;
+
+                case UC_PERSON_SEGMENTATION_COMMAND_CONFIG_CAMERA_FLIP:											/* Flip camera image */
+                    flip_value = (flipped ? OV5647_DISABLE_FLIP : OV5647_ENABLE_FLIP);
+                    flipped = !flipped;
+                    if(flipped) {
+                        bayer_patern_type = INPUT_GRBG;	/* Change input pattern for demosaic */
+                    } else {
+                        bayer_patern_type = INPUT_BGGR;
+                    }
+                    LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Camera image was flipped.\n");
+                    break;
+#endif
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+
+/**
+ * \brief Create use case person segmentation data flow by configuring the required hardware
+ *        and connecting tasks via queues (FE --> NN --> PP)
+ * 
+ * \param None
+ * 
+ * \return UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_create()
+{
+    uint32_t wake_cause;
+    uint32_t rc;
+    frame_id = 0;
+#if CONFIG_APP_UC_AUTO_RUN
+    usb_cdc *p_cdc_dev = usb_cdc_get_device(CONFIG_APP_USB_CDC_PORT);
+#endif
+    if (fe_handle && nn_handle && pp_handle) {
+        LOG_DEBUG(LOG_MOD_GENERIC, "UC Person segmentation was created already.\n");
+        return HOST_API_RC_OK;
+    }
+
+    usb_cdc_set_performance_mode(USB_CDC_PERFORMANCE_MODE_DEV_READ_WRITE_HIGH);
+    demosaic_bayer_init();
+    g_irq_mutex = xSemaphoreCreateBinaryStatic(&g_irq_mutex_buf);
+#if CONFIG_APP_UC_AUTO_RUN
+    g_cdc_1_irq_mutex = xSemaphoreCreateBinaryStatic(&g_cdc_1_irq_mutex_buf);
+#endif
+
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+
+    io_exp_configs pi4ioe5v6416_exp_config =
+    {
+        .i2c_instance = board_get_i2c_instance(),
+        .expander_type = PI4IOE5V6416,
+        .exp_slv_addr = CONFIG_IO_EXPANDER_SLV_ADDR,
+        .gpio_id = 0,
+        .value = 1,
+        .port = 1
+    };
+
+    io_exp_gpio_out_set(&pi4ioe5v6416_exp_config); /* 3.3v en pin from expander */
+
+    pi4ioe5v6416_exp_config.gpio_id = 5;
+    io_exp_gpio_out_set(&pi4ioe5v6416_exp_config); /* shutdown pin from expander */
+
+/* configure sensors */
+
+#if CONFIG_SENSOR_OV5647
+    rc = sensor_init_control(cold_wake_up_reason_e, ov05647_sensor_e); /* High FPS */
+#elif CONFIG_SENSOR_OV02C
+#if CONFIG_APP_HIGH_FPS_OV02C210_IMAGE_PROC
+    LOG_INFO(LOG_MOD_GENERIC,"inside high fps 0v02c10 - ov02c10_4_sensor_e\n");
+    rc = sensor_init_control(cold_wake_up_reason_e, ov02c10_4_sensor_e); /* High FPS */
+#else
+    /* Get the event(s) that caused the Main SM to wake up */
+    aon_main_sm_get_wake_cause(&wake_cause);
+    if (wake_cause == 0) {
+        rc = sensor_init_control(cold_wake_up_reason_e, ov02c10_sensor_e); /* Low FPS */
+        LOG_INFO(LOG_MOD_GENERIC,"inside  - ov02c10_sensor_e\n");
+    } else {
+        LOG_INFO(LOG_MOD_GENERIC, "%s: The sensor is already initialized. (%d)\n",  __func__, wake_cause);
+    }
+#endif
+#endif
+
+    if (rc != SENSOR_SUCCESS) {
+        LOG_ERROR(LOG_MOD_GENERIC, "%s: sensor_init_control failed.\n",  __func__);
+        return HOST_API_RC_OK;
+    }
+
+    vTaskDelay(100);
+    bayer_patern_type = INPUT_BGGR;
+    handle_rx = -1;
+    LOG_INFO(LOG_MOD_GENERIC, "Start MIPI CSI configuration\n");
+
+#if (CONFIG_APP_IMAGE_SENSE_ENABLED && CONFIG_SENSOR_OV02C)
+    rc = lp_sense_hostrx_to_sense_df(eof_interrupt_cb);
+#else
+    rc = image_process_config_start_receive(&handle_rx, eof_interrupt_cb);
+#endif
+
+    if (rc != IMAGE_PROC_RC_OK) {
+        LOG_ERROR(LOG_MOD_GENERIC, "%s: MIPI CSI configuration failed.\n",  __func__);
+        return HOST_API_RC_OK;
+    }
+    vTaskDelay(1000);
+#else
+    bayer_patern_type = INPUT_BGGR;
+    LOG_WARNING(LOG_MOD_GENERIC, "%s: Sensor was not configured!\n",  __func__);
+#endif /* CONFIG_MODULE_IMAGE_SENSOR_ENABLED */
+
+#if CONFIG_APP_UC_AUTO_RUN
+	usb_cdc_on_event(p_cdc_dev, usb_cdc_1_event_callback);
+    /* Waiting to connect with the USB CDC. Waits until 10 seconds */
+    if (xSemaphoreTake(g_cdc_1_irq_mutex, CONFIG_APP_USB_CONNECT_TIMEOUT / portTICK_PERIOD_MS) != pdPASS) {
+        LOG_ERROR(LOG_MOD_GENERIC, "Failed to connect with the USB CDC\r\n");
+    }
+#endif
+
+    if (fe_message_queue == NULL) {
+        fe_message_queue = xQueueCreate(CONFIG_APP_MAX_QUEUE_MESSAGES, sizeof(uc_message_t));
+    } else {
+        xQueueReset(fe_message_queue);
+    }
+
+    if (nn_message_queue == NULL) {
+        nn_message_queue = xQueueCreate(CONFIG_APP_MAX_QUEUE_MESSAGES, sizeof(uc_message_t));
+    } else {
+        xQueueReset(nn_message_queue);
+    }
+
+    if (pp_message_queue == NULL) {
+        pp_message_queue = xQueueCreate(CONFIG_APP_MAX_QUEUE_MESSAGES, sizeof(uc_message_t));
+    } else {
+        xQueueReset(pp_message_queue);
+    }
+
+    if (control_message_queue == NULL) {
+        control_message_queue = xQueueCreate(CONFIG_APP_MAX_QUEUE_MESSAGES, sizeof(uc_message_t));
+    } else {
+        xQueueReset(control_message_queue);
+    }
+
+    fe_handle = xTaskCreateStatic(
+        fe_task,                                         /* Task function */
+        "UC Person segmentation - Feature Extraction",   /* Task name (for debugging) */
+        DEFAULT_STACK_DEPTH,                             /* Stack depth (in words) */
+        NULL,                                            /* Task parameter */
+        UC_MANAGER_TASK_PRIORITY,                        /* Task priority */
+        xStackFE,                                        /* Stack buffer */
+        &xTaskBufferFE                                   /* Task control block (TCB) */
+    );
+
+    nn_handle = xTaskCreateStatic(
+        nn_task,                                         /* Task function */
+        "UC Person segmentation - Neural Network",       /* Task name (for debugging) */
+        DEFAULT_STACK_DEPTH,                             /* Stack depth (in words) */
+        NULL,                                            /* Task parameter */
+        UC_MANAGER_TASK_PRIORITY,                        /* Task priority */
+        xStackNN,                                        /* Stack buffer */
+        &xTaskBufferNN                                   /* Task control block (TCB) */
+    );
+
+    pp_handle = xTaskCreateStatic(
+        pp_task,                                         /* Task function */
+        "UC Person segmentation - Post Processing",      /* Task name (for debugging) */
+        DEFAULT_STACK_DEPTH,                             /* Stack depth (in words) */
+        NULL,                                            /* Task parameter */
+        UC_MANAGER_TASK_PRIORITY,                        /* Task priority */
+        xStackPP,                                        /* Stack buffer */
+        &xTaskBufferPP                                   /* Task control block (TCB) */
+    );
+
+    control_handle = xTaskCreateStatic(
+        control_task,                                    /* Task function */
+        "UC Person segmentation - Control",              /* Task name (for debugging) */
+        DEFAULT_STACK_DEPTH,                             /* Stack depth (in words) */
+        NULL,                                            /* Task parameter */
+        UC_MANAGER_TASK_PRIORITY,                        /* Task priority */
+        xStackControl,                                   /* Stack buffer */
+        &xTaskBufferControl                              /* Task control block (TCB) */
+    );
+    
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - use case flow was created.\n");
+        return UC_MANAGER_RC_OK;
+    } else {
+        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation creation Failed.\n");
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+/**
+ * \brief Start running data flow
+ * 
+ * \param None
+ * 
+ * \return UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_start()
+{
+    uc_message_t message;
+    message.command = UC_PERSON_SEGMENTATION_COMMAND_RUN;
+
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        if (xQueueSend(fe_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) { /* Start data flow (FE --> NN --> PP) */
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() failed, reached timeout.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        } else {
+            return UC_MANAGER_RC_OK;
+        }
+    } else {
+        LOG_INFO(LOG_MOD_GENERIC, "%s: Failed -  Use case is not available.\n", __func__);
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+/**
+ * \brief Stop all tasks associated with person segmentation
+ * 
+ * \param None
+ * 
+ * \return  UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_stop()
+{
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Stop all running tasks.\n");
+        vTaskSuspend(fe_handle);
+        vTaskSuspend(nn_handle);
+        vTaskSuspend(pp_handle);
+        return UC_MANAGER_RC_OK;
+    } else {
+        LOG_INFO(LOG_MOD_GENERIC, "%s: Failed - Use case is not available.\n", __func__);
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+
+/**
+ * \brief Resume all tasks
+ *
+ * \param None
+ * 
+ * \return  UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_resume()
+{
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Resume all running tasks.\n");
+        vTaskResume(fe_handle);
+        vTaskResume(nn_handle);
+        vTaskResume(pp_handle);
+        vTaskResume(control_handle);
+        return UC_MANAGER_RC_OK;
+    } else {
+        LOG_INFO(LOG_MOD_GENERIC, "%s: Failed - Use case is not available.\n", __func__);
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+
+/**
+ * \brief Kill all tasks
+ *
+ * \param None
+ * 
+ * \return  UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_kill()
+{
+    uc_message_t message;
+    message.command = UC_PERSON_SEGMENTATION_COMMAND_KILL;
+
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        LOG_INFO(LOG_MOD_GENERIC, "UC Person segmentation - Kill all running tasks.\n");
+
+#if CONFIG_MODULE_IMAGE_SENSOR_ENABLED
+        if (image_proc_stop_capture(handle_rx) != IMAGE_PROC_RC_OK) {
+            LOG_ERROR(LOG_MOD_CSI, "image_proc_stop_capture error \n");
+            return UC_MANAGER_RC_ERROR;
+        }
+        if (image_proc_datapath_release(handle_rx) != IMAGE_PROC_RC_OK) {
+            LOG_ERROR(LOG_MOD_CSI, "image_proc_datapath_release error \n");
+            return UC_MANAGER_RC_ERROR;
+        }
+#endif
+
+        if (xQueueSend(fe_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() to FE task failed.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        }
+        if (xQueueSend(nn_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() to NN task failed.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        }
+        if (xQueueSend(pp_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() to PP task failed.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        }
+        if (xQueueSend(control_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() to Control task failed.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        }
+
+        return UC_MANAGER_RC_OK;
+    } else {
+        LOG_INFO(LOG_MOD_GENERIC, "%s: Failed - Use case is not available.\n", __func__);
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+
+/**
+ * \brief Configure Vision supported parameters
+ *
+ * Sends a configuration message to the control task if all required task handles are valid.
+ *
+ * \param message Configuration message containing command and associated data
+ * 
+ * \return  UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_config(uc_message_t message)
+{
+    if (fe_handle && nn_handle && pp_handle && control_handle) {
+        if (xQueueSend(control_message_queue, &message, CONFIG_APP_RESPONSE_READY_TIMEOUT) != pdPASS) {
+            LOG_ERROR(LOG_MOD_GENERIC, "%s: xQueueSend() to Control task failed.\n", __func__);
+            return UC_MANAGER_RC_ERROR;
+        }
+        return UC_MANAGER_RC_OK;
+    } else {
+        LOG_ERROR(LOG_MOD_GENERIC, "UC Person segmentation is not running.\n");
+        return UC_MANAGER_RC_ERROR;
+    }
+}
+
+/**
+ * \brief Automatically create and start the Person Segmentation use case
+ *
+ * \param None
+ *
+ * \return  UC_MANAGER_RC_OK on success, UC_MANAGER_RC_ERROR on failure
+ */
+usecase_status_t uc_person_segmentation_autorun()
+{
+    LOG_INFO(LOG_MOD_SYSTEM, "Auto-running UC Person segmentation usecase\n");
+
+    if (uc_person_segmentation_create() != UC_MANAGER_RC_OK) {
+        LOG_ERROR(LOG_MOD_SYSTEM, "UC creation failed in autorun.\n");
+        return UC_MANAGER_RC_ERROR;
+    }
+
+    vTaskDelay(500);
+
+    if (uc_person_segmentation_start() != UC_MANAGER_RC_OK) {
+        LOG_ERROR(LOG_MOD_SYSTEM, "UC start failed in autorun.\n");
+        return UC_MANAGER_RC_ERROR;
+    }
+
+    vTaskDelete(0);
+    return UC_MANAGER_RC_OK;
+}
+
+/**
+ * @brief Prints name of the loaded application
+ */
+void uc_person_segmentation_loaded_application(void)
+{
+    LOG_INFO(LOG_MOD_GENERIC, "UC Person Segmentation\n");
+}
+
+/**
+ * @brief Register person segmentation use case with the manager
+ */
+void uc_person_segmentation_register(void)
+{
+    uc_operations_t ops = {
+        .create = uc_person_segmentation_create,
+        .start = uc_person_segmentation_start,
+        .stop = uc_person_segmentation_stop,
+        .resume = uc_person_segmentation_resume,
+        .kill = uc_person_segmentation_kill,
+        .config = uc_person_segmentation_config,
+        .switch_gear = NULL,
+        .send_jpeg = NULL,
+        .config_programmer = NULL,
+        .get_loaded_application = uc_person_segmentation_loaded_application
+    };
+
+    uc_manager_register_usecase(USECASE_PERSON_SEGMENTATION, &ops);
+}

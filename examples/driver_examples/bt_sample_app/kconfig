@@ -1,0 +1,13 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_BT_SAMPLE_APP_ENABLED
+    bool "BT_SAMPLE_APP_ENABLED"
+    help
+        Enable the BT sample application and its related configurations.
+
+endmenu # Application Configuration

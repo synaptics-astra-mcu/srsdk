@@ -1,0 +1,5 @@
+config INFRA_DMEM_ENABLED
+    bool "INFRA_DMEM_ENABLED"
+    default n
+    help
+        This config enables the Dmem module

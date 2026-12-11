@@ -1,0 +1,7 @@
+config BL_LOGGER_ENABLED
+    bool "BL_LOGGER_ENABLED"
+    default n
+    help
+        This Enables the Bootloader Logger.
+
+rsource "./*/kconfig"

@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astra MCU SDK Peripheral Driver Library: Data Structures</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><div id="titlearea"><table cellspacing="0" cellpadding="0"><tbody><tr id="projectrow"><td id="projectlogo"><img alt="Logo" src="syna_logo.png"/></td><td id="projectalign"><div id="projectname">Astra MCU SDK Peripheral Driver Library</div></td></tr></tbody></table></div></div>
+<div id="container"><div id="doc-content">
+<div class="header"><div class="headertitle"><div class="title">Data Structures <div class="ingroups"><a class="el" href="group__peripherals.html">Peripherals</a> &raquo; <a class="el" href="group__api__ref.html">Driver API Reference</a> &raquo; <a class="el" href="group__group__dmic__driver.html">DMIC</a></div></div></div></div>
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">DMIC data structures</h2></td></tr>
+<tr class="memitem:ga_dmic_io_config_t" id="r_ga_dmic_io_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_io_config_t">dmic_io_config_t</a></td></tr>
+<tr class="memitem:ga_dmic_channel_config_t" id="r_ga_dmic_channel_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_channel_config_t">dmic_channel_config_t</a></td></tr>
+<tr class="memitem:ga_dmic_fifo_config_t" id="r_ga_dmic_fifo_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_fifo_config_t">dmic_fifo_config_t</a></td></tr>
+<tr class="memitem:ga_dmic_dma_config_t" id="r_ga_dmic_dma_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_dma_config_t">dmic_dma_config_t</a></td></tr>
+<tr class="memitem:ga_dmic_data_path_config_t" id="r_ga_dmic_data_path_config_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_data_path_config_t">dmic_data_path_config_t</a></td></tr>
+<tr class="memitem:ga_dmic_buffer_context_t" id="r_ga_dmic_buffer_context_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_buffer_context_t">dmic_buffer_context_t</a></td></tr>
+<tr class="memitem:ga_dmic_capability_t" id="r_ga_dmic_capability_t"><td class="memItemLeft">struct&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_capability_t">dmic_capability_t</a></td></tr>
+<tr class="memitem:ga_dmic_event_cb_t" id="r_ga_dmic_event_cb_t"><td class="memItemLeft">typedef void(*&#160;</td><td class="memItemRight"><a class="el" href="#ga_dmic_event_cb_t">dmic_event_cb_t</a>) (<a class="el" href="group__group__dmic__enums.html#ga_dmic_instance_en">dmic_instance_en</a> instance, uint8_t channel, <a class="el" href="group__group__dmic__enums.html#ga_dmic_event_en">dmic_event_en</a> event, uint32_t offset, uint32_t size, void *user_data)</td></tr>
+</table>
+<a id="ga_dmic_io_config_t" name="ga_dmic_io_config_t"></a><h2 class="memtitle">dmic_io_config_t</h2><div class="memitem"><div class="memdoc"><p>Top-level input clocking and signal routing options (sample rate, polarity, channel swap, phase).</p></div></div>
+<a id="ga_dmic_channel_config_t" name="ga_dmic_channel_config_t"></a><h2 class="memtitle">dmic_channel_config_t</h2><div class="memitem"><div class="memdoc"><p>Per-channel filter and enable configuration.</p></div></div>
+<a id="ga_dmic_fifo_config_t" name="ga_dmic_fifo_config_t"></a><h2 class="memtitle">dmic_fifo_config_t</h2><div class="memitem"><div class="memdoc"><p>FIFO transfer threshold and interrupt policy.</p></div></div>
+<a id="ga_dmic_dma_config_t" name="ga_dmic_dma_config_t"></a><h2 class="memtitle">dmic_dma_config_t</h2><div class="memitem"><div class="memdoc"><p>DMA ring-buffer address/size/period/frame contract.</p></div></div>
+<a id="ga_dmic_data_path_config_t" name="ga_dmic_data_path_config_t"></a><h2 class="memtitle">dmic_data_path_config_t</h2><div class="memitem"><div class="memdoc"><p>Unified data-path selection structure for FIFO or DMA.</p></div></div>
+<a id="ga_dmic_buffer_context_t" name="ga_dmic_buffer_context_t"></a><h2 class="memtitle">dmic_buffer_context_t</h2><div class="memitem"><div class="memdoc"><p>Read operation buffer metadata and returned availability fields.</p></div></div>
+<a id="ga_dmic_capability_t" name="ga_dmic_capability_t"></a><h2 class="memtitle">dmic_capability_t</h2><div class="memitem"><div class="memdoc"><p>Instance capability description (paths, channels, feature support).</p></div></div>
+<a id="ga_dmic_event_cb_t" name="ga_dmic_event_cb_t"></a><h2 class="memtitle">dmic_event_cb_t</h2><div class="memitem"><div class="memdoc"><p>Application callback invoked for transfer and runtime events.</p></div></div>
+</div></div></div>
+<div id="nav-path" class="navpath"><ul><li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li></ul></div>
+</body>
+</html>

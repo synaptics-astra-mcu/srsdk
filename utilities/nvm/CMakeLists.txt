@@ -1,0 +1,10 @@
+#SRSDK Drivers - nvm - CMakeLists.txt
+
+target_sources(utilities PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/nvm.c
+)
+
+target_include_directories(sdk_includes INTERFACE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
+    $<INSTALL_INTERFACE:include/utilities/nvm>
+)

@@ -1,0 +1,5 @@
+config MODULE_SYS_EVENT_ENABLED
+    bool "MODULE_SYS_EVENT_ENABLED"
+    default y
+    help
+        This config enables the System Event module

@@ -1,0 +1,18 @@
+2025/04/25
+1. Update GenX header size to 112 format
+
+2024/11/7
+
+1. sign HiFi5 and ASIP images by K1_NSPE_A
+
+--
+
+2024/9/24
+
+1. copy your bl image to data/in_dummy_bl.bin
+
+2. pack image
+   clear boot:  ./flash clear
+   secure boot: ./flash
+
+3. get final image out/out_flash.bin

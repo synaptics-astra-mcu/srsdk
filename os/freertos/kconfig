@@ -1,0 +1,14 @@
+config FREERTOS_VERSION
+    string "FREERTOS_VERSION"
+    default "11.1.0"
+    depends on FREERTOS_OS_ENABLED
+    help
+        Supported Freertos versions
+            1. 10.5.1
+            2. 11.1.0
+
+config USE_CUSTOM_FREERTOS_CONFIG
+    bool "USE_CUSTOM_FREERTOS_CONFIG"
+    default n  
+    help
+        This config enables the use of a custom FreeRTOSConfig.h file.

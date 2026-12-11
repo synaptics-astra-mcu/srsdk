@@ -1,0 +1,5 @@
+config INFRA_REG_LOGGER_ENABLED
+    bool "INFRA_REG_LOGGER_ENABLED"
+    default y
+    help
+        This config enables the reg logger utility

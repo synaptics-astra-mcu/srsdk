@@ -1,0 +1,5 @@
+config MODULE_LCDC_ENABLED
+    bool "MODULE_LCDC_ENABLED"
+    default n
+    help
+        This config enables the LCDC display driver.

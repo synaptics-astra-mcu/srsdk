@@ -1,0 +1,14 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_USB_HID_MOUSE_SAMPLE_APP_ENABLED
+    bool "USB_HID_MOUSE_SAMPLE_APP_ENABLED"
+    select MODULE_USB_HID_ENABLED
+    help
+        This config enables the USB_HID_MOUSE sample application
+
+endmenu

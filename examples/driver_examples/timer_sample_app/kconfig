@@ -1,0 +1,138 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_TIMER_SAMPLE_APP_ENABLED
+    bool "TIMER_SAMPLE_APP"
+    help
+        This option selects TIMER_SAMPLE_APP
+
+if APP_TIMER_SAMPLE_APP_ENABLED
+
+menu "Timer Sample App Configuration"
+
+config APP_TIMER_TEST_BLOCKING_WAIT_APIS
+    bool "TEST_BLOCKING_WAIT_APIS"
+    default y
+    help
+        Enable blocking wait API validation testcase.
+
+config APP_TIMER_TEST_ONESHOT_MODE
+    bool "TEST_ONESHOT_MODE"
+    default y
+    help
+        Enable one-shot mode validation testcase.
+
+config APP_TIMER_TEST_PERIODIC_MODE
+    bool "TEST_PERIODIC_MODE"
+    default y
+    help
+        Enable periodic mode validation testcase.
+
+config APP_TIMER_TEST_SYSTEM_COUNT_AND_REMAINING
+    bool "TEST_SYSTEM_COUNT_AND_REMAINING"
+    default y
+    help
+        Enable system-count and remaining-time query testcase.
+
+config APP_TIMER_TEST_CANCEL_RUNNING_ONESHOT
+    bool "TEST_CANCEL_RUNNING_ONESHOT"
+    default y
+    help
+        Enable cancel-running-one-shot testcase.
+
+config APP_TIMER_WAIT_US
+    int "WAIT_US_TIMEOUT"
+    default 10000
+    help
+        Timeout in microseconds for timer_wait_us() validation.
+
+config APP_TIMER_WAIT_TICKS
+    int "WAIT_TICKS_TIMEOUT"
+    default 20
+    help
+        Timeout in ticks for timer_wait_ticks() validation.
+
+config APP_TIMER_WAIT_STEP_MS
+    int "WAIT_STEP_MS"
+    default 1
+    help
+        Poll interval in milliseconds used while waiting for callback-based
+        timer test conditions.
+
+config APP_TIMER_MARGIN_MS
+    int "WAIT_MARGIN_MS"
+    default 200
+    help
+        Additional timing margin in milliseconds applied to callback-based
+        timer test waits.
+
+config APP_TIMER_ONESHOT_TIMEOUT_US
+    int "ONESHOT_TIMEOUT_US"
+    default 100000
+    help
+        Timeout in microseconds used for one-shot mode callback validation.
+
+config APP_TIMER_POST_ONESHOT_GUARD_MS
+    int "ONESHOT_POST_GUARD_MS"
+    default 150
+    help
+        Guard wait in milliseconds after one-shot expiry to confirm callback is not repeated.
+
+config APP_TIMER_PERIODIC_TIMEOUT_US
+    int "PERIODIC_TIMEOUT_US"
+    default 50000
+    help
+        Timeout in microseconds used for periodic mode callback validation.
+
+config APP_TIMER_PERIODIC_TARGET_HITS
+    int "PERIODIC_TARGET_HITS"
+    default 5
+    help
+        Number of periodic callbacks expected before timer_stop().
+
+config APP_TIMER_PERIODIC_STOP_GUARD_MS
+    int "PERIODIC_STOP_GUARD_MS"
+    default 250
+    help
+        Guard wait in milliseconds after stop to ensure periodic callbacks stop.
+
+config APP_TIMER_CANCEL_TIMEOUT_US
+    int "CANCEL_ONESHOT_TIMEOUT_US"
+    default 500000
+    help
+        One-shot timeout in microseconds for cancel/stop validation.
+
+config APP_TIMER_CANCEL_AFTER_MS
+    int "CANCEL_AFTER_MS"
+    default 20
+    help
+        Delay in milliseconds before stopping a running one-shot timer.
+
+config APP_TIMER_TEST_SLOWCLK_MODES
+    bool "TEST_SLOWCLK_MODES"
+    default y
+    help
+        Enable optional slowclk timer mode validation. If slowclk timers are not available,
+        the test is reported as skipped.
+
+config APP_TIMER_SLOWCLK_TIMEOUT_US
+    int "SLOWCLK_ONESHOT_TIMEOUT_US"
+    default 120000
+    help
+        Timeout in microseconds for slowclk one-shot validation.
+
+config APP_TIMER_SLOWCLK_PERIODIC_TIMEOUT_US
+    int "SLOWCLK_PERIODIC_TIMEOUT_US"
+    default 60000
+    help
+        Timeout in microseconds for slowclk periodic validation.
+
+endmenu
+
+endif # APP_TIMER_SAMPLE_APP_ENABLED
+
+endmenu # Application Configuration

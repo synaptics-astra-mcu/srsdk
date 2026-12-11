@@ -1,0 +1,9 @@
+#SRSDK - SR110_BOOTLOADER - Drivers - spi - CMakeLists.txt
+
+target_sources(${TARGET} PRIVATE
+${CMAKE_CURRENT_LIST_DIR}/dev_spis.c
+)
+
+target_include_directories(${TARGET} PUBLIC
+${CMAKE_CURRENT_LIST_DIR}
+)

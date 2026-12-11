@@ -1,0 +1,11 @@
+config BOARD
+    string "BOARD SELECTION"
+    help
+        available boards:
+            1. SR110_RDK
+            2. SR110_EVB
+            3. SL2610_RDK
+            4. SL2610_PEK
+            5. SL2610_CORALBOARD
+
+rsource "./*/kconfig"

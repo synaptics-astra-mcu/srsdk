@@ -1,0 +1,5 @@
+config MODULE_DHUB_ENABLED
+    bool "MODULE_DHUB_ENABLED"
+    default n
+    help
+        This config enables the DHUB driver.

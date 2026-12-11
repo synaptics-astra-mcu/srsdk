@@ -1,0 +1,6 @@
+config CMSIS_NATIVE_DRIVERS_ENABLED
+    bool "CMSIS_NATIVE_DRIVERS_ENABLED"
+    default n
+    select CMSIS_ENABLED
+    help
+        Includes cmsis native driver. Exclusive for bootloader

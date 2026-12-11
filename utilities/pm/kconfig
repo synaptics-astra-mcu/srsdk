@@ -1,0 +1,16 @@
+config SERVICE_PM_ENABLED
+    bool "MCU Power Management"
+    default n
+    help
+        This config enables the syna pm services module
+
+config MCU_SLEEP_MODE
+    int "MCU_SLEEP_MODE"
+    default 0
+    help
+        Selects the MCU sleep mode to use when entering low-power states:
+        0: MCU_PM_ACTIVE (no sleep)
+        1: MCU_PM_ACTIVE_SLEEP (light sleep)
+        2: MCU_PM_DS_FRET (deep sleep with full retention)
+        3: MCU_PM_DS_MRET (deep sleep with memory retention)
+        4: MCU_PM_DS_STANDBY (deep sleep with no retention)

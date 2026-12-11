@@ -1,0 +1,18 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_NPU_SAMPLE_APP_ENABLED
+    bool "NPU_SAMPLE_APP_ENABLED"
+    select MODULE_NPU_ENABLED
+    help
+        This option selects Inference sample application.
+
+config APP_INFERENCE_BASIC_FLASH_SAMPLE_APP
+    bool "INFERENCE_BASIC_FLASH_SAMPLE_APP"
+    help
+        Enable Inference Basic Flash Sample Application.
+
+endmenu

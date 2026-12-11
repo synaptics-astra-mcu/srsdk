@@ -1,0 +1,19 @@
+config MODULE_LP_SENSE_ENABLED
+    bool "MODULE_LP_SENSE_ENABLED"
+    default n
+    help
+        This config enables the LP Sense module
+
+config MODULE_JPEG_ENCODER_ENABLED
+    bool "MODULE_JPEG_ENCODER_ENABLED"
+    default n
+    depends on MODULE_LP_SENSE_ENABLED
+    help
+        This config enables the JPEG Encoder module
+
+config MODULE_LP_SENSE_AUDIO_ENABLED
+    bool "MODULE_LP_SENSE_AUDIO_ENABLED"
+    default n
+    depends on MODULE_LP_SENSE_ENABLED
+    help
+        This config enables the LP Sense Audio module

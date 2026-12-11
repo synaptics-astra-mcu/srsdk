@@ -1,0 +1,31 @@
+mainmenu "Synaptics SRSDK Example Configuration"
+
+# Bring in the SDK Kconfig tree
+source "${SRSDK_DIR}/kconfig"
+
+menu "Application Configuration"
+
+config APP_PINMUX_SAMPLE_APP
+    bool "PINMUX_SAMPLE_APP"
+    help
+        This option selects PINMUX_SAMPLE_APP
+
+if APP_PINMUX_SAMPLE_APP
+
+config APP_PINMUX_TASK_STACK_DEPTH
+    int "PINMUX_TASK_STACK_DEPTH"
+    default 2048
+    help
+        Stack size allocated for the Pinmux task.
+
+config APP_PINMUX_TASK_PRIORITY
+    int "PINMUX_TASK_PRIORITY"
+    default 1
+    help
+        RTOS priority assigned to the Pinmux task.
+        Lower value typically means higher priority
+        (depends on RTOS configuration).
+
+endif
+
+endmenu # Application Configuration

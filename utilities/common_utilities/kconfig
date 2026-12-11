@@ -1,0 +1,7 @@
+config INFRA_COMMON_UTILITIES_ENABLED
+    bool "COMMON_UTILITY"
+    default y
+    help
+        This config enables the common utility
+
+rsource "./*/kconfig"

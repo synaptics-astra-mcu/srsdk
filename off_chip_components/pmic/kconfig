@@ -1,0 +1,5 @@
+config MODULE_PMIC_ENABLED
+    bool "MODULE_PMIC_ENABLED"
+    depends on MODULE_I2C_ENABLED
+    help
+        This config enables the SY8827 PMIC driver

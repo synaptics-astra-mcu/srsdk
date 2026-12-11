@@ -1,0 +1,44 @@
+Version 0xA0000107
+1. Refine mailbox driver
+2. Add api to resume ACPU
+3. Enable SYNAPROT PI to verify/decrypt image
+
+Version 0xA0000106
+1. Enable signature check
+
+Version 0xA0000105
+1. Add MPC driver and set ROM to secure
+2. Remove MCU2SoC mapping
+3. Remove signature check for bringup
+
+Version 0xA0000104
+1. Apply MCU2SoC mapping define in https://synaptics.atlassian.net/wiki/x/8IBETgk
+
+Version 0xA0000103
+1. Get OTF APIs ready (not test)
+    sec_lib_initialize_otf_crypto
+    sec_lib_configure_otf_crypto
+    sec_lib_control_otf_crypto
+2. sec_lib_configure_ddr is ready
+    Note: DDR initialization is not responsibility of this API
+
+Version 0xA0000102
+1. Add prefix "seclib_" to APIs in standard lib.
+    seclib_malloc
+    seclib_free
+    seclib_memset
+    seclib_memcpy
+    seclib_memcmp
+    seclib_memmove
+    seclib_printf (only available in debug version)
+
+Version 0xA0000101
+1. initial version of seclib
+2. implement PSA compatible crypto APIs
+3. Below seclib APIs are ready.
+    sec_lib_get_random_number
+    sec_lib_compute_sha
+    sec_lib_verify_rsa_signature
+    sec_lib_verify_ecc_signature
+    sec_lib_get_version
+4. There is only signature check in sec_lib_verify_sw_image.

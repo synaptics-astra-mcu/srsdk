@@ -1,0 +1,32 @@
+diff --git a/Iim423xx/Iim423xxDriver_HL.c b/Iim423xx/Iim423xxDriver_HL.c
+index 13ea059..1d89145 100644
+--- a/Iim423xx/Iim423xxDriver_HL.c
++++ b/Iim423xx/Iim423xxDriver_HL.c
+@@ -1469,7 +1469,26 @@ static int inv_iim423xx_init_hardware_from_ui(struct inv_iim423xx * s)
+ 		.INV_IIM423XX_TAP_DET       = INV_IIM423XX_ENABLE,	
+ 	};
+ 
+-	status |= inv_iim423xx_device_reset(s);
++	if (s->transport.serif.serif_type == IIM423XX_UI_I3C) {
++        uint8_t bank_sel = 0;
++        status |= inv_iim423xx_init_transport(s);
++        status |= inv_iim423xx_set_reg_bank(s, 0);
++        status |= inv_iim423xx_read_reg(s, MPUREG_REG_BANK_SEL, 1, &bank_sel);
++        if ((status == 0) && (bank_sel != 0)) {
++            return INV_ERROR_UNEXPECTED;
++        }
++        status |= inv_iim423xx_read_reg(s, MPUREG_INTF_CONFIG0, 1, &data);
++        s->endianess_data = data & BIT_DATA_ENDIAN_MASK;
++
++        /* Defaults expected by accel mode helpers. */
++        s->avg_bw_setting.acc_ln_bw = (uint8_t)IIM423XX_ACCEL_FILT_CONFIG_FILT_BW_4;
++        s->avg_bw_setting.acc_lp_avg = (uint8_t)IIM423XX_ACCEL_FILT_CONFIG_FILT_AVG_16;
++        s->st_result = 0;
++
++        return status;
++    } else {
++        status |= inv_iim423xx_device_reset(s);
++    }
+ 
+ 	/* Setup MEMs properties */
+ 

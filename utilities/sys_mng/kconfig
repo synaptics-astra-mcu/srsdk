@@ -1,0 +1,5 @@
+config MODULE_SYS_MNG_ENABLED
+    bool "MODULE_SYS_MNG_ENABLED"
+    default n
+    help
+        This config enables the System Event module
