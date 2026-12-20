@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['template_20configuration_0',['Template Configuration',['../group__group__dma__template__configs.html',1,'']]],

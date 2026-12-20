@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__pcsm__functions =
 [
     [ "pcsm_set_wakeup", "group__group__pcsm__functions.html#ga_pcsm_set_wakeup", null ],

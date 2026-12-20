@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['dat_5findex_0',['dat_index',['../structi3c__device__t.html#a364cb0391f0da155b6d6199c1ad12052',1,'i3c_device_t::dat_index'],['../structi3c__current__xfer__t.html#aac9d360a194250720a6301445e6516be',1,'i3c_current_xfer_t::dat_index'],['../structi3c__ccc__response__entry__t.html#a2e84322c4a8c7b6ae1deb40da0d11b16',1,'i3c_ccc_response_entry_t::dat_index'],['../structi3c__event__info__t.html#a9648658c589cda7c27f07ad2fb50ae37',1,'i3c_event_info_t::dat_index'],['../structi3c__transfer__t.html#a7915b3cce0c602edebe629f765d3a56c',1,'i3c_transfer_t::dat_index']]],

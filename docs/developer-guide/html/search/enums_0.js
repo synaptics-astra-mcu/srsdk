@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['clk_5fenable_5fstatus_5fen_0',['clk_enable_status_en',['../group__group__clk__enums.html#gaa60531343698b3358290f84be80baad3',1,'clk_enable_status_en:&#160;clk.h'],['../group___c_l_k___e_n_u_m_s___s_r110.html#gaa60531343698b3358290f84be80baad3',1,'clk_enable_status_en:&#160;sr110_cm55.h']]],

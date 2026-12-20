@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Setup and Install SDK using CLI
 
 This guide walks through the required steps to set up the Astra MCU SDK for command-line builds on Windows, Linux, or macOS.

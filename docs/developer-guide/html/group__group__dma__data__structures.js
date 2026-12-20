@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dma__data__structures =
 [
     [ "dma_auto_restart_config_t", "structdma__auto__restart__config__t.html", [

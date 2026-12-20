@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var NAVTREEINDEX0 =
 {
 "group___c_l_k___e_n_u_m_s___s_r110.html":[0,1,1,0,3,0],

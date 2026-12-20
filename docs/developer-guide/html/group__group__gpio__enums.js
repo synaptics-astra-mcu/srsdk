@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__gpio__enums =
 [
     [ "gpio_int_level_en", "group__group__gpio__enums.html#ga002c66185229d8fd80a25be923418b3b", [

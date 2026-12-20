@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dmic__data__structures =
 [
     [ "dmic_io_config_t", "group__group__dmic__data__structures.html#ga_dmic_io_config_t", null ],

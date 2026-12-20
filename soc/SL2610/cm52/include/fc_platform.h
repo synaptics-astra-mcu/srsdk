@@ -1,7 +1,7 @@
 /**
 * SPDX-License-Identifier: Apache-2.0
 *
-* Copyright 2026 Synaptics Incorporated
+* Copyright 2025 Synaptics Incorporated
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -24,10 +24,10 @@
  * This header declares platform-owned helpers used by FC validation code to
  * provoke and restore PPC, system-exception, and reset-route conditions.
  *
- * \copyright
+ * Copyright
  * SPDX-License-Identifier: Apache-2.0
  *
- * Copyright 2026 Synaptics Incorporated
+ * Copyright 2025 Synaptics Incorporated
  */
 
 #ifndef FC_PLATFORM_H

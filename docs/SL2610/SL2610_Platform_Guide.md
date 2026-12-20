@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # SL2610 Platform Guide
 
 This document provides SL2610-specific hardware setup and platform notes. For more detailed information on the SL2610 RDK, see the **SL2610 Board User Guide**:  

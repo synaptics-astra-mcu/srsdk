@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__uart__data__structures =
 [
     [ "uart_usr_lsr_status_bits_t", "structuart__usr__lsr__status__bits__t.html", [

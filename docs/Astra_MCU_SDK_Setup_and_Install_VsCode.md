@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Setup and Install SDK using VS Code
 
 This guide provides a concise, end-to-end setup for the Astra MCU SDK in VS Code. For more detailed

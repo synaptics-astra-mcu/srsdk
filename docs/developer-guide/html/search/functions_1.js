@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['dma_5fabort_5ftransfer_0',['dma_abort_transfer',['../group__group__dma__functions.html#ga527cfdee63e27f065fc9d93d06ea5917',1,'dma.h']]],

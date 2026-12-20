@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 import serial
 
 # UART Configuration — change these values as needed

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # SR110 Build and Flash with VS Code
 
 This document provides concise, VS Code-only steps to build, convert images, flash, and debug SR110 applications. For common extension features (installation, tools, SDK import, logging, memory analysis), see [Astra MCU SDK VS Code Extension User Guide](../Astra_MCU_SDK_VSCode_Extension_User_Guide.md).

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Compiling a TFLite Model with Vela (SR110)
 
 This guide explains how to compile a quantized TFLite model using the **Vela** compiler and generate the C++ sources used by SR110 inference examples. It uses the SDK inference tool under `tools/Inference`.

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['sample_20isr_0',['Sample ISR.',['../group__group__gpio__driver.html#GPIO_ISR',1,'']]],

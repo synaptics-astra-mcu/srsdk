@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c_5fblocking_5fconfig_5ft_0',['i2c_blocking_config_t',['../structi2c__blocking__config__t.html',1,'']]],

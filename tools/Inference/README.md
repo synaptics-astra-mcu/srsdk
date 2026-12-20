@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 **README for infer_code_gen.py**
 
 This is a wrapper script that automates running multiple code and model generation scripts needed for the build. It simplifies the process of creating optimized vela model, generating model code,

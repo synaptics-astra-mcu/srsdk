@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2c__functions =
 [
     [ "i2c_init", "group__group__i2c__functions.html#gafa780f958ffc89e4ef9bfd7da518059f", null ],

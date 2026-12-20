@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var NAVTREEINDEX6 =
 {
 "group__group__uart__enums.html#gga4404c309e2b524a0604db4d165c4296cab8265940562802f503bff29be430830b":[0,0,0,10,0,6,3],

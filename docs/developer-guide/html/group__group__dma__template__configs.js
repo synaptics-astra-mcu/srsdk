@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dma__template__configs =
 [
     [ "DMA_CONFIG_MEMORY_COPY", "group__group__dma__template__configs.html#ga8a955e567bb440e6e5ef590b7278d56b", null ],

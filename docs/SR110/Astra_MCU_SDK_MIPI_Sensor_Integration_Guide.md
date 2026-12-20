@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Astra MCU SDK MIPI Sensor Integration Guide
 
 ## Introduction

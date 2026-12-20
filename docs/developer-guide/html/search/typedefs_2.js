@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['spi_5fcb_5ft_0',['spi_cb_t',['../group__group__spi__data__structures.html#gae0176f5b9e09700d9d97615ab92c9c15',1,'spi.h']]],

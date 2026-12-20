@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['clk_5fdisable_0',['clk_disable',['../group__group__clk__functions.html#ga97ef3b49b61fb4bc035be781b4e03a83',1,'clk.h']]],

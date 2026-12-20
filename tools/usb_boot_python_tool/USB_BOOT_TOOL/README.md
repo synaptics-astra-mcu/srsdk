@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # USB Boot Utility — User Guide
 
 This guide describes how to use the USB Boot Tool CLI to load bootloader, System Manager, and A-Core images, as well as flash eMMC partitions onto the sl2610 device.

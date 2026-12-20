@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['features_0',['Key Features',['../group__group__i2c__driver.html#group_i2c_features',1,'']]],

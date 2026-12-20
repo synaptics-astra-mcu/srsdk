@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['quad_0',['quad',['../structspwm__config__t.html#ab7aa9ff985f68ae06601de5d3c11a079',1,'spwm_config_t']]],

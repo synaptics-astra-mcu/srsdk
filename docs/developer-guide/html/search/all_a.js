@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i_20o_20device_0',['I/O Device',['../group__group__sdio__driver.html#group_io_device',1,'']]],

@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if(${BUILD} STREQUAL "EXAMPLE")
     target_sources(${TARGET} PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/uc_hand_gesture_hid_mouse.c

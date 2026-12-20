@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['data_20structures_0',['Data Structures',['../group__group__dma__data__structures.html',1,'Data Structures'],['../group__group__gpio__type__definitions.html',1,'Data Structures'],['../group__group__i2c__data__structures.html',1,'Data Structures'],['../group__group__i2s__data__structures.html',1,'Data Structures'],['../group__group__i3c__data__structures.html',1,'Data Structures'],['../group__group__pinmux__data__structures.html',1,'Data Structures'],['../group__group__sdio__type__definitions.html',1,'Data Structures'],['../group__group__spi__data__structures.html',1,'Data Structures'],['../group__group__spwm__data__structures.html',1,'Data Structures'],['../group__group__uart__data__structures.html',1,'Data Structures']]],

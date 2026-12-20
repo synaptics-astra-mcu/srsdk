@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # SRSDK - BOOTLOADER - CMakeLists.txt
 
 if(CONFIG_BUILD_TYPE STREQUAL "bootloader")

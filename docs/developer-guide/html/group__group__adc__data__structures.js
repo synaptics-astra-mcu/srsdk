@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__adc__data__structures =
 [
         [ "adc_event_cb_t", "group__group__adc__data__structures.html#ga_adc_event_cb_t", null ],

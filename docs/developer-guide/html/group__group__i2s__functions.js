@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2s__functions =
 [
     [ "i2s_event_cb_t", "group__group__i2s__functions.html#ga78cd5802edb193a5ab06a3cc0a9133b6", null ],

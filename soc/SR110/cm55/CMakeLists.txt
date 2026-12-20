@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK SOC - SR110 - CM55 - CMakeLists.txt
 
 target_sources(soc PRIVATE

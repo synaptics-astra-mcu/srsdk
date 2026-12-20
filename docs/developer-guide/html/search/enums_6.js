@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['sdio_5fadma_5ferror_5fen_0',['sdio_adma_error_en',['../group__group__sdio__enums.html#ga7de2dd5134a089cfb5283046b516b8d3',1,'sdio.h']]],

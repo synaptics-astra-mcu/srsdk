@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__uart__low__level__functions =
 [
     [ "uart_put_blocking", "group__group__uart__low__level__functions.html#gae764eef5b80918d8f18b0df4af65da85", null ],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['target_5faddr_0',['target_addr',['../structi3c__event__info__t.html#a580ff1eb87a9717fc6015681fbd7bbc0',1,'i3c_event_info_t']]],

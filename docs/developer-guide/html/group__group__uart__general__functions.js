@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__uart__general__functions =
 [
     [ "uart_init", "group__group__uart__general__functions.html#ga876000bf6d28054f92c95ebf1021fcc3", null ],

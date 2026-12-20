@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Utilities - image_parser - CMakeLists.txt
 
 if (CONFIG_MODULE_EMMC_ENABLED OR CONFIG_MODULE_SDIO_ENABLED)

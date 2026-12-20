@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spi__general__functions =
 [
     [ "spi_init", "group__group__spi__general__functions.html#ga4d97059d7d768a14582637e1ceaae12f", null ],

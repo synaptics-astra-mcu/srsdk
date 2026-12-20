@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if ((CONFIG_BUILD_CATEGORY STREQUAL "BOOTLOADER" OR CONFIG_BUILD_CATEGORY STREQUAL "DOWNLOADER"))
     message(STATUS "Including driver headers for ${CONFIG_BUILD_CATEGORY} build")
     target_include_directories(sdk_includes INTERFACE

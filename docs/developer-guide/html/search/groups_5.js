@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['general_0',['General',['../group__group__gpio__general__functions.html',1,'General'],['../group__group__spi__general__functions.html',1,'General'],['../group__group__uart__general__functions.html',1,'General']]],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___i_p_c___e_n_u_m_s___s_l2610 =
 [
     [ "ipc_instance_en", "group___i_p_c___e_n_u_m_s___s_l2610.html#ga3eeaff3afafb35ee00a137c01aeca169", [

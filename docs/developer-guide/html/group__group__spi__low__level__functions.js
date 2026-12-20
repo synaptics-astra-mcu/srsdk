@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spi__low__level__functions =
 [
     [ "spi_write_tx_data", "group__group__spi__low__level__functions.html#ga0f184188d3a07c75fc8624599e42b525", null ],

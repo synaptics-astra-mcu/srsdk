@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spwm__enums =
 [
     [ "spwm_status_en", "group__group__spwm__enums.html#ga6f4e2985fc13b80bca642eabced2e5d4", [

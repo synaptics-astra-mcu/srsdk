@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___c_m52___s_l2610 =
 [
     [ "UART", "group___u_a_r_t___s_l2610.html", "group___u_a_r_t___s_l2610" ],

@@ -23,7 +23,7 @@
 * I2C Bus Scanner sample application header file
 *
 ********************************************************************************
-* \copyright
+* Copyright
 * Copyright 2025 Synaptics Incorporated. All rights reserved.
 *
 * This program is the proprietary software of Synaptics and/or its licensors,

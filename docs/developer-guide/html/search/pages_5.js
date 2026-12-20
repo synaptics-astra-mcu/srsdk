@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['daa_0',['Using Dynamic Address Assignment (DAA)',['../group__group__i3c__driver.html#group_i3c_daa_usage',1,'']]],

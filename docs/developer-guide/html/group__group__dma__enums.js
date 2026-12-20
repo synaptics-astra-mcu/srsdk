@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dma__enums =
 [
     [ "dma_state_en", "group__group__dma__enums.html#ga0855090ca351d0086d12b9b56fcc41c1", [

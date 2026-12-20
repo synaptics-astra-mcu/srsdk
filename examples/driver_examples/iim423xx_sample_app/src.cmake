@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if(${BUILD} STREQUAL "EXAMPLE")
     set(IIM423XX_DRIVER_DIR
         ${CMAKE_CURRENT_LIST_DIR}/Iim423xx/Iim423xx

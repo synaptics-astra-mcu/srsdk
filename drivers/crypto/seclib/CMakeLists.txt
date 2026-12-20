@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 target_sources(drivers PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/rom_lib.s
     ${CMAKE_CURRENT_LIST_DIR}/seclib_hal.c

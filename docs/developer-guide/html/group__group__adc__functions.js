@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__adc__functions =
 [
     [ "adc_init", "group__group__adc__functions.html#ga_adc_init", null ],

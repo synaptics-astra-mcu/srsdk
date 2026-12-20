@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # Source configuration for the BT Sample Application
 
 if(${BUILD} STREQUAL "EXAMPLE")

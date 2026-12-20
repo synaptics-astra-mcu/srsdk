@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # LP_DISP Module
 
 The LP_DISP module provides high-level display management and synchronization services for display operations across multiple processors in the SoC.

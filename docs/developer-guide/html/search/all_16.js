@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['uart_0',['UART',['../group__group__uart__driver.html#snippet_uart_pinmux_config',1,'PINMUX Configuration for UART'],['../group___u_a_r_t___s_l2610.html',1,'UART'],['../group___u_a_r_t___s_r110.html',1,'UART'],['../group__group__uart__driver.html',1,'UART']]],

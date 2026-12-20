@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+
 function getPath()
 {
   firstC=`dirname $1|cut -c 1`

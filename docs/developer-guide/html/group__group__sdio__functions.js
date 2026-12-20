@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__sdio__functions =
 [
     [ "sdio_init", "group__group__sdio__functions.html#gaba89037bdff689b3c1177d2388d161dd", null ],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['nack_5fretry_5fcount_0',['nack_retry_count',['../structi3c__device__config__t.html#aa32b7041fafe893dbe298d87c74192fd',1,'i3c_device_config_t::nack_retry_count'],['../structi3c__dat__entry__t.html#a4f77b55dc08cca79acc3a5ac8c55456d',1,'i3c_dat_entry_t::nack_retry_count']]],

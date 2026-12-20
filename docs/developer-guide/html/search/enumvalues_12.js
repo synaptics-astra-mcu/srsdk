@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['xspi_5faxi_5fclk_0',['XSPI_AXI_CLK',['../group___c_l_k___e_n_u_m_s___s_r110.html#ggadf58d5869a776847e03e148a76403455ac786e201c8e6085462efa90b512f3f2d',1,'sr110_cm55.h']]],

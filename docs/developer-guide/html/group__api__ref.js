@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__api__ref =
 [
     [ "I2C", "group__group__i2c__driver.html", "group__group__i2c__driver" ],

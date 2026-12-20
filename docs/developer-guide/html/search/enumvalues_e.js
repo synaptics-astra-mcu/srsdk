@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['reset_5fn_0',['RESET_N',['../group___p_i_n_m_u_x___e_n_u_m_s___s_r110.html#gga1e3f37e2bba6bf228285a8fe7c404040ab75621f5762d869b6b12ef74e10d0bf8',1,'sr110_cm55.h']]],

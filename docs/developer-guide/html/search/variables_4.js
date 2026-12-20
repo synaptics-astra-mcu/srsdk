@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['edge_0',['edge',['../structspwm__trigger__in__cfg__t.html#aa4cab931035bed3e69ee85dc8ef08d3e',1,'spwm_trigger_in_cfg_t']]],

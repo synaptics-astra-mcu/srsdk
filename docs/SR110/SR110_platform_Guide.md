@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # SR110 Platform Guide
 
 This document provides SR110-specific hardware setup and platform notes. For more detailed information on the Astra Machina Micro, see the [Astra Machina Micro User Guide](https://cp.synaptics.com/cognidox/download/NR-160034-MS-APPROVED.pdf).

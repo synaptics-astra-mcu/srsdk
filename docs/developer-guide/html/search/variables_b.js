@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['od_5fhigh_5fns_0',['od_high_ns',['../structscl__open__drain__timing__t.html#aa11045fc58fd19d5de0c0cb5d30cea3a',1,'scl_open_drain_timing_t']]],

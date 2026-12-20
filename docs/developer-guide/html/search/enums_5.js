@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['pinmux_5fdrive_5fstr_5fen_0',['pinmux_drive_str_en',['../group__group__pinmux__enums.html#ga2ca58abac1b4a1a017b532d6d35ea823',1,'pinmux.h']]],

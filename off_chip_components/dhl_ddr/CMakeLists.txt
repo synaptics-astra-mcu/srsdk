@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK off_chip_components - DHL DDR - CMakeLists.txt
 
 target_sources(off_chip_components PRIVATE

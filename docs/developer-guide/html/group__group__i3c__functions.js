@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i3c__functions =
 [
     [ "i3c_init", "group__group__i3c__functions.html#ga65c27177cc479fc56017b7137d2ceaf0", null ],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['level_0',['level',['../structgpio__pin__config__t.html#a5f79e4633a021424ee484131212bfb64',1,'gpio_pin_config_t']]],

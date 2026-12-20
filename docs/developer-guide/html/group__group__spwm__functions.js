@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spwm__functions =
 [
     [ "spwm_init", "group__group__spwm__functions.html#ga12c3f485d78de27a92c1a12d627794f5", null ],

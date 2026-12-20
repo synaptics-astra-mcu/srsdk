@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - io_expander - fxl6408 - CMakeLists.txt
 
 if(CONFIG_MODULE_FXL6408_ENABLED)

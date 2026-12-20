@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['efficient_0',['Contiguous Ring Buffer (Memory Efficient)',['../group__group__i2s__driver.html#i2s_contiguous_buffer',1,'']]],

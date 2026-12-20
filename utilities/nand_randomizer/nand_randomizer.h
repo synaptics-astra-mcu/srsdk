@@ -1,40 +1,23 @@
-/* SPDX-License-Identifier: GPL-2.0+ */
-/*
- * Copyright (C) 2016~2026 Synaptics Incorporated. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 or
- * later as published by the Free Software Foundation.
- *
- * INFORMATION CONTAINED IN THIS DOCUMENT IS PROVIDED "AS-IS," AND
- * SYNAPTICS EXPRESSLY DISCLAIMS ALL EXPRESS AND IMPLIED WARRANTIES,
- * INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE, AND ANY WARRANTIES OF NON-INFRINGEMENT OF ANY
- * INTELLECTUAL PROPERTY RIGHTS. IN NO EVENT SHALL SYNAPTICS BE LIABLE
- * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, PUNITIVE, OR
- * CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE
- * OF THE INFORMATION CONTAINED IN THIS DOCUMENT, HOWEVER CAUSED AND
- * BASED ON ANY THEORY OF LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
- * NEGLIGENCE OR OTHER TORTIOUS ACTION, AND EVEN IF SYNAPTICS WAS
- * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. IF A TRIBUNAL OF
- * COMPETENT JURISDICTION DOES NOT PERMIT THE DISCLAIMER OF DIRECT
- * DAMAGES OR ANY OTHER DAMAGES, SYNAPTICS' TOTAL CUMULATIVE LIABILITY
- * TO ANY PARTY SHALL NOT EXCEED ONE HUNDRED U.S. DOLLARS.
+/**
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Copyright 2025 Synaptics Incorporated
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 #ifndef _NAND_RANDOMIZER_H_
 #define _NAND_RANDOMIZER_H_
-/** Randomizer API.
- *
- * Follow the steps to use it.
- * step 1, call nand_randomizer_init() to initialize the randomizer.
- * step 2, loop calling nand_randomizer_randomize_page() or
- *         nand_randomizer_randomize() to randomize the pages.
- *
- * Take the unit test in nand_randomize.c as an example.
- *
- * Author: Yongsen Chen, YongsenChen@gmail.com
- */
 
 #ifdef __cplusplus
 extern "C"  {

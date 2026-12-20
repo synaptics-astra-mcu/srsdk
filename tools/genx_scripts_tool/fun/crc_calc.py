@@ -1,5 +1,9 @@
 #!/usr/bin/python3
 
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+
 import re,os,sys
 
 class CRC_32:

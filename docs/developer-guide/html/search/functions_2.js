@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['gpio_5fclear_5fedge_5fint_0',['gpio_clear_edge_int',['../group__group__gpio__port__functions.html#gaeddad5323a50b94c904f4d2d21ad6c4e',1,'gpio.h']]],

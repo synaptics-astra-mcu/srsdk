@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # This file maps CMSIS and project configuration options to LLVM/Clang
 # toolchain settings using an ARM GCC sysroot.
 

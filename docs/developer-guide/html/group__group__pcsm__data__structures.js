@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__pcsm__data__structures =
 [
         [ "pcsm_reg_state_sts", "group__group__pcsm__data__structures.html#ga_pcsm_reg_state_sts", [

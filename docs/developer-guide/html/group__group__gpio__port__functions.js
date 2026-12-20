@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__gpio__port__functions =
 [
     [ "gpio_port_write", "group__group__gpio__port__functions.html#ga0e41a70cb5f0b5233820b407e0d900dd", null ],

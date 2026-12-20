@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # syna_img_tool — Image Generation Tool
 
 A multi-boot-source firmware image generation and inspection tool for the SL2610 (CM52) platform.

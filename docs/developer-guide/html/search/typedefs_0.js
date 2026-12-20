@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['dma_5fdescriptor_5fhandle_5ft_0',['dma_descriptor_handle_t',['../group__group__dma__type__def.html#gafdbe5533db0afb380bd805eacb54ed40',1,'dma.h']]],

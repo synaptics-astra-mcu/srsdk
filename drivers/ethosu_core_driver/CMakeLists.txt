@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - ethosu_core_driver - CMakeLists.txt
 
 target_sources(drivers PRIVATE

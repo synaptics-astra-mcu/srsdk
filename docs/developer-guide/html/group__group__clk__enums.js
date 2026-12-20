@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__clk__enums =
 [
     [ "clk_pll_en", "group__group__clk__enums.html#ga7b920c436e9b5d5a435d6b16528adcd0", [

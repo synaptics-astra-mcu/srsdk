@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__gpio__type__definitions =
 [
     [ "gpio_pin_config_t", "structgpio__pin__config__t.html", [

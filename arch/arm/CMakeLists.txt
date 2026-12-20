@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # SRSDK Architecture ARM - CMakeLists.txt
 # ARM Cortex-M architecture-specific implementations
 

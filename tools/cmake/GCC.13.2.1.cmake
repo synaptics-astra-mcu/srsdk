@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # This file maps the CMSIS project options to toolchain settings.
 #
 #   - Applies to toolchain: GNU Toolchain for the Arm Architecture 13.2.1 and greater

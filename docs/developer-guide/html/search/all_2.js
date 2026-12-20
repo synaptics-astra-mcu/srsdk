@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['a_20gpio_20pin_20for_20interrupt_3a_0',['Example of configuring a GPIO pin for interrupt:',['../group__group__gpio__driver.html#GPIO_INPUT_CONFIG',1,'']]],

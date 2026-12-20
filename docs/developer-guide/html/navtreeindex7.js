@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var NAVTREEINDEX7 =
 {
 "structi3c__dat__entry__t.html#a24c0712a064d0e528294f6a9ce3e4f12":[0,0,0,5,1,3,6],

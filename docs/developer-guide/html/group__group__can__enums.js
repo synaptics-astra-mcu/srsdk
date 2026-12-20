@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__can__enums =
 [
     [ "can_instance_en", "group__group__can__enums.html#ga_can_instance_en", null ],

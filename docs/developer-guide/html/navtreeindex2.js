@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var NAVTREEINDEX2 =
 {
 "group__group__dma__functions.html#ga79793663d8244cc058d72bfbaea62d13":[0,0,0,2,3,0],

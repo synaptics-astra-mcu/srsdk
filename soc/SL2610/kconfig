@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if PROJECT = "sl2610" || PROJECT = "SL2610"
 
 config SOC_SL2610

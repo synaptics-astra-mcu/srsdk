@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2c__data__structures =
 [
     [ "i2c_controller_config_t", "structi2c__controller__config__t.html", [

@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK FreeRTOS - 10.5.1 - CMakeLists.txt
 
 target_sources(os PRIVATE

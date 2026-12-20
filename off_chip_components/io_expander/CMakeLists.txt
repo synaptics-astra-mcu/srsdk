@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - io_expander - CMakeLists.txt
 
 add_subdirectory(fxl6408)

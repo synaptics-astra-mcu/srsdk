@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if(CONFIG_MODULE_SYS_MNG_ENABLED AND CONFIG_MODULE_LP_DISP_ENABLED)
     if(NOT CONFIG_MODULE_DISP_RPMSG_ENABLED)
         message(FATAL_ERROR "LP display requires CONFIG_MODULE_DISP_RPMSG_ENABLED=y")

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__ppu__enums =
 [
         [ "ppu_instance_en", "group__group__ppu__enums.html#ga_ppu_instance_en", [

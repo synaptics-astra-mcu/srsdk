@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___c_l_k___e_n_u_m_s___s_r110 =
 [
     [ "clk_ids_en", "group___c_l_k___e_n_u_m_s___s_r110.html#gadf58d5869a776847e03e148a76403455", [

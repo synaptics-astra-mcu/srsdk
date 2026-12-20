@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i3c__data__structures =
 [
     [ "i3c_device_config_t", "structi3c__device__config__t.html", [

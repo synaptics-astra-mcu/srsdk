@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___i2_c___e_n_u_m_s___s_r110 =
 [
     [ "i2c_instance_en", "group___i2_c___e_n_u_m_s___s_r110.html#ga9ded102ddb09182140135eab907aac05", [

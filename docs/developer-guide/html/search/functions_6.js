@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['uart_5fabort_5fget_0',['uart_abort_get',['../group__group__uart__high__level__functions.html#ga79c62f1b19ddc14a3886db105e5fe232',1,'uart.h']]],

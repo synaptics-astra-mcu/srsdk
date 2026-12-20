@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__sdio__enums =
 [
     [ "sdio_cmd_type_en", "group__group__sdio__enums.html#gac3dc8ced602ccaa8756e60a802393451", [

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dma__type__def =
 [
     [ "dma_peripheral_trigger_t", "group__group__dma__type__def.html#gac2c7f962a761a06d61d6a51feb0f3a8e", null ],

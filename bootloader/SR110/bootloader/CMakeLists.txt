@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK - SR110_BOOTLOADER - Bootloader - CMakeLists.txt
 
 target_sources(${TARGET} PRIVATE

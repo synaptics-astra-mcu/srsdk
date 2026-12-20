@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___u_a_r_t___e_n_u_m_s___s_l2610 =
 [
     [ "uart_instance_en", "group___u_a_r_t___e_n_u_m_s___s_l2610.html#ga09711ac22550a85bf91ae00820dafe88", [

@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Common Drivers - IPC - CMakeLists.txt
 
 if(CONFIG_MODULE_IPC_V2_ENABLED)

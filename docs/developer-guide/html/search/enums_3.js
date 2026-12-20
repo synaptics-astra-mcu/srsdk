@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['gpio_5finstance_5fen_0',['gpio_instance_en',['../group___g_p_i_o___e_n_u_m_s___s_l2610.html#ga449a82eeb3d7cb8a851c0d22ecf32535',1,'gpio_instance_en:&#160;sl2610_cm52.h'],['../group___g_p_i_o___e_n_u_m_s___s_r110.html#ga449a82eeb3d7cb8a851c0d22ecf32535',1,'gpio_instance_en:&#160;sr110_cm55.h']]],

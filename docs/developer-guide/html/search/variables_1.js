@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['base_5faddress_0',['base_address',['../structdma__channel__attr__t.html#a579ad067078ac151f9ca118a344d5446',1,'dma_channel_attr_t']]],

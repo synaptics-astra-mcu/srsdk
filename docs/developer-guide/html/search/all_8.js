@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['gate_0',['GATE',['../group___c_l_k___e_n_u_m_s___s_r110.html#gga905d1ed675aa897ecfe00c43567910daac00a9212e2a45c125c4e3ca32bbfc0f8',1,'sr110_cm55.h']]],

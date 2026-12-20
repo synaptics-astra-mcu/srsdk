@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # ADC Sample Application
 
 Demonstrates the SAR ADC driver on the SL2610 SoC (CM52 core).  

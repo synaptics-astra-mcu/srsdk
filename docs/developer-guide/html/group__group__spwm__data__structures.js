@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spwm__data__structures =
 [
     [ "spwm_trigger_in_cfg_t", "structspwm__trigger__in__cfg__t.html", [

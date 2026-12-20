@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___s_p_i___e_n_u_m_s___s_r110 =
 [
     [ "spi_instance_en", "group___s_p_i___e_n_u_m_s___s_r110.html#gafcd5bb1df69a0108576fa2fc705e95a8", [

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['target_20address_0',['Setting Target Address',['../group__group__i2c__driver.html#i2c_controller_set_target_address',1,'']]],

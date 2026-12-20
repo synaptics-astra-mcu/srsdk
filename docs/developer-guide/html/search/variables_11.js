@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['uart_5fstatus_0',['uart_status',['../structuart__hw__status__t.html#a7c362a333ea6f4d6889b5093c0cf717f',1,'uart_hw_status_t']]],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__fc__data__structures =
 [
         [ "fc_fault_config_t", "structfc__fault__config__t.html", [

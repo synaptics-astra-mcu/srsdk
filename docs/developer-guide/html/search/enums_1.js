@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['dma_5fburst_5fsize_5fen_0',['dma_burst_size_en',['../group__group__dma__enums.html#ga585e672a158b4a8812ee036254319b9e',1,'dma.h']]],

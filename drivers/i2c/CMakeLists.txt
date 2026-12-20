@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Common Drivers - I2C - CMakeLists.txt
 
 target_sources(drivers PRIVATE

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['parity_0',['parity',['../structuart__config__t.html#a8eef548606b698b16b893dcd8b2b3e1b',1,'uart_config_t']]],

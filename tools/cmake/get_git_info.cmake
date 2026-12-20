@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # =============================================================================
 # Git Metadata and Build Timestamp Configuration
 # Sets: GIT_COMMIT_HASH, BUILD_DATE, BUILD_TIME

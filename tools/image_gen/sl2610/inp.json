@@ -1,4 +1,6 @@
 {
+    "license": "Apache-2.0",
+    "copyright": "Copyright (c) 2025 Synaptics Incorporated",
     "memory_map": [
         {"start": "0x10000000", "end": "0x1003FFFF", "region": "ITCM",    "type": 1},
         {"start": "0x30000000", "end": "0x3003FFFF", "region": "DTCM",    "type": 2},

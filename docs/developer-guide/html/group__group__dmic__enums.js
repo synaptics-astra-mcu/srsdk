@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dmic__enums =
 [
     [ "dmic_instance_en", "group__group__dmic__enums.html#ga_dmic_instance_en", null ],

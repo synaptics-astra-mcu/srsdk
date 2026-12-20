@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 .DEFAULT_GOAL := build
 
 APP_DIR := $(CURDIR)

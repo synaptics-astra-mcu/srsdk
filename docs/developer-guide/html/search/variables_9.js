@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['master_5fmode_0',['master_mode',['../structi2s__capabilities__t.html#a2000e2a2520241f085952cdcc3535f2a',1,'i2s_capabilities_t']]],

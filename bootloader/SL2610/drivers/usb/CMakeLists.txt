@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK SL2610 Bootloader Drivers - usb - CMakeLists.txt
 
 add_subdirectory(tinyusb)

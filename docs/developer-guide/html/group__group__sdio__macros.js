@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__sdio__macros =
 [
     [ "SDIO_BLOCK_SIZE", "group__group__sdio__macros.html#gae2b22da2fd3683faf7b150e3848d566e", null ],

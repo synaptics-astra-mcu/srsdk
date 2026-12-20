@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Off-Chip-Components - image_sensor - CMakeLists.txt
 
 add_subdirectory(common)

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['emmc_0',['EMMC',['../group___e_m_m_c___s_l2610.html',1,'']]],

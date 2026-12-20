@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+
 if [ $# != "2" ]; then
   echo "Usage: $0 <IMAGE_INPUT> <IMAGE_OUTPUT>"
   exit 1

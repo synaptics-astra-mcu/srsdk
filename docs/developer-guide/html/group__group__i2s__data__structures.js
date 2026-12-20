@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2s__data__structures =
 [
     [ "i2s_clock_mode_t", "structi2s__clock__mode__t.html", [

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['macro_20definitions_0',['Macro Definitions',['../group__group__sdio__macros.html',1,'']]],

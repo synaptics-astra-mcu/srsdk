@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__sdio__type__definitions =
 [
     [ "sdio_config_t", "structsdio__config__t.html", [

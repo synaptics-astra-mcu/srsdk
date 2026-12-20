@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 # toolchain_vars.cmake - GCC Toolchain path for cross-platform compatibility
 
 # Get GCC_TOOLCHAIN_ROOT from environment variable

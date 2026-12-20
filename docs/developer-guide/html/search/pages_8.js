@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['general_20functions_0',['General Functions.',['../group__group__uart__driver.html#snippets_gen_level',1,'']]],

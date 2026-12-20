@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___d_m_a___e_n_u_m_s___s_l2610 =
 [
     [ "dma_instance", "group___d_m_a___e_n_u_m_s___s_l2610.html#ga23ff80e13d8f5a0f5dd4dbe0b8ac9626", [

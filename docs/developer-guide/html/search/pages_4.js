@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['cache_20handling_20for_20sdio_20operations_0',['Cache Handling for SDIO Operations',['../group__group__sdio__driver.html#section11',1,'']]],

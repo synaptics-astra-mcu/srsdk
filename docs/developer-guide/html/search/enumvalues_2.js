@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['calib_5fclk_0',['CALIB_CLK',['../group___c_l_k___e_n_u_m_s___s_r110.html#ggadf58d5869a776847e03e148a76403455ab1e4d5589cf6233f9e02e9977c2d3f94',1,'sr110_cm55.h']]],

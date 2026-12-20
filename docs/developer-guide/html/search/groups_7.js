@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c_0',['I2C',['../group__group__i2c__driver.html',1,'I2C'],['../group___i2_c___s_l2610.html',1,'I2C'],['../group___i2_c___s_r110.html',1,'I2C']]],

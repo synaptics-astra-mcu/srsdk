@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['ahb_5fclk_0',['AHB_CLK',['../group___c_l_k___e_n_u_m_s___s_r110.html#ggadf58d5869a776847e03e148a76403455a52b2b36b67a7cbbff76784b1e5eaac8c',1,'sr110_cm55.h']]],

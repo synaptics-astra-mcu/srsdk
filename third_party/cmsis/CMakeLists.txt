@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK third_party - CMSIS - CMakeLists.txt
 
 # Public include directories for CMSIS

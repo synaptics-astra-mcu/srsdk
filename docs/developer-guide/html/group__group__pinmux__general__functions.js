@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__pinmux__general__functions =
 [
     [ "pinmux_set_pin_elec_config", "group__group__pinmux__general__functions.html#ga882195e2eeb9fe00da59d977539a6f60", null ],

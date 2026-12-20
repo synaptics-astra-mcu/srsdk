@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - io_expander - tca9534 - CMakeLists.txt
 
 if(CONFIG_MODULE_TCA9534_ENABLED)

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group___g_p_i_o___e_n_u_m_s___s_r110 =
 [
     [ "gpio_instance_en", "group___g_p_i_o___e_n_u_m_s___s_r110.html#ga449a82eeb3d7cb8a851c0d22ecf32535", [

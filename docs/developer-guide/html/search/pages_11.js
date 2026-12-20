@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['parameter_0',['Getting a Single Electrical Parameter',['../group__group__pinmux__driver.html#snippet_get_elec_param',1,'']]],

@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if (CONFIG_BUILD_CATEGORY STREQUAL "BOOTLOADER" OR CONFIG_BUILD_CATEGORY STREQUAL "DOWNLOADER")
         message(STATUS "Including third_party headers for ${CONFIG_BUILD_CATEGORY} build")
         if(CONFIG_FREERTOS_OS_ENABLED)

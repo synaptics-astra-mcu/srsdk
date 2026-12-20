@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['rca_0',['rca',['../structsdio__sd__card__config__t.html#a00ce161a5d7485109d36e9e46baa640c',1,'sdio_sd_card_config_t']]],

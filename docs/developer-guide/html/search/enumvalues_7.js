@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c0_0',['I2C0',['../group___i3_c___e_n_u_m_s___s_l2610.html#gga9ded102ddb09182140135eab907aac05a8b606b29817406621b85b78b1ee9e653',1,'sl2610_cm52.h']]],

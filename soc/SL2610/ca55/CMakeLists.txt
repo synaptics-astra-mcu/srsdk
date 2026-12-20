@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK SOC - SL2610 - CA52 - CMakeLists.txt
 target_sources(soc PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/asoc_gpio.c

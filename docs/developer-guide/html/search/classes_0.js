@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['data_5fbuffer_5fthld_5ft_0',['data_buffer_thld_t',['../structdata__buffer__thld__t.html',1,'']]],

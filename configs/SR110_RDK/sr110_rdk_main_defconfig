@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 CONFIG_PROJECT="sr110"
 CONFIG_BOARD="sr110_rdk"
 CONFIG_CPU_LIST="CM55 CM4"

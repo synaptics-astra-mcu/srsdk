@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__pcsm__enums =
 [
         [ "pcsm_err_e", "group__group__pcsm__enums.html#ga_pcsm_err_e", [

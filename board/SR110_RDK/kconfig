@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if BOARD = "sr110_rdk" || BOARD = "SR110_RDK"
 
 config BOARD_SR110_RDK

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__dma__functions =
 [
     [ "dma_init", "group__group__dma__functions.html#ga79793663d8244cc058d72bfbaea62d13", null ],

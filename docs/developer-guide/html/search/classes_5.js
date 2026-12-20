@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['scl_5fext_5flow_5fcount_5ftiming_5ft_0',['scl_ext_low_count_timing_t',['../structscl__ext__low__count__timing__t.html',1,'']]],

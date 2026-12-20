@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #layout         partition_name          erase/format    first action    write_protection
 64K             bootinfo                default         default         none
 256K            preboot                 default         default         none

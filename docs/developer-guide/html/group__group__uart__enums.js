@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__uart__enums =
 [
     [ "uart_status_en", "group__group__uart__enums.html#ga43324d0dd5c80817b134aff1b104a0cb", [

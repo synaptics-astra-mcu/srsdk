@@ -52,82 +52,9 @@ static wdg_type_en watchdog_get_type_from_ctx(wdg_dev_t *wdg_hw, int32_t id)
 
 static volatile uint32_t g_watchdog_isr_sp;
 
-/* Forward declarations for IRQ wrapper functions */
-static int watchdog_irq_wrapper(unsigned int param);
-static int watchdog_rst_irq_wrapper(unsigned int param);
-
 void watchdog_set_isr_sp(uint32_t sp)
 {
     g_watchdog_isr_sp = sp;
-}
-
-ROM_FUNC int32_t watchdog_init(void)
-{
-    wdg_dev_t *wdg_hw = GET_DRIVER_CONTEXT(WDT_DRIVER);
-    if (!wdg_hw)
-        return WATCHDOG_ERROR_UNKNOWN;
-
-    if (wdg_hw->initialized > 0)
-        return WATCHDOG_STATUS_OK;
-
-    int32_t id = 0;
-    for (id = 0; id < GET_WATCHDOG_MAX_INSTANCES(wdg_hw); ++id) {
-        if (GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id) >= 0) {
-            if (irq_request(GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id), WATCHDOG_IRQ_DEFAULT_PRIORITY,
-                            watchdog_irq_wrapper, (unsigned int)id) == 0) {
-                irq_disable(GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id));
-            }
-        }
-        if (GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id) >= 0) {
-            if (irq_request(GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id), WATCHDOG_IRQ_DEFAULT_PRIORITY,
-                            watchdog_rst_irq_wrapper, (unsigned int)id) == 0) {
-                irq_disable(GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id));
-            }
-        }
-    }
-
-    wdg_hw->initialized = 1;
-    return WATCHDOG_STATUS_OK;
-}
-
-ROM_FUNC int32_t watchdog_deinit(void)
-{
-    wdg_dev_t *wdg_hw = GET_DRIVER_CONTEXT(WDT_DRIVER);
-    if (!wdg_hw)
-        return WATCHDOG_ERROR_UNKNOWN;
-
-    if (!wdg_hw->initialized)
-        return WATCHDOG_STATUS_OK;
-
-    wdg_hw->initialized = -1;
-
-    int32_t id = 0;
-    for (id = 0; id < GET_WATCHDOG_MAX_INSTANCES(wdg_hw); ++id) {
-        if (wdg_hw->watchdog_status[id] == WATCHDOG_RUNNING) {
-            if (watchdog_get_type_from_ctx(wdg_hw, id) == CMSDK_WDT) {
-#if CONFIG_MODULE_WATCHDOG_SLOWCLK_ENABLED
-                wdg_lld_stop_slowclk(GET_WATCHDOG_CTRL_BASE_ADDRESS(wdg_hw, id));
-#endif
-            } else {
-                wdg_lld_stop(GET_WATCHDOG_CTRL_BASE_ADDRESS(wdg_hw, id));
-            }
-            wdg_hw->watchdog_status[id] = WATCHDOG_IDLE;
-        }
-
-        if (GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id) >= 0) {
-            CALL_FUNC(irq_disable(GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id)));
-            CALL_FUNC(irq_clear_pending(GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id)));
-            irq_release(GET_WATCHDOG_IRQ_BY_ID(wdg_hw, id));
-        }
-        if (GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id) >= 0) {
-            CALL_FUNC(irq_disable(GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id)));
-            CALL_FUNC(irq_clear_pending(GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id)));
-            irq_release(GET_WATCHDOG_RESET_IRQ_BY_ID(wdg_hw, id));
-        }
-    }
-
-    wdg_hw->initialized = 0;
-    return WATCHDOG_STATUS_OK;
 }
 
 static int watchdog_irq_wrapper(unsigned int param)
@@ -193,9 +120,6 @@ ROM_FUNC int32_t watchdog_start(int32_t id, uint32_t timeout_seconds)
     wdg_event_t event;
     uint32_t temp_reg;
     uint32_t primask;
-
-    if (!wdg_hw || wdg_hw->initialized <= 0)
-        return WATCHDOG_ERROR_UNKNOWN;
 
     if(id < 0 || id >= GET_WATCHDOG_MAX_INSTANCES(wdg_hw))
         return WATCHDOG_ERROR_INVALID_ID;
@@ -293,9 +217,6 @@ ROM_FUNC int32_t watchdog_stop(int32_t id)
     uint32_t temp_reg;
     uint32_t primask;
 
-    if (!wdg_hw || wdg_hw->initialized <= 0)
-        return WATCHDOG_ERROR_UNKNOWN;
-
     if(id < 0 || id >= GET_WATCHDOG_MAX_INSTANCES(wdg_hw))
         return WATCHDOG_ERROR_INVALID_ID;
 
@@ -372,9 +293,6 @@ ROM_FUNC int32_t watchdog_refresh(int32_t id)
     uint32_t primask;
     wdg_type_en wdg_type;
     int32_t rc = WATCHDOG_STATUS_OK;
-
-    if (!wdg_hw || wdg_hw->initialized <= 0)
-        return WATCHDOG_ERROR_UNKNOWN;
 
     if(id < 0 || id >= GET_WATCHDOG_MAX_INSTANCES(wdg_hw))
         return WATCHDOG_ERROR_INVALID_ID;

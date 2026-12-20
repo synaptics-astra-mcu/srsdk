@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # SL2610 Build and Flash with CLI
 
 This document provides concise, CLI-only steps to build and flash SL2610 applications.

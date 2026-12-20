@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c_5fcontroller_5fabort_0',['i2c_controller_abort',['../group__group__i2c__functions.html#ga90177796f5c44c331deed2d211b4de3b',1,'i2c.h']]],

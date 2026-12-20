@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Utilities - host_api - service_logger - CMakeLists.txt
 
 target_sources(utilities PRIVATE

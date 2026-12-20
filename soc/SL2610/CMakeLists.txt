@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 add_subdirectory(ca55)
 add_subdirectory(cm52)
 add_subdirectory(common)

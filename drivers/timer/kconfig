@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 config MODULE_TIMER_ENABLED
     bool "MODULE_TIMER_ENABLED"
     default n

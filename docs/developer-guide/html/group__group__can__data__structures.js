@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__can__data__structures =
 [
     [ "can_tx_frame_t", "group__group__can__data__structures.html#ga_can_tx_frame_t", null ],

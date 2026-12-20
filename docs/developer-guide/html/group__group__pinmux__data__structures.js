@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__pinmux__data__structures =
 [
     [ "pinmux_elec_config_t", "structpinmux__elec__config__t.html", [

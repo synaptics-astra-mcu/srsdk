@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spi__data__structures =
 [
     [ "spi_config", "structspi__config.html", [

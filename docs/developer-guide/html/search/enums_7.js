@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['uart_5fcb_5fparam_5fen_0',['uart_cb_param_en',['../group__group__uart__enums.html#gaa6fb9071c9450c2fea76a639a8833c6a',1,'uart.h']]],

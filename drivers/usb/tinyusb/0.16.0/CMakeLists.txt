@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - usb - tinyusb - CMakeLists.txt
 
 set(USB_HOST_API_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../../utilities/host_api/usb/${CONFIG_TINYUSB_VERSION})

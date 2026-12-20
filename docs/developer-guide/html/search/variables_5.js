@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['fast_5fmode_5fplus_5ftiming_0',['fast_mode_plus_timing',['../structi3c__scl__timing__t.html#a7a48900466fc6f5ef6472128a967dcdf',1,'i3c_scl_timing_t']]],

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # USB CDC + HID Mouse Composite Sample App
 
 This application demonstrates a **composite USB device** on SR110 that exposes:

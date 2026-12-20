@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__spi__enums =
 [
     [ "spi_status_en", "group__group__spi__enums.html#gaa54900f631bf8fcb2f7d68c353eb537a", [

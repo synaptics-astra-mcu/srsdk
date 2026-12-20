@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Drivers - io_expander - pi4ioe5v6416 - CMakeLists.txt
 
 if(CONFIG_MODULE_PI4IOE5V6416_ENABLED)

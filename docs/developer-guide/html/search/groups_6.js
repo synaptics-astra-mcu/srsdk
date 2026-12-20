@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['hardware_20identifiers_0',['Astra MCU SDK Hardware Identifiers',['../group__soc__docs.html',1,'']]],

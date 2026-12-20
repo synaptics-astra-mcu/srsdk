@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['sample_5frate_0',['sample_rate',['../structi2s__config__t.html#a8082d4fd6e9ac4a272eea7b585835946',1,'i2s_config_t']]],

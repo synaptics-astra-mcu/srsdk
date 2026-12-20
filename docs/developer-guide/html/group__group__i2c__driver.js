@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2c__driver =
 [
     [ "Enumerated Types", "group__group__i2c__enums.html", "group__group__i2c__enums" ],

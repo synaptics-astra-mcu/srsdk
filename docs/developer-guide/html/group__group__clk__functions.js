@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__clk__functions =
 [
     [ "clk_init_tree", "group__group__clk__functions.html#gad7a427b3739393b6ef4b233b3a285f6a", null ],

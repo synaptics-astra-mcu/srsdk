@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 if(CONFIG_MODULE_SYS_MNG_ENABLED)
     if(CONFIG_APP_SYSTEM_MANAGER_ENABLED)
         set(SYS_BOOT_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../examples/system_manager/boot")

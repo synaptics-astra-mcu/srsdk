@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var NAVTREEINDEX8 =
 {
 "structuart__get__config__t.html#ab41479651d79d682adb4eb94a13e9a1a":[0,0,0,10,1,4,2],

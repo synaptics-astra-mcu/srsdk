@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['uart0_0',['UART0',['../group___u_a_r_t___e_n_u_m_s___s_l2610.html#gga09711ac22550a85bf91ae00820dafe88a9283de1a2e6eea552574a50ca586df8e',1,'UART0:&#160;sl2610_cm52.h'],['../group___u_a_r_t___e_n_u_m_s___s_r110.html#gga09711ac22550a85bf91ae00820dafe88a9283de1a2e6eea552574a50ca586df8e',1,'UART0:&#160;sr110_cm55.h']]],

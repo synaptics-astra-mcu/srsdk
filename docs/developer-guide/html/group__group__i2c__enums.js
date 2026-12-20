@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2c__enums =
 [
     [ "i2c_speed_en", "group__group__i2c__enums.html#gabd2e2f94f77a40346fd9b1fe93a472af", [

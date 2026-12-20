@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+
 BIN_DIR=$(dirname $0)/../bin
 GENX_IMG=$BIN_DIR/genx_img
 #GENX_IMG=$BIN_DIR/genx_img_dbg

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c_5fevent_5fen_0',['i2c_event_en',['../group__group__i2c__enums.html#ga535fc726ccc82dfbb5fdb851449034f2',1,'i2c.h']]],

@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['sdio_5fabort_5ftransfer_0',['sdio_abort_transfer',['../group__group__sdio__functions.html#ga56724c6f5efcb56771bb859de6a170eb',1,'sdio.h']]],

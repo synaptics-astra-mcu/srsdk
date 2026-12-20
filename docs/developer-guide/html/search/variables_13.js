@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['x_5ftype_0',['x_type',['../structdma__1d__config__t.html#a9bdf81bc9a2fe081753c12981a62c2e1',1,'dma_1d_config_t::x_type'],['../structdma__2d__config__t.html#af09dc4b0524ebca73b97fc8258ef42f0',1,'dma_2d_config_t::x_type']]],

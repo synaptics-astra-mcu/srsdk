@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK Off-Chip-Components - xspi_flash - CMakeLists.txt
 
 target_sources(off_chip_components PRIVATE

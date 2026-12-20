@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 For more
 information on the CAN Driver, Refer the html documents present in [SRSDK Developer Guide](../../docs/developer-guide/html)
 

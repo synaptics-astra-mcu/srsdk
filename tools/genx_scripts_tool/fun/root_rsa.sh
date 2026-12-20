@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+
 
 in_modulus=${1}
 out_store=${2}

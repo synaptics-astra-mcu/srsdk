@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2025 Synaptics Incorporated
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Astra MCU SDK - WSL User Guide
 
 This guide provides a concise setup flow for running the Astra MCU SDK on Windows using WSL2.

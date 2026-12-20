@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var searchData=
 [
   ['i2c_5ftarget_5fpresent_0',['i2c_target_present',['../structi3c__controller__config__t.html#a3a3508c645f6723d33e26e60299d823f',1,'i3c_controller_config_t']]],

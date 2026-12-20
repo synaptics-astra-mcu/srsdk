@@ -1,3 +1,5 @@
+@REM Copyright (c) 2025 Synaptics Incorporated
+@REM SPDX-License-Identifier: Apache-2.0
 @echo off
  echo "Build for FPGA + TWDEBUG"
  set mypath=%cd%

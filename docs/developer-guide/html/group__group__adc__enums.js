@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__adc__enums =
 [
         [ "adc_instance_en", "group__group__adc__enums.html#ga_adc_instance_en", [

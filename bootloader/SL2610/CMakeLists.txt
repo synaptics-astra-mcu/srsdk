@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 #SRSDK - BOOTLOADER_SL2610 - CMakeLists.txt
 
 add_subdirectory(drivers)

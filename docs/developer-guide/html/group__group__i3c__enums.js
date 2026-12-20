@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i3c__enums =
 [
     [ "i3c_target_type_t", "group__group__i3c__enums.html#gaef259cc1450cf3a36ee29441222184c9", [

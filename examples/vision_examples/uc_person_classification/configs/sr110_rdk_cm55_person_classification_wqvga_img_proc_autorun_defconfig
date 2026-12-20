@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Synaptics Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
 CONFIG_PROJECT="sr110"
 CONFIG_BUILD_TYPE="cm55_fw"
 CONFIG_BUILD_MODE="release"

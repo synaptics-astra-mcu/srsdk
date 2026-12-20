@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Synaptics Incorporated
+// SPDX-License-Identifier: Apache-2.0
+
 var group__group__i2s__enums =
 [
     [ "i2s_status_en", "group__group__i2s__enums.html#gac2a23f9804f703ea51781228dd2a5131", [
