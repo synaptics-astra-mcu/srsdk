@@ -96,6 +96,20 @@ typedef struct {
 /*************************** Function Declarations ****************************/
 
 /**
+ * @brief        Initialize the watchdog driver
+ * @return       WATCHDOG_STATUS_OK on success
+ * @return       WATCHDOG_ERROR_UNKNOWN on failure
+ */
+int32_t watchdog_init(void);
+
+/**
+ * @brief        Deinitialize the watchdog driver
+ * @return       WATCHDOG_STATUS_OK on success
+ * @return       WATCHDOG_ERROR_UNKNOWN on failure
+ */
+int32_t watchdog_deinit(void);
+
+/**
  * @brief        Start a watchdog timer
  * @param[in]    id - watchdog instance
  * @param[out]   timeout_seconds - caller defined timeout value in seconds
